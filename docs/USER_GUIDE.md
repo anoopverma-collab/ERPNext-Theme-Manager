@@ -368,6 +368,14 @@ Each image shows one record on four themes: Auriga IT 002, 003, 009 and 010. The
 
 ![Selling on four themes](screenshots/compare/selling-compare.png)
 
+### 7.7 Supplier overview and the desk home
+
+The Supplier overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) and the desk home (`/desk`) on six themes: 001, 002, 003, 007, 009 and 010.
+
+![Anoop Supplier, overview tab, on six themes](screenshots/compare/supplier-anoop-compare.png)
+
+![Desk home on six themes](screenshots/compare/desk-home-compare.png)
+
 ## What Theme Manager does not change
 
 - The website, the login page and print formats.

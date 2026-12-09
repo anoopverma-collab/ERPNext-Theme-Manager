@@ -49,6 +49,15 @@ class TestDoctypeEntries(unittest.TestCase):
 		self.assertNotIn("@import", css)
 		self.assertIn(".tm-preview", css)
 
+	def test_the_app_ships_an_apps_screen_icon(self):
+		"""A site that draws the apps screen from Desktop Icon rows shows only apps that ship one."""
+		root = DOCTYPES.parents[1]
+		icon = json.loads((root / "desktop_icon" / "theme_manager.json").read_text())
+		self.assertEqual((icon["doctype"], icon["icon_type"], icon["app"], icon["standard"]), ("Desktop Icon", "App", "theme_manager", 1))
+		self.assertEqual(icon["link"], "/desk/theme-manager")
+		self.assertEqual(icon["logo_url"], "/assets/theme_manager/images/theme_manager_logo.png")
+		self.assertEqual(icon["roles"], [], "no role gate: access follows the page permissions")
+
 	def test_theme_links_cannot_create_a_theme(self):
 		"""Themes are made in the Theme form. A link field must only pick one."""
 		for folder, field in LINK_FIELDS.items():

@@ -6,6 +6,8 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 ## [Unreleased]
 
 ### Added
+- **Apps screen icon.** The app now ships a Desktop Icon (`desktop_icon/theme_manager.json`). Sites that draw the apps screen from Desktop Icon records showed no Theme Manager icon without it. It appears after the next `bench migrate`.
+- **Supplier overview and desk home on six themes.** Screenshots of the Anoop Supplier overview tab and `/desk` on Auriga IT 001, 002, 003, 007, 009 and 010.
 - **Open tabs update by themselves.** When a theme, an assignment, a setting or a personal choice changes, the server sends a realtime event and every affected open tab loads its theme again. Nobody reloads. Saving a theme also refreshes your own tab. Checked with two browser sessions: one session changed the theme and the other restyled at once.
 - **Same screen on four themes.** Purchase Order, Purchase Receipt, Supplier, Buying and Selling, each with the same record on Auriga IT 002, 003, 009 and 010.
 - **Real desk screenshots** of a form, a report, a list, System Settings, Theme Manager Settings and Theme Assignment, each in a light and a dark theme.
