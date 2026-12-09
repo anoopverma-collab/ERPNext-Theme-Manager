@@ -1,0 +1,104 @@
+{
+	"doctype": "DocType",
+	"name": "Theme Manager Settings",
+	"module": "Theme Manager",
+	"engine": "InnoDB",
+	"issingle": 1,
+	"track_changes": 1,
+	"field_order": [
+		"enable_theme_manager",
+		"default_theme",
+		"section_customization",
+		"allow_user_customization",
+		"allow_theme_creation",
+		"allow_theme_editing",
+		"allow_duplication",
+		"column_break_settings",
+		"allow_upload",
+		"allow_custom_css",
+		"allow_custom_fonts",
+		"allow_animations"
+	],
+	"fields": [
+		{
+			"fieldname": "enable_theme_manager",
+			"fieldtype": "Check",
+			"label": "Enable Theme Manager",
+			"default": "1",
+			"description": "Untick to restore the standard ERPNext look for everyone."
+		},
+		{
+			"fieldname": "default_theme",
+			"fieldtype": "Link",
+			"label": "Default Theme",
+			"options": "Theme",
+			"description": "Organization default. New users inherit it. Set it from Theme Manager > Apply."
+		},
+		{
+			"fieldname": "section_customization",
+			"fieldtype": "Section Break",
+			"label": "Customization"
+		},
+		{
+			"fieldname": "allow_user_customization",
+			"fieldtype": "Check",
+			"label": "Allow User Customization",
+			"default": "1"
+		},
+		{
+			"fieldname": "allow_theme_creation",
+			"fieldtype": "Check",
+			"label": "Allow Theme Creation",
+			"default": "1"
+		},
+		{
+			"fieldname": "allow_theme_editing",
+			"fieldtype": "Check",
+			"label": "Allow Theme Editing",
+			"default": "1"
+		},
+		{
+			"fieldname": "allow_duplication",
+			"fieldtype": "Check",
+			"label": "Allow Duplication",
+			"default": "1"
+		},
+		{
+			"fieldname": "column_break_settings",
+			"fieldtype": "Column Break",
+			"label": "Column Break Settings"
+		},
+		{
+			"fieldname": "allow_upload",
+			"fieldtype": "Check",
+			"label": "Allow Upload",
+			"default": "0"
+		},
+		{
+			"fieldname": "allow_custom_css",
+			"fieldtype": "Check",
+			"label": "Allow Custom CSS",
+			"default": "0"
+		},
+		{
+			"fieldname": "allow_custom_fonts",
+			"fieldtype": "Check",
+			"label": "Allow Custom Fonts",
+			"default": "0"
+		},
+		{
+			"fieldname": "allow_animations",
+			"fieldtype": "Check",
+			"label": "Allow Animations",
+			"default": "1"
+		}
+	],
+	"permissions": [
+		{
+			"role": "System Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1
+		}
+	]
+}

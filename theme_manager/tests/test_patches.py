@@ -1,0 +1,99 @@
+import frappe
+from frappe.tests import IntegrationTestCase
+
+from theme_manager.patches.set_animations_default import SETTINGS, execute
+from theme_manager.tests.helpers import clear_caches
+
+FIELD = "allow_animations"
+
+
+def stored_value():
+	singles = frappe.qb.DocType("Singles")
+	rows = frappe.qb.from_(singles).select(singles.value).where((singles.doctype == SETTINGS) & (singles.field == FIELD)).run()
+	return rows[0][0] if rows else None
+
+
+def forget_value():
+	"""Make the field look as it does on a site that installed before it existed."""
+	singles = frappe.qb.DocType("Singles")
+	frappe.qb.from_(singles).delete().where((singles.doctype == SETTINGS) & (singles.field == FIELD)).run()
+	clear_caches()
+
+
+class TestSetAnimationsDefault(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_sets_the_default_when_nothing_was_ever_stored(self):
+		forget_value()
+		self.assertIsNone(stored_value())
+		execute()
+		self.assertEqual(stored_value(), "1")
+
+	def test_never_overwrites_a_choice_to_turn_it_off(self):
+		"""get_single_value returns 0 for 'never stored' and for 'stored as 0'. The patch must tell them apart."""
+		frappe.db.set_single_value(SETTINGS, FIELD, 0)
+		clear_caches()
+		execute()
+		self.assertEqual(stored_value(), "0")
+
+	def test_running_twice_changes_nothing(self):
+		forget_value()
+		execute()
+		execute()
+		self.assertEqual(stored_value(), "1")
+
+
+class TestAddEnterpriseThemes(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_adds_new_themes_and_removes_unused_high_contrast(self):
+		from theme_manager.patches import add_enterprise_themes as patch
+
+		frappe.get_doc({"doctype": "Theme", "theme_name": "High Contrast", "theme_code": "high_contrast", "status": "Draft", "is_system": 1}).insert(ignore_permissions=True)
+		patch.execute()
+		self.assertFalse(frappe.db.exists("Theme", "high_contrast"))
+		for code in ("sap_fiori_horizon", "microsoft_dynamics", "odoo_dark"):
+			self.assertTrue(frappe.db.exists("Theme", code), code)
+
+	def test_keeps_high_contrast_while_someone_uses_it(self):
+		from theme_manager.patches import add_enterprise_themes as patch
+
+		frappe.get_doc({"doctype": "Theme", "theme_name": "High Contrast", "theme_code": "high_contrast", "status": "Draft"}).insert(ignore_permissions=True)
+		frappe.db.set_single_value("Theme Manager Settings", "default_theme", "high_contrast")
+		patch.execute()
+		self.assertTrue(frappe.db.exists("Theme", "high_contrast"))
+
+
+class TestPrefixPrebuiltThemeNames(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_every_prebuilt_name_starts_with_the_prefix(self):
+		from theme_manager.presets import PRESETS
+
+		for preset in PRESETS:
+			self.assertTrue(preset["theme_name"].startswith("Auriga IT 0") or preset["theme_code"] == "erpnext_classic", preset["theme_name"])
+
+	def test_patch_numbers_an_old_name_and_keeps_the_code(self):
+		from theme_manager.patches.number_prebuilt_theme_names import execute as rename
+
+		frappe.db.set_value("Theme", "modern_dark", {"theme_name": "Auriga IT - Modern Dark", "description": "old"})
+		rename()
+		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "theme_name"), "Auriga IT 002")
+		self.assertTrue(frappe.db.get_value("Theme", "modern_dark", "description").startswith("Modern Dark:"))
+
+	def test_names_are_unique_and_in_order(self):
+		from theme_manager.presets import PRESETS
+
+		names = [p["theme_name"] for p in PRESETS if p["theme_code"] != "erpnext_classic"]
+		self.assertEqual(names, [f"Auriga IT {i:03d}" for i in range(1, len(PRESETS))])
+
+	def test_classic_keeps_its_standard_name(self):
+		from theme_manager.presets import PRESETS
+
+		self.assertEqual(PRESETS[0]["theme_name"], "ERPNext Classic")

@@ -1,0 +1,405 @@
+/* Theme Manager screens.
+ *
+ * Part 1 is the designer preview. It reads CSS variables set on .tm-preview itself,
+ * so the live desk is never touched.
+ * Part 2 is the library page.
+ */
+
+/* ---------- 1. Preview ---------- */
+
+.tm-preview {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	color: var(--text-color);
+	font-family: var(--font-stack);
+	font-size: var(--tm-font-size, 14px);
+	font-weight: var(--tm-font-weight, 400);
+	line-height: var(--tm-line-height, 1.5);
+	background: var(--bg-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-lg);
+}
+
+.tm-preview .tm-nav {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	height: var(--navbar-height, 56px);
+	padding: 0 16px;
+	color: var(--tm-on-header, var(--text-color));
+	background: var(--navbar-bg);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.tm-preview .tm-brand {
+	flex: 0 0 auto;
+	font-weight: 600;
+}
+
+.tm-preview .tm-search {
+	flex: 1 1 auto;
+	max-width: 240px;
+	padding: 4px 12px;
+	color: var(--tm-on-header, var(--text-muted));
+	background: color-mix(in srgb, currentColor 10%, transparent);
+	border-radius: var(--radius);
+}
+
+.tm-preview .tm-avatar {
+	display: grid;
+	place-items: center;
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	margin-left: auto;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--tm-on-primary, #fff);
+	background: var(--primary);
+	border-radius: 50%;
+}
+
+.tm-preview .tm-body {
+	display: flex;
+	min-height: 320px;
+}
+
+.tm-preview .tm-side {
+	display: var(--tm-sidebar-display, flex);
+	flex-direction: column;
+	gap: 2px;
+	flex: 0 0 min(var(--sidebar-width, 224px), 34%);
+	padding: 12px 8px;
+	color: var(--tm-on-sidebar, var(--text-color));
+	background: var(--desk-sidebar-bg, var(--surface-sidebar));
+	border-right: 1px solid var(--border-color);
+}
+
+/* Fixed icon lane so labels line up in every row. */
+.tm-preview .tm-side-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: var(--radius);
+}
+
+.tm-preview .tm-side-item.tm-selected {
+	font-weight: 600;
+	background: var(--highlight-color);
+}
+
+.tm-preview .tm-icon {
+	flex: 0 0 20px;
+	width: calc(16px * var(--tm-icon-scale, 1));
+	height: calc(16px * var(--tm-icon-scale, 1));
+	fill: none;
+	stroke: var(--tm-icon-side, currentColor);
+	stroke-width: var(--tm-icon-weight, 1.5);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0.8;
+}
+
+.tm-preview .tm-selected .tm-icon {
+	stroke: var(--tm-icon-active, currentColor);
+	opacity: 1;
+}
+
+.tm-preview .tm-main {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: var(--tm-spacing, 16px);
+}
+
+.tm-preview .tm-title-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.tm-preview h4 {
+	margin: 0;
+	font-size: var(--tm-heading-size, 18px);
+	line-height: 1.3;
+	color: var(--heading-color);
+}
+
+.tm-preview .tm-tabs {
+	display: flex;
+	gap: 20px;
+	background: var(--fg-color);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.tm-preview .tm-tab {
+	padding: 8px 0;
+	color: var(--text-light);
+}
+
+.tm-preview .tm-tab.tm-tab-active {
+	color: var(--text-color);
+	border-bottom: 2px solid var(--primary);
+}
+
+.tm-preview .tm-card {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+	background: var(--tm-form-bg, var(--fg-color));
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-md);
+}
+
+.tm-preview .tm-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px;
+}
+
+.tm-preview .tm-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.tm-preview label {
+	margin: 0;
+	font-size: var(--tm-label-size, 13px);
+	color: var(--text-muted);
+}
+
+.tm-preview .tm-input {
+	padding: 6px 10px;
+	color: var(--text-color);
+	background: var(--control-bg);
+	border: 1px solid transparent;
+	border-radius: var(--radius);
+}
+
+.tm-preview .tm-help {
+	margin: 0;
+	color: var(--text-muted);
+}
+
+.tm-preview .tm-link {
+	color: var(--tm-link, var(--primary));
+	text-decoration: underline;
+}
+
+.tm-preview .tm-table {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+/* Three fixed lanes: item grows, quantity and amount are fixed and right aligned. */
+.tm-preview .tm-tr {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 12px;
+	border-top: 1px solid var(--border-color);
+}
+
+.tm-preview .tm-tr:first-child {
+	border-top: 0;
+}
+
+.tm-preview .tm-tr > span:first-child { flex: 1 1 auto; }
+.tm-preview .tm-tr > span:nth-child(2) { flex: 0 0 48px; text-align: right; }
+.tm-preview .tm-tr > span:nth-child(3) { flex: 0 0 84px; text-align: right; }
+
+.tm-preview .tm-th {
+	font-size: var(--tm-label-size, 13px);
+	color: var(--text-muted);
+	background: var(--surface-gray-1, var(--control-bg));
+}
+
+.tm-preview .tm-highlight {
+	background: var(--highlight-color);
+}
+
+.tm-preview .tm-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.tm-preview .tm-btn {
+	padding: 5px 14px;
+	color: var(--text-color);
+	background: var(--btn-default-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--tm-btn-radius, var(--radius));
+}
+
+.tm-preview .tm-btn-primary {
+	color: var(--tm-on-primary, #fff);
+	background: var(--btn-primary, var(--primary));
+	border-color: transparent;
+}
+
+.tm-preview .tm-btn-disabled {
+	opacity: 0.5;
+}
+
+.tm-preview .tm-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.tm-preview .tm-chip {
+	padding: 0 10px;
+	font-size: 13px;
+	color: #fff;
+	border-radius: var(--tm-btn-radius, var(--radius));
+}
+
+.tm-preview .tm-success { background: var(--green-500); }
+.tm-preview .tm-warning { background: var(--orange-500); }
+.tm-preview .tm-error { background: var(--red-500); }
+
+/* ---------- 2. Library page ---------- */
+
+.tm-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 24px;
+}
+
+.tm-library {
+	flex: 1 1 52%;
+	min-width: 0;
+}
+
+/* The detail pane stays in view while the library scrolls. */
+.tm-detail {
+	position: sticky;
+	top: calc(var(--navbar-height, 56px) + var(--page-head-height, 48px) + 16px);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	flex: 1 1 48%;
+	min-width: 0;
+}
+
+.tm-detail-head {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.tm-detail-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.tm-detail-title h3 {
+	margin: 0;
+	font-size: 20px;
+	line-height: 1.3;
+}
+
+.tm-detail-meta {
+	margin: 0;
+	font-size: 14px;
+	color: var(--text-muted);
+}
+
+.tm-card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px;
+}
+
+.tm-theme-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.tm-theme-card:hover {
+	border-color: var(--outline-gray-3, var(--text-light));
+}
+
+.tm-theme-card:focus-visible,
+.tm-theme-card.tm-selected-card {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 1px var(--primary);
+	outline: none;
+}
+
+.tm-swatches {
+	display: flex;
+	height: 40px;
+	overflow: hidden;
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+}
+
+.tm-swatches span {
+	flex: 1;
+}
+
+/* Classic overrides nothing, so it has no colors to show. Say so instead of an empty bar. */
+.tm-swatches.tm-swatches-empty {
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	color: var(--text-muted);
+	background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--border-color) 45%, transparent) 6px 7px);
+}
+
+.tm-card-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+}
+
+.tm-card-title b {
+	flex: 0 1 auto;
+	min-width: 0;
+	font-size: 14px;
+	color: var(--heading-color);
+}
+
+.tm-card-desc {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	font-size: 13px;
+	color: var(--text-muted);
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+@media (max-width: 991px) {
+	.tm-layout {
+		flex-direction: column;
+	}
+
+	.tm-library,
+	.tm-detail {
+		position: static;
+		flex-basis: auto;
+		width: 100%;
+	}
+}

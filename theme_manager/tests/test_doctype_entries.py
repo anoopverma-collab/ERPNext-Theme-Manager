@@ -1,0 +1,40 @@
+import json
+import pathlib
+import unittest
+
+DOCTYPES = pathlib.Path(__file__).parents[1] / "theme_manager" / "doctype"
+LINK_FIELDS = {
+	"theme_manager_settings": "default_theme",
+	"theme_assignment": "theme",
+	"user_theme_preference": "selected_theme",
+	"theme": "base_theme",
+}
+
+
+class TestDoctypeEntries(unittest.TestCase):
+	def test_preference_has_no_new_entry(self):
+		"""The API creates preferences. Nobody adds one by hand."""
+		data = json.loads((DOCTYPES / "user_theme_preference" / "user_theme_preference.json").read_text())
+		self.assertEqual(data.get("in_create"), 1)
+
+	def test_theme_links_cannot_create_a_theme(self):
+		"""Themes are made in the Theme form. A link field must only pick one."""
+		for folder, field in LINK_FIELDS.items():
+			with self.subTest(doctype=folder):
+				script = (DOCTYPES / folder / f"{folder}.js").read_text()
+				self.assertIn(f'"{field}", "only_select", true', script)
+
+
+class TestAppIcon(unittest.TestCase):
+	def test_the_icon_file_ships_with_the_app_and_the_hooks_point_to_it(self):
+		import struct
+
+		root = pathlib.Path(__file__).parents[1]
+		icon = root / "public" / "images" / "theme_manager_logo.png"
+		data = icon.read_bytes()
+		self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+		width, height = struct.unpack(">II", data[16:24])
+		self.assertEqual(width, height, "an app icon is square")
+		hooks = (root / "hooks.py").read_text()
+		self.assertIn("/assets/theme_manager/images/theme_manager_logo.png", hooks)
+		self.assertIn("add_to_apps_screen", hooks)

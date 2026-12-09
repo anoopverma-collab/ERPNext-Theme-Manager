@@ -1,0 +1,51 @@
+{
+	"doctype": "DocType",
+	"name": "User Theme Preference",
+	"module": "Theme Manager",
+	"engine": "InnoDB",
+	"autoname": "field:user",
+	"naming_rule": "By fieldname",
+	"in_create": 1,
+	"track_changes": 1,
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"field_order": [
+		"user",
+		"selected_theme",
+		"last_applied_on"
+	],
+	"fields": [
+		{
+			"fieldname": "user",
+			"fieldtype": "Link",
+			"label": "User",
+			"options": "User",
+			"reqd": 1,
+			"unique": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "selected_theme",
+			"fieldtype": "Link",
+			"label": "Selected Theme",
+			"options": "Theme",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "last_applied_on",
+			"fieldtype": "Datetime",
+			"label": "Last Applied On",
+			"read_only": 1
+		}
+	],
+	"permissions": [
+		{
+			"role": "System Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"delete": 1
+		}
+	]
+}

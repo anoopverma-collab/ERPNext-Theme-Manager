@@ -1,0 +1,467 @@
+{
+	"doctype": "DocType",
+	"name": "Theme",
+	"module": "Theme Manager",
+	"engine": "InnoDB",
+	"autoname": "field:theme_code",
+	"naming_rule": "By fieldname",
+	"track_changes": 1,
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"search_fields": "theme_name,theme_type,status",
+	"title_field": "theme_name",
+	"show_title_field_in_link": 1,
+	"field_order": [
+		"general_tab",
+		"theme_name",
+		"theme_code",
+		"description",
+		"column_break_general",
+		"theme_type",
+		"base_theme",
+		"status",
+		"is_system",
+		"is_default",
+		"preview_image",
+		"colours_tab",
+		"colours_section",
+		"primary_colour",
+		"secondary_colour",
+		"background_colour",
+		"content_background",
+		"form_background",
+		"header_colour",
+		"sidebar_colour",
+		"text_colour",
+		"column_break_colours",
+		"secondary_text",
+		"button_colour",
+		"link_colour",
+		"icon_colour",
+		"active_icon_colour",
+		"border_colour",
+		"success_colour",
+		"warning_colour",
+		"error_colour",
+		"highlight_colour",
+		"typography_tab",
+		"font_family",
+		"font_weight",
+		"line_height",
+		"column_break_typography",
+		"font_size",
+		"heading_font_size",
+		"body_font_size",
+		"label_font_size",
+		"layout_tab",
+		"sidebar_visibility",
+		"sidebar_width",
+		"header_height",
+		"column_break_layout",
+		"content_spacing",
+		"border_radius",
+		"button_shape",
+		"animation_style",
+		"icon_size",
+		"icon_weight",
+		"components_tab",
+		"components_section",
+		"components",
+		"advanced_tab",
+		"custom_css",
+		"custom_font"
+	],
+	"fields": [
+		{
+			"fieldname": "general_tab",
+			"fieldtype": "Tab Break",
+			"label": "General"
+		},
+		{
+			"fieldname": "theme_name",
+			"fieldtype": "Data",
+			"label": "Theme Name",
+			"reqd": 1,
+			"unique": 1,
+			"in_list_view": 1,
+			"in_standard_filter": 1
+		},
+		{
+			"fieldname": "theme_code",
+			"fieldtype": "Data",
+			"label": "Theme Code",
+			"reqd": 1,
+			"unique": 1,
+			"set_only_once": 1,
+			"description": "Unique identifier, e.g. modern_light"
+		},
+		{
+			"fieldname": "description",
+			"fieldtype": "Small Text",
+			"label": "Description"
+		},
+		{
+			"fieldname": "column_break_general",
+			"fieldtype": "Column Break",
+			"label": "Column Break General"
+		},
+		{
+			"fieldname": "theme_type",
+			"fieldtype": "Select",
+			"label": "Theme Type",
+			"options": "Light\nDark\nCustom",
+			"default": "Custom",
+			"in_list_view": 1,
+			"in_standard_filter": 1
+		},
+		{
+			"fieldname": "base_theme",
+			"fieldtype": "Link",
+			"label": "Base Theme",
+			"options": "Theme",
+			"set_only_once": 1,
+			"description": "Starting point. The base theme is never changed."
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Draft\nActive\nInactive",
+			"default": "Draft",
+			"in_list_view": 1,
+			"in_standard_filter": 1
+		},
+		{
+			"fieldname": "is_system",
+			"fieldtype": "Check",
+			"label": "Pre-built Theme",
+			"read_only": 1,
+			"no_copy": 1,
+			"description": "Pre-built themes cannot be deleted."
+		},
+		{
+			"fieldname": "is_default",
+			"fieldtype": "Check",
+			"label": "Organization Default",
+			"read_only": 1,
+			"no_copy": 1
+		},
+		{
+			"fieldname": "preview_image",
+			"fieldtype": "Attach Image",
+			"label": "Preview Image"
+		},
+		{
+			"fieldname": "colours_tab",
+			"fieldtype": "Tab Break",
+			"label": "Colours"
+		},
+		{
+			"fieldname": "colours_section",
+			"fieldtype": "Section Break",
+			"label": "Colours",
+			"description": "Leave a colour empty to keep the standard ERPNext value."
+		},
+		{
+			"fieldname": "primary_colour",
+			"fieldtype": "Color",
+			"label": "Primary Colour"
+		},
+		{
+			"fieldname": "secondary_colour",
+			"fieldtype": "Color",
+			"label": "Secondary Colour"
+		},
+		{
+			"fieldname": "background_colour",
+			"fieldtype": "Color",
+			"label": "Background Colour"
+		},
+		{
+			"fieldname": "content_background",
+			"fieldtype": "Color",
+			"label": "Content Background"
+		},
+		{
+			"fieldname": "icon_colour",
+			"fieldtype": "Color",
+			"label": "Icon Colour",
+			"description": "Icons in the navbar, sidebar and page. A colour that is hard to see on a surface is skipped there. Blank follows the text colour."
+		},
+		{
+			"fieldname": "active_icon_colour",
+			"fieldtype": "Color",
+			"label": "Active Icon Colour",
+			"description": "The icon of the selected sidebar item and the active tab. Blank uses the Primary Colour."
+		},
+		{
+			"fieldname": "form_background",
+			"fieldtype": "Color",
+			"label": "Form Background"
+		},
+		{
+			"fieldname": "header_colour",
+			"fieldtype": "Color",
+			"label": "Header Colour"
+		},
+		{
+			"fieldname": "sidebar_colour",
+			"fieldtype": "Color",
+			"label": "Sidebar Colour"
+		},
+		{
+			"fieldname": "text_colour",
+			"fieldtype": "Color",
+			"label": "Text Colour"
+		},
+		{
+			"fieldname": "column_break_colours",
+			"fieldtype": "Column Break",
+			"label": "Column Break Colours"
+		},
+		{
+			"fieldname": "secondary_text",
+			"fieldtype": "Color",
+			"label": "Secondary Text"
+		},
+		{
+			"fieldname": "button_colour",
+			"fieldtype": "Color",
+			"label": "Button Colour"
+		},
+		{
+			"fieldname": "link_colour",
+			"fieldtype": "Color",
+			"label": "Link Colour"
+		},
+		{
+			"fieldname": "border_colour",
+			"fieldtype": "Color",
+			"label": "Border Colour"
+		},
+		{
+			"fieldname": "success_colour",
+			"fieldtype": "Color",
+			"label": "Success Colour"
+		},
+		{
+			"fieldname": "warning_colour",
+			"fieldtype": "Color",
+			"label": "Warning Colour"
+		},
+		{
+			"fieldname": "error_colour",
+			"fieldtype": "Color",
+			"label": "Error Colour"
+		},
+		{
+			"fieldname": "highlight_colour",
+			"fieldtype": "Color",
+			"label": "Highlight Colour"
+		},
+		{
+			"fieldname": "typography_tab",
+			"fieldtype": "Tab Break",
+			"label": "Typography"
+		},
+		{
+			"fieldname": "font_family",
+			"fieldtype": "Select",
+			"label": "Font Family",
+			"options": "\nSystem Default\nInter\nArial\nHelvetica\nVerdana\nTahoma\nTrebuchet MS\nGeorgia\nTimes New Roman\nCustom Font",
+			"description": "Custom Font uses the file attached on the Advanced tab."
+		},
+		{
+			"fieldname": "font_weight",
+			"fieldtype": "Select",
+			"label": "Font Weight",
+			"options": "\nNormal\nMedium\nSemibold\nBold"
+		},
+		{
+			"fieldname": "line_height",
+			"fieldtype": "Float",
+			"label": "Line Height",
+			"precision": "2",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "column_break_typography",
+			"fieldtype": "Column Break",
+			"label": "Column Break Typography"
+		},
+		{
+			"fieldname": "font_size",
+			"fieldtype": "Int",
+			"label": "Font Size (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "heading_font_size",
+			"fieldtype": "Int",
+			"label": "Heading Font Size (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "body_font_size",
+			"fieldtype": "Int",
+			"label": "Body Font Size (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "label_font_size",
+			"fieldtype": "Int",
+			"label": "Label Font Size (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "layout_tab",
+			"fieldtype": "Tab Break",
+			"label": "Layout"
+		},
+		{
+			"fieldname": "sidebar_visibility",
+			"fieldtype": "Check",
+			"label": "Sidebar Visibility",
+			"default": "1"
+		},
+		{
+			"fieldname": "sidebar_width",
+			"fieldtype": "Int",
+			"label": "Sidebar Width (px)",
+			"depends_on": "sidebar_visibility",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "header_height",
+			"fieldtype": "Int",
+			"label": "Header Height (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "column_break_layout",
+			"fieldtype": "Column Break",
+			"label": "Column Break Layout"
+		},
+		{
+			"fieldname": "content_spacing",
+			"fieldtype": "Int",
+			"label": "Content Spacing (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "border_radius",
+			"fieldtype": "Int",
+			"label": "Border Radius (px)",
+			"description": "0 keeps the standard value."
+		},
+		{
+			"fieldname": "button_shape",
+			"fieldtype": "Select",
+			"label": "Button Shape",
+			"options": "\nSquare\nRounded\nPill"
+		},
+		{
+			"fieldname": "animation_style",
+			"fieldtype": "Select",
+			"label": "Animation Style",
+			"options": "\nNeon Wave\nSpotlight\nFloating Button\nLiquid Glass\nDark Neon Lens\nBounce\nAurora\nShimmer\nRipple\nSlide Reveal\nSoft Pulse\nGlide",
+			"description": "Motion and surface effects for the navbar, sidebar, buttons, tabs, cards and dialogs. Forms and lists stay calm. Follows the browser reduce-motion setting."
+		},
+		{
+			"fieldname": "icon_size",
+			"fieldtype": "Select",
+			"label": "Icon Size",
+			"options": "\nSmall\nDefault\nLarge"
+		},
+		{
+			"fieldname": "icon_weight",
+			"fieldtype": "Select",
+			"label": "Icon Weight",
+			"options": "\nThin\nNormal\nBold",
+			"description": "Stroke thickness of icons."
+		},
+		{
+			"fieldname": "components_tab",
+			"fieldtype": "Tab Break",
+			"label": "Components"
+		},
+		{
+			"fieldname": "components_section",
+			"fieldtype": "Section Break",
+			"label": "Component Styles",
+			"description": "Style one part of the desk at a time. Applied on top of the palette. Not shown in the preview."
+		},
+		{
+			"fieldname": "components",
+			"fieldtype": "Table",
+			"label": "Components",
+			"options": "Theme Component"
+		},
+		{
+			"fieldname": "advanced_tab",
+			"fieldtype": "Tab Break",
+			"label": "Advanced"
+		},
+		{
+			"fieldname": "custom_css",
+			"fieldtype": "Code",
+			"label": "Custom CSS",
+			"options": "CSS",
+			"permlevel": 1,
+			"description": "Used only when custom CSS is allowed in Theme Manager Settings."
+		},
+		{
+			"fieldname": "custom_font",
+			"fieldtype": "Attach",
+			"label": "Custom Font",
+			"permlevel": 1,
+			"description": "A public .woff2, .woff, .ttf or .otf file up to 2 MB. Needs Allow Upload and Allow Custom Fonts in Theme Manager Settings."
+		}
+	],
+	"permissions": [
+		{
+			"role": "System Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"delete": 1,
+			"share": 1,
+			"export": 1
+		},
+		{
+			"role": "System Manager",
+			"read": 1,
+			"permlevel": 1,
+			"write": 1
+		},
+		{
+			"role": "Theme Administrator",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"delete": 0,
+			"share": 1
+		},
+		{
+			"role": "Theme Administrator",
+			"read": 1,
+			"permlevel": 1,
+			"write": 1
+		},
+		{
+			"role": "Theme Designer",
+			"read": 1,
+			"create": 1,
+			"write": 1,
+			"if_owner": 1
+		},
+		{
+			"role": "Theme Designer",
+			"read": 1
+		},
+		{
+			"role": "All",
+			"read": 1
+		}
+	]
+}

@@ -1,0 +1,11 @@
+{
+	"doctype": "Page",
+	"name": "theme-manager",
+	"page_name": "theme-manager",
+	"title": "Theme Manager",
+	"module": "Theme Manager",
+	"standard": "Yes",
+	"roles": [
+		{"role": "All"}
+	]
+}

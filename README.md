@@ -1,1 +1,150 @@
-# Theme-Manager-
+# Theme Manager
+
+Theme Manager lets administrators and users choose, design, preview and apply ERPNext themes without code. It is an independent Frappe app. It does not change ERPNext or Frappe files.
+
+## Requirements
+
+- Frappe 16 or later. The installer stops on an older version.
+- ERPNext. A Theme Assignment can link to a Company.
+
+## Install
+
+1. Run `bench get-app` or place the app in `apps/`.
+2. Run `bench --site <site> install-app theme_manager`.
+3. Run `bench --site <site> migrate`.
+
+The installer creates the roles Theme Administrator and Theme Designer. It also creates sixteen pre-built themes. ERPNext Classic keeps its name. The other fifteen are named Auriga IT 001 to Auriga IT 015. The description of each holds its style name, in this order: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo, Odoo Dark, Periwinkle, Dusty Violet, Steel Blue and Deep Teal. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets. The last four are built around one page color each: 6573B8, 797AA4, 4863A0 and 3C565B. Periwinkle and Dusty Violet use white cards. Steel Blue and Deep Teal are dark themes.
+
+## Use
+
+Open `/desk/theme-manager`. Select a theme to see a preview. The preview never changes the live desk. Saving a theme does not apply it. Select Apply to Me to use a theme.
+
+To make a new theme, select New Theme. Choose a Base Theme to copy its look. The base theme stays unchanged. Use Save as New on a theme to make a copy.
+
+Make a new theme only in the Theme form. Link fields for a theme, such as Default Theme, only pick an existing theme. They do not offer "Create a new Theme". Preferences are made by the app, so User Theme Preference has no New button.
+
+## Which theme a user sees
+
+Theme Manager picks the first Active theme in this order:
+
+1. The personal choice of the user. This needs Allow User Customization.
+2. The Theme Assignment for the user.
+3. The Theme Assignment for the Company of the user.
+4. The organization default in Theme Manager Settings.
+
+If none applies, the user sees standard ERPNext. ERPNext Classic overrides nothing. A blank field in any theme also keeps the standard ERPNext value.
+
+## Roles
+
+| Role | Can do |
+| --- | --- |
+| System Manager | Everything, including Theme Manager Settings |
+| Theme Administrator | Create, edit and activate themes. Set the organization theme. Manage assignments. Custom CSS and fonts. |
+| Theme Designer | Create Draft themes. Edit own themes. Cannot activate. |
+| All users | View themes and apply a personal theme |
+
+Theme Administrator cannot delete themes by default. Change this in the Role Permission Manager.
+
+## Settings
+
+Open Theme Manager Settings. Each switch applies to everyone except where noted.
+
+- **Enable Theme Manager**: turns all themes off when cleared.
+- **Allow User Customization**: lets users choose a personal theme.
+- **Allow Theme Creation**, **Allow Theme Editing**, **Allow Duplication**: control those actions for non-pre-built themes.
+- **Allow Custom CSS**: use the Custom CSS field of a theme.
+- **Allow Upload** and **Allow Custom Fonts**: both are needed to use a custom font.
+
+## Form background
+
+Content Background colors cards, forms and dialogs together. Set Form Background on the Colours tab to color the form body on its own. The tabs bar keeps the Content Background, so the tabs stand out. Leave Form Background empty to use Content Background for the body. The app does not check the contrast of text on a Form Background, so choose a color that works with the Text Colour.
+
+## Animation styles
+
+Set Animation Style on the Layout tab of a theme. The effects apply to the navbar, sidebar, buttons, tabs, cards and dialogs. Forms, lists and reports stay calm.
+
+| Style | Effect |
+| --- | --- |
+| Neon Wave | Glowing edges and a slow wave line on the navbar |
+| Spotlight | A soft light follows the pointer over cards and buttons |
+| Floating Button | Buttons lift on hover. The main action floats. |
+| Liquid Glass | Translucent, blurred surfaces over soft color pools |
+| Dark Neon Lens | Neon glow on focus and hover. The main action pulses. Best on dark themes. |
+| Bounce | Spring motion on buttons, tabs and cards |
+| Aurora | Faint color bands drift across the navbar. A soft tint sits at the top of the sidebar. |
+| Shimmer | A light sweep crosses the main button and cards on hover |
+| Ripple | A ring spreads from the center of a button or tab when you click it |
+| Slide Reveal | The page fades in. Cards and dialogs slide up one after another. |
+| Soft Pulse | The main action and the unread badge glow slowly, like breathing |
+| Glide | The tab underline grows on hover. Sidebar items and buttons slide a little. |
+
+Each style uses the Primary Colour of the theme. Motion stops when the browser asks to reduce motion. Clear Allow Animations in Theme Manager Settings to turn every style off.
+
+The pre-built themes use these styles: Modern Light uses Liquid Glass, Modern Dark uses Dark Neon Lens, Professional Blue uses Floating Button, Professional Green uses Spotlight and Minimal Grey uses Bounce. SAP Fiori Horizon uses Floating Button. Microsoft Dynamics uses Slide Reveal. SAP Fiori Evening uses Aurora. Odoo Dark uses Dark Neon Lens. Microsoft Dynamics Dark uses Spotlight. Odoo uses Bounce. Periwinkle uses Shimmer, Dusty Violet uses Glide, Steel Blue uses Ripple and Deep Teal uses Soft Pulse. ERPNext Classic has none. Liquid Glass needs a light header, because the glass lowers the contrast of header text.
+
+## Icons
+
+Four fields on a theme style the desk icons. Set Icon Colour and Active Icon Colour on the Colours tab. Set Icon Size and Icon Weight on the Layout tab.
+
+| Field | Effect |
+| --- | --- |
+| Icon Colour | Icons in the navbar, sidebar and page. Blank follows the text colour. |
+| Active Icon Colour | The icon of the selected sidebar item and the active tab. Blank uses the Primary Colour. |
+| Icon Size | Small or Large scales every icon. Default keeps the standard size. |
+| Icon Weight | Thin or Bold changes the stroke. Normal keeps the standard weight. |
+
+The app checks each icon color against the surface it sits on. A color needs a contrast of 3 to 1. If a color fails on one surface, the app skips it there only. For example, a dark icon color is skipped on a navy header and still used on a pale sidebar. Icons on the main button keep the button text color.
+
+When a theme has an animation style, icons grow a little on hover. Dark Neon Lens and Neon Wave also add a soft glow to the active sidebar icon. Motion stops when the browser asks to reduce motion. The styles cover the icons that Frappe draws. They do not change emoji or images.
+
+## Component styles
+
+The Components tab of a theme styles one part of the desk at a time: Navbar, Sidebar, Buttons, Primary Buttons, Forms, Inputs, Tables, Cards, Dialogs, Tabs, Workspace and Dashboard. Set the background, text, border and radius. Buttons, Inputs, Tables, Tabs and Dashboard also take hover or active colors. Component styles apply on top of the palette. The preview does not show them.
+
+## Custom CSS and fonts
+
+Only System Manager and Theme Administrator can edit Custom CSS and Custom Font. The app rejects `@import`, `javascript:`, `expression(`, `<` and `>` in Custom CSS.
+
+A custom font must be:
+
+- a `.woff2`, `.woff`, `.ttf` or `.otf` file,
+- public,
+- 2 MB or smaller,
+- named with letters, digits, `-`, `_` and `.` only.
+
+Set Font Family to Custom Font to use it.
+
+## Change history
+
+Theme, Theme Assignment, User Theme Preference and Theme Manager Settings keep a version history. Open the timeline of a record to see who changed what.
+
+## Tests
+
+Run all tests with `bench --site <site> run-tests --app theme_manager`.
+
+## UAT checklist
+
+Use a light theme and a dark theme. Run each check with the desk in Light mode and in Dark mode.
+
+| ID | Check | Expected result | Automated test |
+| --- | --- | --- | --- |
+| AT-001 | Open `/desk/theme-manager` | Available themes show | Manual |
+| AT-002 | Select a pre-built theme | A preview shows | Manual |
+| AT-003 | Select Apply to Me | The desk changes without a reload | `test_apply_and_reset_user_theme` |
+| AT-004 | Create a new theme | The theme saves | `test_designer_can_create_a_draft` |
+| AT-005 | Change Primary Colour | The preview changes | Manual |
+| AT-006 | Hide the sidebar | The sidebar changes in the preview and after Apply | `test_hidden_sidebar_adds_rule` |
+| AT-007 | Change Font Family | The font changes | `test_font_is_ignored_unless_allowed` |
+| AT-008 | Save a modified theme | The changes stay | Manual |
+| AT-009 | Save as New | A separate theme exists. The original is unchanged. | `test_duplicate_leaves_source_unchanged` |
+| AT-010 | Set the organization theme | Users without a choice see it | `test_theme_administrator_can_set_the_organization_theme` |
+| AT-011 | Choose a personal theme | The choice stays | `test_plain_user_can_apply_a_personal_theme` |
+| AT-012 | Log out and log in | The theme stays | Manual |
+| AT-013 | Reset the theme | The default look returns | `test_apply_and_reset_user_theme` |
+| AT-014 | Clear Enable Theme Manager | Standard ERPNext returns | `test_disabled_manager_restores_standard_look` |
+
+## Limits
+
+- A theme applies to the desk. It does not change the website, the login page or print formats.
+- Hiding the sidebar can leave an empty area on some pages.
+- The preview does not show component styles or custom fonts.
