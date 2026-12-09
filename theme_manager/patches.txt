@@ -16,3 +16,4 @@ theme_manager.patches.assign_new_animation_styles
 theme_manager.patches.add_icon_settings
 theme_manager.patches.remove_colour_themes
 theme_manager.patches.rewrite_theme_descriptions
+theme_manager.patches.add_sky_blue_theme

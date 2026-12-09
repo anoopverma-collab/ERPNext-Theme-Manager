@@ -37,40 +37,40 @@ These shots come from the local site. Each page is shown with a light and a dark
 | --- | --- |
 | ![Settings](docs/screenshots/real/light-theme-manager-settings.png) | ![Assignment](docs/screenshots/real/dark-assignment-form.png) |
 
-### Real desk screens on all 12 themes
-Each sheet shows one real screen on ERPNext Classic and Auriga IT 001 to 011. The data is the same on every theme. The form, list and reports are for company Anoop Exports. Single images are in `docs/screenshots/all-themes/`.
+### Real desk screens on 6 themes
+Each sheet shows one real screen on Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). The data is the same on every theme. The form, list and reports are for company Anoop Exports. Single images are in `docs/screenshots/all-themes/`.
 
 **Purchase Order form.** PUR-ORD-2026-00198: items, taxes and totals.
 
-![Purchase Order form on 12 themes](docs/screenshots/all-themes/purchase-order-form-all-themes.png)
+![Purchase Order form on 6 themes](docs/screenshots/all-themes/purchase-order-form-all-themes.png)
 
 **Purchase Order list.** Filtered to Anoop Exports, with the status label and the billed and received bars.
 
-![Purchase Order list on 12 themes](docs/screenshots/all-themes/purchase-order-list-all-themes.png)
+![Purchase Order list on 6 themes](docs/screenshots/all-themes/purchase-order-list-all-themes.png)
 
 **Purchase Order Analysis report.** Chart and rows for Anoop Exports, 1 July to 9 December 2026.
 
-![Purchase Order Analysis report on 12 themes](docs/screenshots/all-themes/purchase-order-analysis-all-themes.png)
+![Purchase Order Analysis report on 6 themes](docs/screenshots/all-themes/purchase-order-analysis-all-themes.png)
 
 **General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
 
-![General Ledger report on 12 themes](docs/screenshots/all-themes/general-ledger-all-themes.png)
+![General Ledger report on 6 themes](docs/screenshots/all-themes/general-ledger-all-themes.png)
 
 **Supplier master.** Liya Exports, overview tab.
 
-![Supplier master on 12 themes](docs/screenshots/all-themes/supplier-all-themes.png)
+![Supplier master on 6 themes](docs/screenshots/all-themes/supplier-all-themes.png)
 
 **Buying module page.** Charts, number cards and report links.
 
-![Buying module page on 12 themes](docs/screenshots/all-themes/buying-all-themes.png)
+![Buying module page on 6 themes](docs/screenshots/all-themes/buying-all-themes.png)
 
 **Selling module page.** Charts, number cards and report links.
 
-![Selling module page on 12 themes](docs/screenshots/all-themes/selling-all-themes.png)
+![Selling module page on 6 themes](docs/screenshots/all-themes/selling-all-themes.png)
 
 **Desk home.** The apps screen.
 
-![Desk home on 12 themes](docs/screenshots/all-themes/desk-home-all-themes.png)
+![Desk home on 6 themes](docs/screenshots/all-themes/desk-home-all-themes.png)
 
 ### Same screen, four themes
 The same Purchase Order on Auriga IT 002, 003, 009 and 010. More screens are in `docs/screenshots/compare/`.
@@ -78,11 +78,11 @@ The same Purchase Order on Auriga IT 002, 003, 009 and 010. More screens are in 
 ![Purchase Order on four themes](docs/screenshots/compare/purchase-order-compare.png)
 
 ### Themes
-Each shot shows the library with one theme applied. All 12 are in `docs/screenshots/themes/`.
+Each shot shows the library with one theme applied. All 6 are in `docs/screenshots/themes/`.
 
-| Auriga IT 002 | Auriga IT 007 | Auriga IT 010 |
+| Auriga IT 002 | Auriga IT 010 | Auriga IT 012 (Sky Blue) |
 | --- | --- | --- |
-| ![002](docs/screenshots/themes/02-modern-dark.png) | ![007](docs/screenshots/themes/07-sap-fiori-evening.png) | ![010](docs/screenshots/themes/10-odoo.png) |
+| ![002](docs/screenshots/themes/02-modern-dark.png) | ![010](docs/screenshots/themes/10-odoo.png) | ![012](docs/screenshots/themes/12-sky-blue.png) |
 
 
 ## Requirements
@@ -96,7 +96,7 @@ Each shot shows the library with one theme applied. All 12 are in `docs/screensh
 2. Run `bench --site <site> install-app theme_manager`.
 3. Run `bench --site <site> migrate`.
 
-The installer creates the roles Theme Administrator and Theme Designer. It also creates twelve pre-built themes. ERPNext Classic keeps its name. The other eleven are named Auriga IT 001 to Auriga IT 011. In this order, they are: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo and Odoo Dark. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets.
+The installer creates the roles Theme Administrator and Theme Designer. It also creates thirteen pre-built themes. ERPNext Classic keeps its name. The other twelve are named Auriga IT 001 to Auriga IT 012. In this order, they are: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo, Odoo Dark and Sky Blue. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets.
 
 ## Use
 
@@ -167,7 +167,7 @@ Set Animation Style on the Layout tab of a theme. The effects apply to the navba
 
 Each style uses the Primary Colour of the theme. Motion stops when the browser asks to reduce motion. Clear Allow Animations in Theme Manager Settings to turn every style off.
 
-The pre-built themes use these styles: Modern Light uses Liquid Glass, Modern Dark uses Dark Neon Lens, Professional Blue uses Floating Button, Professional Green uses Spotlight and Minimal Grey uses Bounce. SAP Fiori Horizon uses Floating Button. Microsoft Dynamics uses Slide Reveal. SAP Fiori Evening uses Aurora. Odoo Dark uses Dark Neon Lens. Microsoft Dynamics Dark uses Spotlight. Odoo uses Bounce. Shimmer, Ripple, Soft Pulse and Glide are available for your own themes. ERPNext Classic has none. Liquid Glass needs a light header, because the glass lowers the contrast of header text.
+The pre-built themes use these styles: Modern Light uses Liquid Glass, Modern Dark uses Dark Neon Lens, Professional Blue uses Floating Button, Professional Green uses Spotlight and Minimal Grey uses Bounce. SAP Fiori Horizon uses Floating Button. Microsoft Dynamics uses Slide Reveal. SAP Fiori Evening uses Aurora. Odoo Dark uses Dark Neon Lens. Microsoft Dynamics Dark uses Spotlight. Odoo uses Bounce. Sky Blue uses Glide. Shimmer, Ripple and Soft Pulse are available for your own themes. ERPNext Classic has none. Liquid Glass needs a light header, because the glass lowers the contrast of header text.
 
 ## Icons
 

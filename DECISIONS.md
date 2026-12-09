@@ -11,7 +11,7 @@ Choices made where the specification was silent, unclear or not possible as writ
 ## Themes
 
 4. **ERPNext Classic overrides nothing.** It is the standard look. A blank or zero field in any theme also keeps the standard value.
-5. **Names.** ERPNext Classic keeps its name. The other pre-built themes are Auriga IT 001 to 011. The description is one plain line about the colors, with no style name. The style names are in the User Guide.
+5. **Names.** ERPNext Classic keeps its name. The other pre-built themes are Auriga IT 001 to 012. The description is one plain line about the colors, with no style name. The style names are in the User Guide.
 6. **ERPNext Classic is first in the library.** The library sorts by name, then moves Classic to the front. The Theme list view in the desk sorts by creation date, oldest first. Classic was created first, so it leads. A theme you make goes to the end.
 7. **Pre-built themes are locked** with `is_system`. Users copy them with **Save as New**. Only trusted patches change them with `frappe.db.set_value`.
 8. **Page-color themes 012 to 015 were removed.** They were Periwinkle, Dusty Violet, Steel Blue and Deep Teal. The patch `remove_colour_themes` moves their users to the closest theme, so nobody is left with a missing theme. The animation styles they used stay available.

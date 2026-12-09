@@ -8,7 +8,7 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 
 | File | Shows |
 | --- | --- |
-| `01-library.png` | The theme library on Auriga IT 002 (Modern Dark), which is the applied theme: 12 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
+| `01-library.png` | The theme library on Auriga IT 002 (Modern Dark), which is the applied theme: 13 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
 | `02-library-preview.png` | A selected card (Auriga IT 005) with its preview and the **Apply to Me** and **Open** buttons. |
 | `03-theme-general.png` | The General tab of a pre-built theme (Auriga IT 001). The form is read-only and a banner says to use **Save as New**. |
 | `04-theme-colours.png` | The Colours tab of Auriga IT 002, on the Modern Dark desk: primary, background, content, form, header, sidebar, text, button, link, border and icon colors. |
@@ -18,26 +18,20 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 | `08-theme-advanced.png` | The Advanced tab on a new, unsaved theme with sample Custom CSS and the Custom Font field. |
 | `10-assignments.png` | The Theme Assignment list with two sample assignments: a user (Auriga IT 002) and a company, Anoop Exports (Auriga IT 003). |
 | `11-assignment-form.png` | A saved Theme Assignment: assignment level, company, theme and status. |
-| `12-theme-list.png` | The Theme list in the desk: 12 themes, with ERPNext Classic first. |
+| `12-theme-list.png` | The Theme list in the desk: 13 themes, with ERPNext Classic first. |
 
 ## `themes/`: the library with one theme applied
 
-Each image shows the Theme Manager library with that theme applied to the user. The text under each name is the description on the library card.
+Six themes are shown. Each image shows the Theme Manager library with that theme applied to the user. The text under each name is the description on the library card.
 
 | File | Theme | Description |
 | --- | --- | --- |
-| `00-erpnext-classic.png` | ERPNext Classic | Standard ERPNext appearance |
 | `01-modern-light.png` | Auriga IT 001 | Light desk with a white header and a blue accent |
 | `02-modern-dark.png` | Auriga IT 002 | Dark navy desk with a soft blue accent |
 | `03-professional-blue.png` | Auriga IT 003 | Light desk with a navy header and blue buttons |
-| `04-professional-green.png` | Auriga IT 004 | Light desk with a deep green header and green buttons |
-| `05-minimal-grey.png` | Auriga IT 005 | Light grey desk with a white header and no bright color |
-| `06-sap-fiori-horizon.png` | Auriga IT 006 | Light desk with a slate header and blue buttons |
-| `07-sap-fiori-evening.png` | Auriga IT 007 | Dark desk with a near-black header and a light blue accent |
-| `08-microsoft-dynamics.png` | Auriga IT 008 | Light desk with a navy header on a warm grey page |
 | `09-microsoft-dynamics-dark.png` | Auriga IT 009 | Dark charcoal desk with a bright blue accent |
 | `10-odoo.png` | Auriga IT 010 | Light desk with a plum header and a soft grey page |
-| `11-odoo-dark.png` | Auriga IT 011 | Dark desk with a deep plum header and a pink-violet accent |
+| `12-sky-blue.png` | Auriga IT 012 | Light desk with a sky blue header and blue buttons |
 
 ## `real/`: real desk screens, light and dark
 
@@ -68,9 +62,9 @@ Each `-compare.png` sheet puts the same record on several themes, with the theme
 | `supplier-anoop-*` | Supplier Anoop Supplier, overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) | 001, 002, 003, 007, 009, 010 |
 | `desk-home-*` | The desk home, the apps screen (`/desk`) | 001, 002, 003, 007, 009, 010 |
 
-## `all-themes/`: real screens on all 12 themes
+## `all-themes/`: real screens on 6 themes
 
-The files named `<screen>-all-themes.png` are 4 by 3 sheets with the theme name above each image. The single images are named `<screen>-NN.png`, where `NN` is `00` for ERPNext Classic and `01` to `11` for Auriga IT 001 to 011.
+The themes are Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). The files named `<screen>-all-themes.png` are 3 by 2 sheets with the theme name above each image. The single images are named `<screen>-NN.png`, where `NN` is the theme number: `01`, `02`, `03`, `09`, `10` or `12`.
 
 | Screen | Shows |
 | --- | --- |

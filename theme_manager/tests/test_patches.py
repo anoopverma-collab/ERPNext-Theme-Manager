@@ -122,8 +122,8 @@ class TestRemoveColourThemes(IntegrationTestCase):
 	def test_a_user_of_a_removed_theme_moves_to_the_closest_one(self):
 		from theme_manager.patches.remove_colour_themes import execute
 
-		self._bring_back("deep_teal", "Auriga IT 015")
-		self._bring_back("periwinkle", "Auriga IT 012")
+		self._bring_back("deep_teal", "Old Deep Teal")
+		self._bring_back("periwinkle", "Old Periwinkle")
 		frappe.db.delete("User Theme Preference", {"user": "Administrator"})
 		frappe.get_doc({"doctype": "User Theme Preference", "user": "Administrator", "selected_theme": "deep_teal"}).insert(ignore_permissions=True)
 		frappe.db.set_single_value("Theme Manager Settings", "default_theme", "periwinkle")
@@ -152,3 +152,23 @@ class TestRewriteThemeDescriptions(IntegrationTestCase):
 		execute()
 		self.assertEqual(frappe.db.get_value("Theme", "odoo", "description"), "Light desk with a plum header and a soft grey page")
 		self.assertEqual(frappe.db.get_value("Theme", "tm_own_text", "description"), "My own words")
+
+
+class TestAddSkyBlueTheme(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_patch_adds_the_theme_once_and_leaves_the_rest(self):
+		from theme_manager.patches.add_sky_blue_theme import execute
+
+		if frappe.db.exists("Theme", "sky_blue"):
+			# Pre-built themes refuse deletion. Unlock it inside this transaction, which rolls back.
+			frappe.db.set_value("Theme", "sky_blue", {"is_system": 0, "is_default": 0})
+			frappe.delete_doc("Theme", "sky_blue", force=True, ignore_permissions=True)
+		before = frappe.db.count("Theme")
+		execute()
+		execute()
+		self.assertEqual(frappe.db.count("Theme"), before + 1)
+		theme = frappe.get_doc("Theme", "sky_blue")
+		self.assertEqual((theme.theme_name, theme.status, theme.is_system), ("Auriga IT 012", "Active", 1))

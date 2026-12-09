@@ -10,6 +10,7 @@ the header, sidebar and primary button is picked automatically for contrast.
 
 from theme_manager.preset_base import LIGHT_STATUS, MODERN_BASE
 from theme_manager.presets_enterprise import ENTERPRISE_PRESETS
+from theme_manager.presets_extra import EXTRA_PRESETS
 
 PRESETS = [
 	{
@@ -157,4 +158,4 @@ PRESETS = [
 	},
 ]
 
-PRESETS += ENTERPRISE_PRESETS
+PRESETS += ENTERPRISE_PRESETS + EXTRA_PRESETS

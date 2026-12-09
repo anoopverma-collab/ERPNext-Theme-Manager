@@ -19,6 +19,7 @@ EXPECTED = {
 	"microsoft_dynamics_dark": "Spotlight",
 	"odoo": "Bounce",
 	"odoo_dark": "Dark Neon Lens",
+	"sky_blue": "Glide",
 }
 
 

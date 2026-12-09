@@ -88,10 +88,11 @@ Test modules: `test_css.py` (CSS), `test_effects.py` (EFF), `test_icons.py` (ICN
 | PAT-03 | Patch is repeatable | Run twice | Same result | Auto: PAT `test_running_twice_changes_nothing` |
 | PAT-04 | New themes added, High Contrast removed | Run the patch | New themes exist. Unused High Contrast is gone. | Auto: PAT `TestAddEnterpriseThemes` |
 | PAT-05 | Used High Contrast stays | Use it as the default, run the patch | The theme stays | Auto: PAT `test_keeps_high_contrast_while_someone_uses_it` |
-| PAT-06 | Names | Run the rename patch | Names are Auriga IT 001 to 011. Codes stay. | Auto: PAT `TestPrefixPrebuiltThemeNames` |
+| PAT-06 | Names | Run the rename patch | Names are Auriga IT 001 to 012. Codes stay. | Auto: PAT `TestPrefixPrebuiltThemeNames` |
 | PAT-08 | Retire the page-color themes | Run `remove_colour_themes` with users on them | The four themes are gone. Users move to Modern Light or Modern Dark. | Auto: PAT `TestRemoveColourThemes` |
 | PAT-09 | Plain descriptions | Run `rewrite_theme_descriptions` | Pre-built themes get the short text. Own themes are unchanged. | Auto: PAT `TestRewriteThemeDescriptions`, EFF `TestDescriptions` |
-| PAT-07 | Theme count | Count themes | 12 | Auto: `test_theme.py` |
+| PAT-10 | Add Sky Blue | Run `add_sky_blue_theme` twice | Auriga IT 012 exists once. No other theme changes. | Auto: PAT `TestAddSkyBlueTheme` |
+| PAT-07 | Theme count | Count themes | 13 | Auto: `test_theme.py` |
 
 ## 8. Permissions and forms
 

@@ -25,7 +25,7 @@ Theme Manager changes the look of the ERPNext desk. You choose a theme, and the 
 1. Open the apps screen and select **Theme Manager**. You can also open `/desk/theme-manager`.
 2. Read the cards on the left. Each card shows the colors of one theme.
 
-ERPNext Classic is always the first card. It is the standard ERPNext look. The other 11 themes are named Auriga IT 001 to Auriga IT 011.
+ERPNext Classic is always the first card. It is the standard ERPNext look. The other 12 themes are named Auriga IT 001 to Auriga IT 012.
 
 ![The theme library](screenshots/pages/01-library.png)
 
@@ -68,18 +68,19 @@ ERPNext Classic overrides nothing.
 | Auriga IT 009 | Microsoft Dynamics Dark | Dark | Spotlight |
 | Auriga IT 010 | Odoo | Light | Bounce |
 | Auriga IT 011 | Odoo Dark | Dark | Dark Neon Lens |
+| Auriga IT 012 | Sky Blue | Light | Glide |
 
 The SAP, Microsoft Dynamics and Odoo themes are original palettes in a similar style. They use no logos or brand assets.
 
-You can see each theme on the same page in `docs/screenshots/themes/`.
+Six themes on the same page are in `docs/screenshots/themes/`.
 
-| ERPNext Classic | Auriga IT 002 | Auriga IT 007 |
+| Auriga IT 001 | Auriga IT 002 | Auriga IT 003 |
 | --- | --- | --- |
-| ![Classic](screenshots/themes/00-erpnext-classic.png) | ![002](screenshots/themes/02-modern-dark.png) | ![007](screenshots/themes/07-sap-fiori-evening.png) |
+| ![001](screenshots/themes/01-modern-light.png) | ![002](screenshots/themes/02-modern-dark.png) | ![003](screenshots/themes/03-professional-blue.png) |
 
-| Auriga IT 010 | Auriga IT 011 |
-| --- | --- |
-| ![010](screenshots/themes/10-odoo.png) | ![011](screenshots/themes/11-odoo-dark.png) |
+| Auriga IT 009 | Auriga IT 010 | Auriga IT 012 (Sky Blue) |
+| --- | --- | --- |
+| ![009](screenshots/themes/09-microsoft-dynamics-dark.png) | ![010](screenshots/themes/10-odoo.png) | ![012](screenshots/themes/12-sky-blue.png) |
 
 ---
 
@@ -374,41 +375,41 @@ The Supplier overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) 
 
 ![Desk home on six themes](screenshots/compare/desk-home-compare.png)
 
-### 7.8 Real screens on all 12 themes
+### 7.8 Real screens on 6 themes
 
-Each sheet shows one real screen on ERPNext Classic and Auriga IT 001 to 011. The data is the same on every theme.
+Each sheet shows one real screen on Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). The data is the same on every theme.
 
 **Purchase Order form.** PUR-ORD-2026-00198: items, taxes and totals.
 
-![Purchase Order form on 12 themes](screenshots/all-themes/purchase-order-form-all-themes.png)
+![Purchase Order form on 6 themes](screenshots/all-themes/purchase-order-form-all-themes.png)
 
 **Purchase Order list.** Filtered to Anoop Exports, with the status label and the billed and received bars.
 
-![Purchase Order list on 12 themes](screenshots/all-themes/purchase-order-list-all-themes.png)
+![Purchase Order list on 6 themes](screenshots/all-themes/purchase-order-list-all-themes.png)
 
 **Purchase Order Analysis report.** Chart and rows for Anoop Exports, 1 July to 9 December 2026.
 
-![Purchase Order Analysis report on 12 themes](screenshots/all-themes/purchase-order-analysis-all-themes.png)
+![Purchase Order Analysis report on 6 themes](screenshots/all-themes/purchase-order-analysis-all-themes.png)
 
 **General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
 
-![General Ledger report on 12 themes](screenshots/all-themes/general-ledger-all-themes.png)
+![General Ledger report on 6 themes](screenshots/all-themes/general-ledger-all-themes.png)
 
 **Supplier master.** Liya Exports, overview tab.
 
-![Supplier master on 12 themes](screenshots/all-themes/supplier-all-themes.png)
+![Supplier master on 6 themes](screenshots/all-themes/supplier-all-themes.png)
 
 **Buying module page.** Charts, number cards and report links.
 
-![Buying module page on 12 themes](screenshots/all-themes/buying-all-themes.png)
+![Buying module page on 6 themes](screenshots/all-themes/buying-all-themes.png)
 
 **Selling module page.** Charts, number cards and report links.
 
-![Selling module page on 12 themes](screenshots/all-themes/selling-all-themes.png)
+![Selling module page on 6 themes](screenshots/all-themes/selling-all-themes.png)
 
 **Desk home.** The apps screen.
 
-![Desk home on 12 themes](screenshots/all-themes/desk-home-all-themes.png)
+![Desk home on 6 themes](screenshots/all-themes/desk-home-all-themes.png)
 
 ## What Theme Manager does not change
 
