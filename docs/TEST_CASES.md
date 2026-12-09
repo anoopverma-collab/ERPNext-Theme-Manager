@@ -16,6 +16,7 @@ Test modules: `test_css.py` (CSS), `test_effects.py` (EFF), `test_icons.py` (ICN
 | LIB-05 | Apply to Me | Select **Apply to Me** | The desk changes without a reload | Auto: FNC apply and reset tests |
 | LIB-06 | Reset | Apply Classic | The standard look returns | Auto: FNC apply and reset tests |
 | LIB-07 | Only Active themes apply | Apply an Inactive theme | Refused | Auto: PRM `test_only_active_themes_can_be_applied` |
+| LIB-09 | Open tab updates live | Keep one tab open. Change the theme in a second session. | The first tab restyles without a reload. Also for an edit of the applied theme. | Auto: PRM `TestLiveUpdate`, DTE `test_open_tabs_listen_for_theme_changes`. Browser check done once with two sessions. |
 | LIB-08 | Apply to Everyone | As a manager, select **Apply to Everyone** | Users without a choice see the theme | Auto: PRM `test_theme_administrator_can_set_the_organization_theme` |
 
 ## 2. Which theme wins

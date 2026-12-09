@@ -6,6 +6,8 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 ## [Unreleased]
 
 ### Added
+- **Open tabs update by themselves.** When a theme, an assignment, a setting or a personal choice changes, the server sends a realtime event and every affected open tab loads its theme again. Nobody reloads. Saving a theme also refreshes your own tab. Checked with two browser sessions: one session changed the theme and the other restyled at once.
+- **Same screen on four themes.** Purchase Order, Purchase Receipt, Supplier, Buying and Selling, each with the same record on Auriga IT 002, 003, 009 and 010.
 - **Real desk screenshots** of a form, a report, a list, System Settings, Theme Manager Settings and Theme Assignment, each in a light and a dark theme.
 - **Status dots and progress bars on dark themes.** Frappe drew the status dot with a dark tint and the empty progress bar with a fixed gray, so both nearly vanished on the Purchase Order list and other lists. Dark themes now use the bright status colors and a visible track.
 - **Documentation.** User Guide (Markdown and PDF), screenshots, decisions, test cases and release notes in `docs/`.

@@ -40,6 +40,11 @@ These shots come from the local site. Each page is shown with a light and a dark
 | --- | --- |
 | ![Settings](docs/screenshots/real/light-theme-manager-settings.png) | ![Assignment](docs/screenshots/real/dark-assignment-form.png) |
 
+### Same screen, four themes
+The same Purchase Order on Auriga IT 002, 003, 009 and 010. More screens are in `docs/screenshots/compare/`.
+
+![Purchase Order on four themes](docs/screenshots/compare/purchase-order-compare.png)
+
 ### Themes
 Each shot shows the library with one theme applied. All 12 are in `docs/screenshots/themes/`.
 

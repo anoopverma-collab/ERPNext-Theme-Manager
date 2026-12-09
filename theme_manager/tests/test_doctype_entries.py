@@ -27,6 +27,16 @@ class TestDoctypeEntries(unittest.TestCase):
 			with self.subTest(file=path.name):
 				self.assertIn("Users who chose their own theme keep it.", path.read_text())
 
+	def test_open_tabs_listen_for_theme_changes(self):
+		root = DOCTYPES.parents[1]
+		loader = (root / "public" / "js" / "theme_loader.js").read_text()
+		self.assertIn('frappe.realtime.on("theme_manager_changed"', loader)
+		self.assertIn("theme_manager.api.get_active_theme", loader)
+		# The endpoint allows GET only. xcall sends POST and is refused.
+		self.assertIn('type: "GET"', loader)
+		self.assertNotIn('xcall("theme_manager.api.get_active_theme"', loader)
+		self.assertIn("theme_manager.loader.refresh()", (DOCTYPES / "theme" / "theme.js").read_text())
+
 	def test_theme_links_cannot_create_a_theme(self):
 		"""Themes are made in the Theme form. A link field must only pick one."""
 		for folder, field in LINK_FIELDS.items():

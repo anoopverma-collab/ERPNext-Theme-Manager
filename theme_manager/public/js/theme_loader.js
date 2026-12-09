@@ -31,6 +31,28 @@ theme_manager.ThemeLoader = class ThemeLoader {
 		this.render(payload);
 	}
 
+	// Fetch the theme again, e.g. after the server says it changed. Waits a moment so a burst is one call.
+	refresh() {
+		clearTimeout(this.refresh_timer);
+		this.refresh_timer = setTimeout(
+			// get_active_theme allows GET only, and xcall sends POST.
+			() =>
+				frappe.call({
+					method: "theme_manager.api.get_active_theme",
+					type: "GET",
+					callback: (response) => this.update(response.message),
+				}),
+			300
+		);
+	}
+
+	// The server sends this event when a theme, an assignment or a setting changes.
+	listen() {
+		if (this.listening || !frappe.realtime || !frappe.realtime.on) return;
+		this.listening = true;
+		frappe.realtime.on("theme_manager_changed", () => this.refresh());
+	}
+
 	remove() {
 		const style = document.getElementById(this.style_id);
 		if (style) style.remove();
@@ -178,3 +200,4 @@ theme_manager.PreviewPane = class PreviewPane {
 
 theme_manager.loader = new theme_manager.ThemeLoader();
 theme_manager.loader.render(frappe.boot && frappe.boot.theme_manager);
+if (window.jQuery) jQuery(document).on("startup", () => theme_manager.loader.listen());

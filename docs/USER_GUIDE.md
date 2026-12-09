@@ -298,7 +298,7 @@ Theme, Theme Assignment, User Theme Preference and Theme Manager Settings keep a
 
 | Problem | Answer |
 | --- | --- |
-| The desk did not change after I applied a theme. | Hard-refresh with Ctrl+Shift+R. |
+| The desk did not change after I applied a theme. | Open tabs update by themselves. If one does not, reload it. After an app update, hard-refresh once with Ctrl+Shift+R. |
 | I cannot apply a theme. | Check that the theme is Active and that **Allow User Customization** is set. |
 | I see **Apply to Me** only. | You cannot create themes. Only users with Create permission on Theme see **Apply to Everyone**. |
 | A color looks different from my setting. | The app skips an icon or text color that fails the contrast check on one surface. |
@@ -343,6 +343,30 @@ These screens come from the local site. Each is shown with a light theme (Auriga
 ![Theme Assignment list, light](screenshots/real/light-theme-assignments.png)
 
 ![Theme Assignment form, dark](screenshots/real/dark-assignment-form.png)
+
+### 7.6 The same screen on four themes
+
+Each image shows one record on four themes: Auriga IT 002, 003, 009 and 010. The data is the same in all four. Only the theme changes.
+
+**Purchase Order** (PUR-ORD-2026-00198, company Anoop Exports)
+
+![Purchase Order on four themes](screenshots/compare/purchase-order-compare.png)
+
+**Purchase Receipt** (PR-26-00134)
+
+![Purchase Receipt on four themes](screenshots/compare/purchase-receipt-compare.png)
+
+**Supplier master** (Liya Exports)
+
+![Supplier on four themes](screenshots/compare/supplier-compare.png)
+
+**Buying module**
+
+![Buying on four themes](screenshots/compare/buying-compare.png)
+
+**Selling module**
+
+![Selling on four themes](screenshots/compare/selling-compare.png)
 
 ## What Theme Manager does not change
 

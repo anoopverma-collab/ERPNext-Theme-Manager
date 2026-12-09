@@ -16,6 +16,7 @@ LIBRARY_FIELDS = [
 ]
 MAX_PREVIEW_PAYLOAD = 20_000
 CLASSIC_THEME = "erpnext_classic"
+CHANGED_EVENT = "theme_manager_changed"
 
 
 def boot_session(bootinfo):
@@ -213,8 +214,10 @@ def drop_boot_cache(user: str | None = None):
 	"""The desk boot payload is cached per user. Drop it so a new theme shows on reload.
 
 	No user means everyone, e.g. when the organization default or a theme changes.
+	Open desk tabs hear the realtime event and fetch their theme again, so nobody reloads.
 	"""
 	if user:
 		frappe.cache.hdel("bootinfo", user)
 	else:
 		frappe.cache.delete_key("bootinfo")
+	frappe.publish_realtime(CHANGED_EVENT, user=user, after_commit=True)

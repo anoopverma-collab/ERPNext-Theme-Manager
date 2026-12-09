@@ -54,6 +54,10 @@ Choices made where the specification was silent, unclear or not possible as writ
 29. **No role names in the code.** Access follows the DocType permissions. Reading a theme is enough to apply it to yourself. Creating a theme is enough to apply one to everyone. Users who can write all themes also see other people's drafts in the library. Change who may do what in the Role Permission Manager.
 30. **A new theme starts Active.** Draft and Inactive stay as choices, and nobody can apply them.
 
+## Live updates
+
+32. **Open tabs listen for a realtime event.** `drop_boot_cache` also sends `theme_manager_changed`, after the commit. The tab fetches `get_active_theme` again with GET, because the endpoint allows GET only. Saving a theme refreshes its own tab directly, so it works without a realtime connection.
+
 ## Status colors
 
 31. **Dark themes brighten the status dot and the progress track.** Frappe dark mode used the dark tint for the dot and a fixed gray for the track. Both fell below 1.4 to 1 against the row. Light themes get darker text on four pill colors that were below AA. Classic stays as Frappe ships it.

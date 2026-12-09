@@ -127,3 +127,18 @@ class TestPermissions(IntegrationTestCase):
 		self.assertEqual(names[0], "erpnext_classic")
 		rest = [theme["theme_name"] for theme in get_themes()[1:]]
 		self.assertEqual(rest, sorted(rest))
+
+
+class TestLiveUpdate(IntegrationTestCase):
+	def test_dropping_the_cache_tells_open_tabs(self):
+		from unittest.mock import patch
+
+		from theme_manager.api import CHANGED_EVENT, drop_boot_cache
+
+		with patch("frappe.publish_realtime") as publish:
+			drop_boot_cache("someone@example.com")
+			drop_boot_cache()
+		self.assertEqual(publish.call_args_list[0].args[0], CHANGED_EVENT)
+		self.assertEqual(publish.call_args_list[0].kwargs["user"], "someone@example.com")
+		self.assertIsNone(publish.call_args_list[1].kwargs["user"])  # no user: every open tab
+		self.assertTrue(all(call.kwargs["after_commit"] for call in publish.call_args_list))

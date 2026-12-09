@@ -12,6 +12,11 @@ const LOOK_FIELDS = [
 const ORGANIZATION_ALERT = __("Organization theme set. Users who chose their own theme keep it.");
 
 frappe.ui.form.on("Theme", {
+	after_save() {
+		// The realtime event does the same. This covers a desk without a realtime connection.
+		theme_manager.loader.refresh();
+	},
+
 	refresh(frm) {
 		frm.trigger("setup_preview");
 		frm.trigger("add_buttons");
