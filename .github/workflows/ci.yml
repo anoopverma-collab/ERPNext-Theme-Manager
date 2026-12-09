@@ -16,7 +16,7 @@ concurrency:
 jobs:
   checks:
     name: Checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +54,7 @@ jobs:
 
   tests:
     name: Tests (Frappe 16 and ERPNext)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     services:
@@ -92,7 +92,7 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y libmariadb-dev pkg-config wkhtmltopdf
+          sudo apt-get install -y libmariadb-dev pkg-config mariadb-client
           echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
 
       - name: Install bench
