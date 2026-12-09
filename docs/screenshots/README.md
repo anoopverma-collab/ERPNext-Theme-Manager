@@ -14,11 +14,11 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 | `04-theme-colours.png` | The Colours tab: primary, background, content, form, header, sidebar, text, button, link, border and icon colors. |
 | `05-theme-typography.png` | The Typography tab: font family, weight, line height and font sizes. |
 | `06-theme-layout.png` | The Layout tab: sidebar, header height, spacing, radius, button shape, animation style and icon settings. |
-| `07-theme-components.png` | The Components tab on a new theme. The table styles one part of the desk at a time. |
-| `08-theme-advanced.png` | The Advanced tab on a new theme: Custom CSS and Custom Font. |
+| `07-theme-components.png` | The Components tab on a new, unsaved theme with three sample rows: Buttons, Navbar and Cards. |
+| `08-theme-advanced.png` | The Advanced tab on a new, unsaved theme with sample Custom CSS and the Custom Font field. |
 | `09-settings.png` | Theme Manager Settings: enable switch, default theme and the permission switches. |
-| `10-assignments.png` | The Theme Assignment list. It was empty when taken. |
-| `11-assignment-form.png` | A new Theme Assignment: assignment level, user or company, theme and status. |
+| `10-assignments.png` | The Theme Assignment list with two sample assignments: a user (Auriga IT 002) and a company, Anoop Exports (Auriga IT 003). |
+| `11-assignment-form.png` | A saved Theme Assignment: assignment level, company, theme and status. |
 | `12-theme-list.png` | The Theme list in the desk: 12 themes, with ERPNext Classic first. |
 
 ## `themes/`: the library with one theme applied
@@ -49,10 +49,10 @@ The `light-` files use Auriga IT 001. The `dark-` files use Auriga IT 002. The f
 | `light-form.png`, `dark-form.png` | A Purchase Order form (PUR-ORD-2026-00198): items, taxes and totals. |
 | `light-list.png`, `dark-list.png` | The Purchase Order list, filtered to Anoop Exports. The status label, the % Billed bar and the % Received bar show the status colors. |
 | `light-report-view.png`, `dark-report-view.png` | The Purchase Order report view. |
-| `light-report.png`, `dark-report.png` | The Purchase Order Analysis script report with its chart and table. |
+| `light-report.png`, `dark-report.png` | The Purchase Order Analysis script report for Anoop Exports, 1 July to 9 December 2026, with its chart and two rows. |
 | `light-system-settings.png`, `dark-system-settings.png` | Frappe System Settings, the Details tab. |
 | `light-theme-manager-settings.png`, `dark-theme-manager-settings.png` | Theme Manager Settings. |
-| `light-theme-assignments.png`, `dark-theme-assignments.png` | The Theme Assignment list with one sample assignment. |
+| `light-theme-assignments.png`, `dark-theme-assignments.png` | The Theme Assignment list with two sample assignments. |
 | `light-assignment-form.png`, `dark-assignment-form.png` | A saved Theme Assignment form. |
 
 ## `compare/`: the same screen on several themes

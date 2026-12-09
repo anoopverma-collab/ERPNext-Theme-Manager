@@ -9,6 +9,7 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 - **The library shows 4 columns.** A window of 1200 pixels or wider shows 4 theme cards in a row, and the library pane is wider (60% of the page). Narrower windows fit as many cards as the space allows. Card descriptions are no longer cut at two lines.
 
 ### Added
+- **No blank screenshots.** The report, the Theme Assignment list and form, and the Components and Advanced tabs now show sample data.
 - **Theme Manager screenshots retaken** at the 4-column layout, with 12 themes.
 - **Screenshot index.** `docs/screenshots/README.md` describes every image.
 - **Apps screen icon.** The app now ships a Desktop Icon (`desktop_icon/theme_manager.json`). Sites that draw the apps screen from Desktop Icon records showed no Theme Manager icon without it. It appears after the next `bench migrate`.
