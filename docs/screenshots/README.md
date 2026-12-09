@@ -1,6 +1,6 @@
 # Screenshots
 
-Every image in this folder, and what it shows. All shots are 1440 by 900 pixels, taken from the Frappe 16 desk on a local site. The grids are 2 by 2 or 2 by 3 sheets made from the single images next to them.
+Every image in this folder, and what it shows. `pages/` and `all-themes/` hold the main set. `themes/`, `real/` and `compare/` hold extra views. All shots are 1440 by 900 pixels, taken from the Frappe 16 desk on a local site. The sheets in `compare/` and `all-themes/` put the same screen on several themes, with the theme name above each image.
 
 The library shows 4 columns of cards in a window 1200 pixels or wider. The images in `pages/` and `themes/` were taken at 1440 pixels, so they show 4 columns.
 
@@ -10,15 +10,10 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 | --- | --- |
 | `01-library.png` | The theme library on Auriga IT 002 (Modern Dark), which is the applied theme: 13 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
 | `02-library-preview.png` | A selected card (Auriga IT 005) with its preview and the **Apply to Me** and **Open** buttons. |
-| `03-theme-general.png` | The General tab of a pre-built theme (Auriga IT 001). The form is read-only and a banner says to use **Save as New**. |
 | `04-theme-colours.png` | The Colours tab of Auriga IT 002, on the Modern Dark desk: primary, background, content, form, header, sidebar, text, button, link, border and icon colors. |
-| `05-theme-typography.png` | The Typography tab: font family, weight, line height and font sizes. |
 | `06-theme-layout.png` | The Layout tab of Auriga IT 002, on the Modern Dark desk: sidebar, header height, spacing, radius, button shape, animation style and icon settings. |
 | `07-theme-components.png` | The Components tab on a new, unsaved theme with three sample rows: Buttons, Navbar and Cards. |
-| `08-theme-advanced.png` | The Advanced tab on a new, unsaved theme with sample Custom CSS and the Custom Font field. |
 | `10-assignments.png` | The Theme Assignment list with two sample assignments: a user (Auriga IT 002) and a company, Anoop Exports (Auriga IT 003). |
-| `11-assignment-form.png` | A saved Theme Assignment: assignment level, company, theme and status. |
-| `12-theme-list.png` | The Theme list in the desk: 13 themes, with ERPNext Classic first. |
 
 ## `themes/`: the library with one theme applied
 
@@ -64,18 +59,14 @@ Each `-compare.png` sheet puts the same record on several themes, with the theme
 
 ## `all-themes/`: real screens on 6 themes
 
-The themes are Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). The files named `<screen>-all-themes.png` are 3 by 2 sheets with the theme name above each image. The single images are named `<screen>-NN.png`, where `NN` is the theme number: `01`, `02`, `03`, `09`, `10` or `12`.
+The themes are Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). Each file is a 3 by 2 sheet with the theme name above each image. The data is the same on every theme.
 
-| Screen | Shows |
+| File | Shows |
 | --- | --- |
-| `purchase-order-form-*` | Purchase Order form. PUR-ORD-2026-00198: items, taxes and totals. |
-| `purchase-order-list-*` | Purchase Order list. Filtered to Anoop Exports, with the status label and the billed and received bars. |
-| `purchase-order-analysis-*` | Purchase Order Analysis report. Chart and rows for Anoop Exports, 1 July to 9 December 2026. |
-| `general-ledger-*` | General Ledger report. Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows. |
-| `supplier-*` | Supplier master. Liya Exports, overview tab. |
-| `buying-*` | Buying module page. Charts, number cards and report links. |
-| `selling-*` | Selling module page. Charts, number cards and report links. |
-| `desk-home-*` | Desk home. The apps screen. |
+| `purchase-order-form-all-themes.png` | Purchase Order PUR-ORD-2026-00198, company Anoop Exports: items, taxes and totals. |
+| `purchase-order-list-all-themes.png` | The Purchase Order list for Anoop Exports, with the status label and the billed and received bars. |
+| `general-ledger-all-themes.png` | The General Ledger report for Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows. |
+| `buying-all-themes.png` | The Buying module page: charts, number cards and report links. |
 
 ## How these were made
 

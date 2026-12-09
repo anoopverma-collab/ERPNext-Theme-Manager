@@ -115,8 +115,6 @@ To copy a theme, open it and select **Save as New**. Pre-built themes are locked
 
 Make a new theme only in the Theme form. A link field for a theme, such as **Default Theme**, offers existing themes only.
 
-![The Theme list](screenshots/pages/12-theme-list.png)
-
 ### 3.2 General tab
 
 Set the theme name, the theme code, the description, the theme type (Light, Dark or Custom), the base theme and the status. A new theme starts Active.
@@ -126,8 +124,6 @@ Set the theme name, the theme code, the description, the theme type (Light, Dark
 | Draft | Only the owner and users who can edit all themes see the theme. Nobody can apply it. |
 | Active | Everyone can see and apply the theme. |
 | Inactive | Nobody can apply the theme. |
-
-![General tab](screenshots/pages/03-theme-general.png)
 
 ### 3.3 Colours tab
 
@@ -143,9 +139,7 @@ The app does not check the contrast of text on a **Form Background**. Choose a c
 
 ### 3.4 Typography tab
 
-Set the font family, the font weight, the line height and four font sizes: general, heading, body and label. To use your own font, upload it on the Advanced tab and set **Font Family** to **Custom Font**. See section 5.5.
-
-![Typography tab](screenshots/pages/05-theme-typography.png)
+Set the font family, the font weight, the line height and four font sizes: general, heading, body and label. To use your own font, upload it on the Advanced tab and set **Font Family** to **Custom Font**. See section 5.6.
 
 ### 3.5 Layout tab
 
@@ -184,8 +178,6 @@ The Components and Advanced tabs are hidden on a locked, pre-built theme. They s
 Use **Custom CSS** for rules that the other fields cannot make. Use **Custom Font** to upload a font file. Only System Manager and Theme Administrator can edit them. This needs **Allow Custom CSS** in Theme Manager Settings.
 
 The app rejects `@import`, `javascript:`, `expression(`, `<` and `>`.
-
-![Advanced tab](screenshots/pages/08-theme-advanced.png)
 
 ### 3.8 Icons
 
@@ -259,8 +251,6 @@ Users without a personal choice or an assignment now see this theme. Users who c
 
 ![Theme Assignment list](screenshots/pages/10-assignments.png)
 
-![Theme Assignment form](screenshots/pages/11-assignment-form.png)
-
 ### 5.4 Roles
 
 The app has no rules of its own about roles. It uses the standard Frappe DocType permissions. Change them in the Role Permission Manager.
@@ -276,7 +266,21 @@ Anyone who can read themes can apply a theme to themselves. Anyone who can creat
 
 Theme Administrator cannot delete themes by default.
 
-### 5.5 Custom fonts
+### 5.5 What each DocType is for
+
+| DocType | Kind | What it holds | Who makes records |
+| --- | --- | --- | --- |
+| **Theme** | List | One theme: colors, fonts, layout, animation, icons, component styles, Custom CSS and Custom Font. The record name is the theme code, such as `modern_dark`. | The 13 pre-built themes come with the app. Users with Create permission on Theme make the others. |
+| **Theme Component** | Child table of Theme | One row for each desk part that a theme styles on the Components tab, such as Buttons or Cards. It has no list or page of its own. | Made inside the Theme form. |
+| **Theme Manager Settings** | Single (one record) | The switches for the whole site: Enable Theme Manager, Allow User Customization, Allow Theme Creation, Allow Theme Editing, Allow Duplication, Allow Custom CSS, Allow Upload, Allow Custom Fonts and Allow Animations. It also holds the organization default theme. | System Manager. **Apply to Everyone** sets the default. |
+| **Theme Assignment** | List | One rule: a theme for one user or for one company. It applies when the user has not chosen a theme. | System Manager and Theme Administrator. |
+| **User Theme Preference** | List, one record for each user | The personal choice of a user. It is named by the user. | The app only. **Apply to Me** saves it and **Reset My Theme** deletes it. It has no New button. |
+
+The Theme Manager library at `/desk/theme-manager` is a page, not a DocType. It lists the themes, shows a preview and holds the Apply buttons.
+
+Each DocType holds a different kind of data: the themes, the site switches, the rules for who gets which theme, and the personal choices. The Theme Component rows are part of a theme. Theme Manager picks the theme for a user in this order: personal choice, user assignment, company assignment, organization default.
+
+### 5.6 Custom fonts
 
 A custom font must be:
 
@@ -287,7 +291,7 @@ A custom font must be:
 
 Set **Font Family** to **Custom Font** to use it.
 
-### 5.6 Change history
+### 5.7 Change history
 
 Theme, Theme Assignment, User Theme Preference and Theme Manager Settings keep a version history. Open the timeline of a record to see who changed what.
 
@@ -387,29 +391,13 @@ Each sheet shows one real screen on Auriga IT 001, 002, 003, 009, 010 and 012 (S
 
 ![Purchase Order list on 6 themes](screenshots/all-themes/purchase-order-list-all-themes.png)
 
-**Purchase Order Analysis report.** Chart and rows for Anoop Exports, 1 July to 9 December 2026.
-
-![Purchase Order Analysis report on 6 themes](screenshots/all-themes/purchase-order-analysis-all-themes.png)
-
 **General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
 
 ![General Ledger report on 6 themes](screenshots/all-themes/general-ledger-all-themes.png)
 
-**Supplier master.** Liya Exports, overview tab.
-
-![Supplier master on 6 themes](screenshots/all-themes/supplier-all-themes.png)
-
 **Buying module page.** Charts, number cards and report links.
 
 ![Buying module page on 6 themes](screenshots/all-themes/buying-all-themes.png)
-
-**Selling module page.** Charts, number cards and report links.
-
-![Selling module page on 6 themes](screenshots/all-themes/selling-all-themes.png)
-
-**Desk home.** The apps screen.
-
-![Desk home on 6 themes](screenshots/all-themes/desk-home-all-themes.png)
 
 ## What Theme Manager does not change
 

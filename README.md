@@ -48,29 +48,13 @@ Each sheet shows one real screen on Auriga IT 001, 002, 003, 009, 010 and 012 (S
 
 ![Purchase Order list on 6 themes](docs/screenshots/all-themes/purchase-order-list-all-themes.png)
 
-**Purchase Order Analysis report.** Chart and rows for Anoop Exports, 1 July to 9 December 2026.
-
-![Purchase Order Analysis report on 6 themes](docs/screenshots/all-themes/purchase-order-analysis-all-themes.png)
-
 **General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
 
 ![General Ledger report on 6 themes](docs/screenshots/all-themes/general-ledger-all-themes.png)
 
-**Supplier master.** Liya Exports, overview tab.
-
-![Supplier master on 6 themes](docs/screenshots/all-themes/supplier-all-themes.png)
-
 **Buying module page.** Charts, number cards and report links.
 
 ![Buying module page on 6 themes](docs/screenshots/all-themes/buying-all-themes.png)
-
-**Selling module page.** Charts, number cards and report links.
-
-![Selling module page on 6 themes](docs/screenshots/all-themes/selling-all-themes.png)
-
-**Desk home.** The apps screen.
-
-![Desk home on 6 themes](docs/screenshots/all-themes/desk-home-all-themes.png)
 
 ### Same screen, four themes
 The same Purchase Order on Auriga IT 002, 003, 009 and 010. More screens are in `docs/screenshots/compare/`.
@@ -116,6 +100,20 @@ Theme Manager picks the first Active theme in this order:
 4. The organization default in Theme Manager Settings.
 
 If none applies, the user sees standard ERPNext. ERPNext Classic overrides nothing. A blank field in any theme also keeps the standard ERPNext value.
+
+## DocTypes
+
+| DocType | Kind | What it holds | Who makes records |
+| --- | --- | --- | --- |
+| **Theme** | List | One theme: colors, fonts, layout, animation, icons, component styles, Custom CSS and Custom Font. The record name is the theme code, such as `modern_dark`. | The 13 pre-built themes come with the app. Users with Create permission on Theme make the others. |
+| **Theme Component** | Child table of Theme | One row for each desk part that a theme styles on the Components tab, such as Buttons or Cards. It has no list or page of its own. | Made inside the Theme form. |
+| **Theme Manager Settings** | Single (one record) | The switches for the whole site: Enable Theme Manager, Allow User Customization, Allow Theme Creation, Allow Theme Editing, Allow Duplication, Allow Custom CSS, Allow Upload, Allow Custom Fonts and Allow Animations. It also holds the organization default theme. | System Manager. **Apply to Everyone** sets the default. |
+| **Theme Assignment** | List | One rule: a theme for one user or for one company. It applies when the user has not chosen a theme. | System Manager and Theme Administrator. |
+| **User Theme Preference** | List, one record for each user | The personal choice of a user. It is named by the user. | The app only. **Apply to Me** saves it and **Reset My Theme** deletes it. It has no New button. |
+
+The Theme Manager library at `/desk/theme-manager` is a page, not a DocType. It lists the themes, shows a preview and holds the Apply buttons.
+
+Each DocType holds a different kind of data: the themes, the site switches, the rules for who gets which theme, and the personal choices. The Theme Component rows are part of a theme. Theme Manager picks the theme for a user in this order: personal choice, user assignment, company assignment, organization default.
 
 ## Roles
 
