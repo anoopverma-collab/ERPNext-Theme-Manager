@@ -8,12 +8,12 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 
 | File | Shows |
 | --- | --- |
-| `01-library.png` | The theme library on Auriga IT 001: 12 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
+| `01-library.png` | The theme library on Auriga IT 002 (Modern Dark), which is the applied theme: 12 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
 | `02-library-preview.png` | A selected card (Auriga IT 005) with its preview and the **Apply to Me** and **Open** buttons. |
 | `03-theme-general.png` | The General tab of a pre-built theme (Auriga IT 001). The form is read-only and a banner says to use **Save as New**. |
-| `04-theme-colours.png` | The Colours tab: primary, background, content, form, header, sidebar, text, button, link, border and icon colors. |
+| `04-theme-colours.png` | The Colours tab of Auriga IT 002, on the Modern Dark desk: primary, background, content, form, header, sidebar, text, button, link, border and icon colors. |
 | `05-theme-typography.png` | The Typography tab: font family, weight, line height and font sizes. |
-| `06-theme-layout.png` | The Layout tab: sidebar, header height, spacing, radius, button shape, animation style and icon settings. |
+| `06-theme-layout.png` | The Layout tab of Auriga IT 002, on the Modern Dark desk: sidebar, header height, spacing, radius, button shape, animation style and icon settings. |
 | `07-theme-components.png` | The Components tab on a new, unsaved theme with three sample rows: Buttons, Navbar and Cards. |
 | `08-theme-advanced.png` | The Advanced tab on a new, unsaved theme with sample Custom CSS and the Custom Font field. |
 | `10-assignments.png` | The Theme Assignment list with two sample assignments: a user (Auriga IT 002) and a company, Anoop Exports (Auriga IT 003). |
