@@ -68,6 +68,21 @@ Each `-compare.png` sheet puts the same record on several themes, with the theme
 | `supplier-anoop-*` | Supplier Anoop Supplier, overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) | 001, 002, 003, 007, 009, 010 |
 | `desk-home-*` | The desk home, the apps screen (`/desk`) | 001, 002, 003, 007, 009, 010 |
 
+## `all-themes/`: real screens on all 12 themes
+
+The files named `<screen>-all-themes.png` are 4 by 3 sheets with the theme name above each image. The single images are named `<screen>-NN.png`, where `NN` is `00` for ERPNext Classic and `01` to `11` for Auriga IT 001 to 011.
+
+| Screen | Shows |
+| --- | --- |
+| `purchase-order-form-*` | Purchase Order form. PUR-ORD-2026-00198: items, taxes and totals. |
+| `purchase-order-list-*` | Purchase Order list. Filtered to Anoop Exports, with the status label and the billed and received bars. |
+| `purchase-order-analysis-*` | Purchase Order Analysis report. Chart and rows for Anoop Exports, 1 July to 9 December 2026. |
+| `general-ledger-*` | General Ledger report. Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows. |
+| `supplier-*` | Supplier master. Liya Exports, overview tab. |
+| `buying-*` | Buying module page. Charts, number cards and report links. |
+| `selling-*` | Selling module page. Charts, number cards and report links. |
+| `desk-home-*` | Desk home. The apps screen. |
+
 ## How these were made
 
 A headless Chromium browser logged in as a temporary user, applied one theme with **Apply to Me**, opened the page and saved a screenshot. The temporary user was deleted afterwards. The themes are in `theme_manager/presets.py` and `theme_manager/presets_enterprise.py`.

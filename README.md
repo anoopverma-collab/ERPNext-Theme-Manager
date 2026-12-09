@@ -37,6 +37,41 @@ These shots come from the local site. Each page is shown with a light and a dark
 | --- | --- |
 | ![Settings](docs/screenshots/real/light-theme-manager-settings.png) | ![Assignment](docs/screenshots/real/dark-assignment-form.png) |
 
+### Real desk screens on all 12 themes
+Each sheet shows one real screen on ERPNext Classic and Auriga IT 001 to 011. The data is the same on every theme. The form, list and reports are for company Anoop Exports. Single images are in `docs/screenshots/all-themes/`.
+
+**Purchase Order form.** PUR-ORD-2026-00198: items, taxes and totals.
+
+![Purchase Order form on 12 themes](docs/screenshots/all-themes/purchase-order-form-all-themes.png)
+
+**Purchase Order list.** Filtered to Anoop Exports, with the status label and the billed and received bars.
+
+![Purchase Order list on 12 themes](docs/screenshots/all-themes/purchase-order-list-all-themes.png)
+
+**Purchase Order Analysis report.** Chart and rows for Anoop Exports, 1 July to 9 December 2026.
+
+![Purchase Order Analysis report on 12 themes](docs/screenshots/all-themes/purchase-order-analysis-all-themes.png)
+
+**General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
+
+![General Ledger report on 12 themes](docs/screenshots/all-themes/general-ledger-all-themes.png)
+
+**Supplier master.** Liya Exports, overview tab.
+
+![Supplier master on 12 themes](docs/screenshots/all-themes/supplier-all-themes.png)
+
+**Buying module page.** Charts, number cards and report links.
+
+![Buying module page on 12 themes](docs/screenshots/all-themes/buying-all-themes.png)
+
+**Selling module page.** Charts, number cards and report links.
+
+![Selling module page on 12 themes](docs/screenshots/all-themes/selling-all-themes.png)
+
+**Desk home.** The apps screen.
+
+![Desk home on 12 themes](docs/screenshots/all-themes/desk-home-all-themes.png)
+
 ### Same screen, four themes
 The same Purchase Order on Auriga IT 002, 003, 009 and 010. More screens are in `docs/screenshots/compare/`.
 
