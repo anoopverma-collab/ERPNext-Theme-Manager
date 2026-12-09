@@ -10,7 +10,6 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 | --- | --- |
 | `01-library.png` | The theme library on Auriga IT 002 (Modern Dark), which is the applied theme: 13 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
 | `02-library-preview.png` | A selected card (Auriga IT 005) with its preview and the **Apply to Me** and **Open** buttons. |
-| `10-assignments.png` | The Theme Assignment list with two sample assignments: a user (Auriga IT 002) and a company, Anoop Exports (Auriga IT 003). |
 
 ## `themes/`: the library with one theme applied
 
@@ -36,9 +35,6 @@ The `light-` files use Auriga IT 001. The `dark-` files use Auriga IT 002. The f
 | `light-report-view.png`, `dark-report-view.png` | The Purchase Order report view. |
 | `light-report.png`, `dark-report.png` | The Purchase Order Analysis script report for Anoop Exports, 1 July to 9 December 2026, with its chart and two rows. |
 | `light-system-settings.png`, `dark-system-settings.png` | Frappe System Settings, the Details tab. |
-| `light-theme-manager-settings.png`, `dark-theme-manager-settings.png` | Theme Manager Settings. |
-| `light-theme-assignments.png`, `dark-theme-assignments.png` | The Theme Assignment list with two sample assignments. |
-| `light-assignment-form.png`, `dark-assignment-form.png` | A saved Theme Assignment form. |
 
 ## `compare/`: the same screen on several themes
 

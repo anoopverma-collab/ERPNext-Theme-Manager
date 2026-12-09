@@ -243,8 +243,6 @@ Users without a personal choice or an assignment now see this theme. Users who c
 3. Select the **Assignment Level**: User or Company. Select the user or the company, and the **Theme**.
 4. Select **Save**.
 
-![Theme Assignment list](screenshots/pages/10-assignments.png)
-
 ### 5.4 Roles
 
 The app has no rules of its own about roles. It uses the standard Frappe DocType permissions. Change them in the Role Permission Manager.
@@ -329,19 +327,7 @@ These screens come from the local site. Each is shown with a light theme (Auriga
 
 ![System Settings, dark](screenshots/real/dark-system-settings.png)
 
-### 7.4 Theme Manager Settings
-
-![Theme Manager Settings, light](screenshots/real/light-theme-manager-settings.png)
-
-![Theme Manager Settings, dark](screenshots/real/dark-theme-manager-settings.png)
-
-### 7.5 Theme Assignment
-
-![Theme Assignment list, light](screenshots/real/light-theme-assignments.png)
-
-![Theme Assignment form, dark](screenshots/real/dark-assignment-form.png)
-
-### 7.6 The same screen on four themes
+### 7.4 The same screen on four themes
 
 Each image shows one record on four themes: Auriga IT 002, 003, 009 and 010. The data is the same in all four. Only the theme changes.
 
@@ -365,7 +351,7 @@ Each image shows one record on four themes: Auriga IT 002, 003, 009 and 010. The
 
 ![Selling on four themes](screenshots/compare/selling-compare.png)
 
-### 7.7 Supplier overview and the desk home
+### 7.5 Supplier overview and the desk home
 
 The Supplier overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) and the desk home (`/desk`) on six themes: 001, 002, 003, 007, 009 and 010.
 
@@ -373,7 +359,7 @@ The Supplier overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) 
 
 ![Desk home on six themes](screenshots/compare/desk-home-compare.png)
 
-### 7.8 Real screens on 3 themes
+### 7.6 Real screens on 3 themes
 
 Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). The data is the same on every theme.
 
@@ -392,6 +378,12 @@ Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Da
 **Buying module page.** Charts, number cards and report links.
 
 ![Buying module page on 3 themes](screenshots/all-themes/buying-all-themes.png)
+
+## Limits
+
+- A theme applies to the desk. It does not change the website, the login page or print formats.
+- Hiding the sidebar can leave an empty area on some pages.
+- The preview does not show component styles or custom fonts.
 
 ## What Theme Manager does not change
 
