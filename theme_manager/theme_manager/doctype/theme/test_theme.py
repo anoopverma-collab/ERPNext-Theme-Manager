@@ -61,7 +61,7 @@ class TestTheme(IntegrationTestCase):
 		copy = frappe.get_doc("Theme", name)
 		self.assertEqual(copy.primary_colour, source.primary_colour)
 		self.assertEqual(copy.base_theme, "modern_light")
-		self.assertEqual(copy.status, "Draft")
+		self.assertEqual(copy.status, "Active")
 		self.assertFalse(copy.is_system)
 
 	def test_apply_and_reset_user_theme(self):

@@ -2,6 +2,41 @@
 
 Theme Manager lets administrators and users choose, design, preview and apply ERPNext themes without code. It is an independent Frappe app. It does not change ERPNext or Frappe files.
 
+## Documentation
+
+| File | Content |
+| --- | --- |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) and [docs/Theme_Manager_User_Guide.pdf](docs/Theme_Manager_User_Guide.pdf) | How to choose, make and manage themes |
+| [docs/TEST_CASES.md](docs/TEST_CASES.md) | Functional test cases and the tests that cover them |
+| [DECISIONS.md](DECISIONS.md) | Why the app works as it does |
+| [CHANGELOG.md](CHANGELOG.md) | Changes by version |
+| [RELEASE_NOTES_2026-12.md](RELEASE_NOTES_2026-12.md) | Release notes |
+
+## Screenshots
+
+### Theme library
+ERPNext Classic is always first. Select a card to see a preview.
+
+![Theme library](docs/screenshots/pages/01-library.png)
+
+### Theme form
+Each theme has tabs for colors, typography, layout, components and advanced settings.
+
+![Colours tab](docs/screenshots/pages/04-theme-colours.png)
+
+![Layout tab](docs/screenshots/pages/06-theme-layout.png)
+
+### Settings
+![Theme Manager Settings](docs/screenshots/pages/09-settings.png)
+
+### Themes
+Each shot shows the library with one theme applied. All 12 are in `docs/screenshots/themes/`.
+
+| Auriga IT 002 | Auriga IT 007 | Auriga IT 010 |
+| --- | --- | --- |
+| ![002](docs/screenshots/themes/02-modern-dark.png) | ![007](docs/screenshots/themes/07-sap-fiori-evening.png) | ![010](docs/screenshots/themes/10-odoo.png) |
+
+
 ## Requirements
 
 - Frappe 16 or later. The installer stops on an older version.
@@ -13,7 +48,7 @@ Theme Manager lets administrators and users choose, design, preview and apply ER
 2. Run `bench --site <site> install-app theme_manager`.
 3. Run `bench --site <site> migrate`.
 
-The installer creates the roles Theme Administrator and Theme Designer. It also creates sixteen pre-built themes. ERPNext Classic keeps its name. The other fifteen are named Auriga IT 001 to Auriga IT 015. The description of each holds its style name, in this order: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo, Odoo Dark, Periwinkle, Dusty Violet, Steel Blue and Deep Teal. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets. The last four are built around one page color each: 6573B8, 797AA4, 4863A0 and 3C565B. Periwinkle and Dusty Violet use white cards. Steel Blue and Deep Teal are dark themes.
+The installer creates the roles Theme Administrator and Theme Designer. It also creates twelve pre-built themes. ERPNext Classic keeps its name. The other eleven are named Auriga IT 001 to Auriga IT 011. The description of each holds its style name, in this order: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo and Odoo Dark. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets.
 
 ## Use
 
@@ -36,14 +71,18 @@ If none applies, the user sees standard ERPNext. ERPNext Classic overrides nothi
 
 ## Roles
 
-| Role | Can do |
-| --- | --- |
-| System Manager | Everything, including Theme Manager Settings |
-| Theme Administrator | Create, edit and activate themes. Set the organization theme. Manage assignments. Custom CSS and fonts. |
-| Theme Designer | Create Draft themes. Edit own themes. Cannot activate. |
-| All users | View themes and apply a personal theme |
+The app has no rules of its own about roles. It uses the standard Frappe DocType permissions. Change them in the Role Permission Manager.
 
-Theme Administrator cannot delete themes by default. Change this in the Role Permission Manager.
+| Role | DocType permissions on Theme |
+| --- | --- |
+| System Manager | Read, write, create, delete. Also Theme Manager Settings. |
+| Theme Administrator | Read, write, create. Also Theme Assignment. |
+| Theme Designer | Read, create, and write for own themes |
+| All users | Read |
+
+Anyone who can read themes can apply a theme to themselves. Anyone who can create themes can also apply a theme to everyone. A new theme starts Active.
+
+Theme Administrator cannot delete themes by default.
 
 ## Settings
 
@@ -80,7 +119,7 @@ Set Animation Style on the Layout tab of a theme. The effects apply to the navba
 
 Each style uses the Primary Colour of the theme. Motion stops when the browser asks to reduce motion. Clear Allow Animations in Theme Manager Settings to turn every style off.
 
-The pre-built themes use these styles: Modern Light uses Liquid Glass, Modern Dark uses Dark Neon Lens, Professional Blue uses Floating Button, Professional Green uses Spotlight and Minimal Grey uses Bounce. SAP Fiori Horizon uses Floating Button. Microsoft Dynamics uses Slide Reveal. SAP Fiori Evening uses Aurora. Odoo Dark uses Dark Neon Lens. Microsoft Dynamics Dark uses Spotlight. Odoo uses Bounce. Periwinkle uses Shimmer, Dusty Violet uses Glide, Steel Blue uses Ripple and Deep Teal uses Soft Pulse. ERPNext Classic has none. Liquid Glass needs a light header, because the glass lowers the contrast of header text.
+The pre-built themes use these styles: Modern Light uses Liquid Glass, Modern Dark uses Dark Neon Lens, Professional Blue uses Floating Button, Professional Green uses Spotlight and Minimal Grey uses Bounce. SAP Fiori Horizon uses Floating Button. Microsoft Dynamics uses Slide Reveal. SAP Fiori Evening uses Aurora. Odoo Dark uses Dark Neon Lens. Microsoft Dynamics Dark uses Spotlight. Odoo uses Bounce. Shimmer, Ripple, Soft Pulse and Glide are available for your own themes. ERPNext Classic has none. Liquid Glass needs a light header, because the glass lowers the contrast of header text.
 
 ## Icons
 

@@ -17,6 +17,16 @@ class TestDoctypeEntries(unittest.TestCase):
 		data = json.loads((DOCTYPES / "user_theme_preference" / "user_theme_preference.json").read_text())
 		self.assertEqual(data.get("in_create"), 1)
 
+	def test_theme_list_sorts_by_creation_so_classic_comes_first(self):
+		"""Classic is seeded first, then the others in order. A new theme goes to the end."""
+		data = json.loads((DOCTYPES / "theme" / "theme.json").read_text())
+		self.assertEqual((data["sort_field"], data["sort_order"]), ("creation", "ASC"))
+
+	def test_apply_to_everyone_says_that_personal_choices_stay(self):
+		for path in (DOCTYPES.parent / "page" / "theme_manager" / "theme_manager.js", DOCTYPES / "theme" / "theme.js"):
+			with self.subTest(file=path.name):
+				self.assertIn("Users who chose their own theme keep it.", path.read_text())
+
 	def test_theme_links_cannot_create_a_theme(self):
 		"""Themes are made in the Theme form. A link field must only pick one."""
 		for folder, field in LINK_FIELDS.items():

@@ -8,7 +8,6 @@ frappe.pages["theme-manager"].on_page_show = function () {
 };
 
 const SWATCH_FIELDS = ["primary_colour", "header_colour", "sidebar_colour", "background_colour", "content_background"];
-const MANAGER_ROLES = ["System Manager", "Theme Administrator"];
 
 class ThemeLibraryPage {
 	constructor(wrapper) {
@@ -62,11 +61,13 @@ class ThemeLibraryPage {
 			this.page.set_primary_action(__("New Theme"), () => frappe.new_doc("Theme"));
 		}
 		this.page.add_menu_item(__("Reset My Theme"), () => this.reset("User"));
-		if (frappe.user.has_role(MANAGER_ROLES)) {
+		if (frappe.model.can_create("Theme")) {
 			this.page.add_menu_item(__("Reset Organization Theme"), () => this.reset("Organization"));
+		}
+		if (frappe.model.can_read("Theme Assignment")) {
 			this.page.add_menu_item(__("Theme Assignments"), () => frappe.set_route("List", "Theme Assignment"));
 		}
-		if (frappe.user.has_role("System Manager")) {
+		if (frappe.model.can_write("Theme Manager Settings")) {
 			this.page.add_menu_item(__("Settings"), () => frappe.set_route("Form", "Theme Manager Settings"));
 		}
 	}
@@ -119,7 +120,7 @@ class ThemeLibraryPage {
 
 		if (theme.status === "Active") {
 			add(__("Apply to Me"), () => this.apply(theme, "User"), "btn-primary");
-			if (frappe.user.has_role(MANAGER_ROLES)) {
+			if (frappe.model.can_create("Theme")) {
 				add(__("Apply to Everyone"), () => this.apply(theme, "Organization"));
 			}
 		}
@@ -127,7 +128,13 @@ class ThemeLibraryPage {
 	}
 
 	apply(theme, scope) {
-		frappe.xcall("theme_manager.api.apply_theme", { theme: theme.name, scope }).then((payload) => this.done(payload));
+		const run = () =>
+			frappe.xcall("theme_manager.api.apply_theme", { theme: theme.name, scope }).then((payload) => this.done(payload, scope));
+		if (scope !== "Organization") return run();
+		frappe.confirm(
+			__("Make {0} the theme for everyone who has not chosen their own? Users who chose their own theme keep it.", [theme.theme_name]),
+			run
+		);
 	}
 
 	reset(scope) {
@@ -136,9 +143,13 @@ class ThemeLibraryPage {
 		);
 	}
 
-	done(payload) {
+	done(payload, scope) {
 		theme_manager.loader.update(payload);
-		frappe.show_alert({ message: __("Theme updated"), indicator: "green" });
+		const message =
+			scope === "Organization"
+				? __("Organization theme set. Users who chose their own theme keep it.")
+				: __("Theme updated");
+		frappe.show_alert({ message, indicator: "green" });
 		this.load();
 	}
 }

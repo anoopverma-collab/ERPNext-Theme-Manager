@@ -19,10 +19,6 @@ EXPECTED = {
 	"microsoft_dynamics_dark": "Spotlight",
 	"odoo": "Bounce",
 	"odoo_dark": "Dark Neon Lens",
-	"periwinkle": "Shimmer",
-	"dusty_violet": "Glide",
-	"steel_blue": "Ripple",
-	"deep_teal": "Soft Pulse",
 }
 
 

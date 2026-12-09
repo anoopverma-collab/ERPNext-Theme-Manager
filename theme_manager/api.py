@@ -3,7 +3,6 @@ from frappe import _
 
 from theme_manager.css import CONFIG_FIELDS, ThemeCss
 
-MANAGER_ROLES = {"System Manager", "Theme Administrator"}
 LIBRARY_FIELDS = [
 	"name",
 	"theme_name",
@@ -16,6 +15,7 @@ LIBRARY_FIELDS = [
 	*CONFIG_FIELDS,
 ]
 MAX_PREVIEW_PAYLOAD = 20_000
+CLASSIC_THEME = "erpnext_classic"
 
 
 def boot_session(bootinfo):
@@ -32,14 +32,16 @@ def get_active_theme():
 
 @frappe.whitelist(methods=["GET"])
 def get_themes():
-	"""Themes the user may see in the library. Others' drafts stay hidden."""
+	"""Themes the user may see in the library. Without write access, others' drafts stay hidden."""
 	service = ThemeService()
 	or_filters = None
-	if not service.is_manager():
+	if not service.can_edit_all():
 		or_filters = [["status", "=", "Active"], ["owner", "=", frappe.session.user]]
 	themes = frappe.get_list(
 		"Theme", fields=LIBRARY_FIELDS, or_filters=or_filters, order_by="theme_name"
 	)
+	# Classic is the standard look, so it always leads. sort() is stable, so the rest keep name order.
+	themes.sort(key=lambda theme: theme["name"] != CLASSIC_THEME)
 	active = service.resolve_theme_name()
 	for theme in themes:
 		theme["is_applied"] = int(theme["name"] == active)
@@ -83,7 +85,7 @@ class ThemeService:
 			"scheme": builder.scheme() if builder else None,
 			"animation": builder.animation() if builder else None,
 			"can_customize": self.can_customize(),
-			"can_manage": self.is_manager(),
+			"can_manage": self.can_manage(),
 		}
 
 	def resolve_theme_name(self) -> str | None:
@@ -161,8 +163,13 @@ class ThemeService:
 			self._drop_boot_cache(self.user)
 		return self.payload()
 
-	def is_manager(self) -> bool:
-		return bool(MANAGER_ROLES & set(frappe.get_roles(self.user)))
+	def can_manage(self) -> bool:
+		"""Whoever may create themes may also set the organization theme. Standard Frappe permission."""
+		return bool(frappe.has_permission("Theme", "create", user=self.user))
+
+	def can_edit_all(self) -> bool:
+		"""Write access that is not limited to own themes. Such users also see other people's drafts."""
+		return bool(frappe.has_permission("Theme", "write", user=self.user))
 
 	def can_customize(self) -> bool:
 		return bool(self.settings.enable_theme_manager and self.settings.allow_user_customization)
@@ -174,8 +181,8 @@ class ThemeService:
 	def _require_scope(self, scope: str):
 		if scope not in ("User", "Organization"):
 			frappe.throw(_("Scope must be User or Organization."))
-		if scope == "Organization" and not self.is_manager():
-			frappe.throw(_("Only a Theme Administrator can change the organization theme."), frappe.PermissionError)
+		if scope == "Organization" and not self.can_manage():
+			frappe.throw(_("You do not have permission to change the organization theme."), frappe.PermissionError)
 		if scope == "User" and not self.can_customize():
 			frappe.throw(_("Personal themes are not allowed."), frappe.PermissionError)
 

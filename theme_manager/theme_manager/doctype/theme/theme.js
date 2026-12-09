@@ -9,6 +9,8 @@ const LOOK_FIELDS = [
 	"icon_colour", "active_icon_colour", "icon_size", "icon_weight",
 ];
 
+const ORGANIZATION_ALERT = __("Organization theme set. Users who chose their own theme keep it.");
+
 frappe.ui.form.on("Theme", {
 	refresh(frm) {
 		frm.trigger("setup_preview");
@@ -43,7 +45,7 @@ frappe.ui.form.on("Theme", {
 
 		if (frm.doc.status === "Active") {
 			frm.add_custom_button(__("Apply to Me"), run(apply_for_me), __("Theme"));
-			if (frappe.user.has_role(["System Manager", "Theme Administrator"])) {
+			if (frappe.model.can_create("Theme")) {
 				frm.add_custom_button(__("Apply to Everyone"), run(apply_for_everyone), __("Theme"));
 			}
 		}
@@ -73,8 +75,8 @@ function apply_for_me(frm) {
 
 function apply_for_everyone(frm) {
 	if (frm.is_dirty()) return frappe.msgprint(__("Save the theme first. Saving does not apply it."));
-	frappe.confirm(__("Make {0} the theme for everyone who has not chosen their own?", [frm.doc.theme_name]), () =>
-		call_apply("theme_manager.api.apply_theme", { theme: frm.doc.name, scope: "Organization" })
+	frappe.confirm(__("Make {0} the theme for everyone who has not chosen their own? Users who chose their own theme keep it.", [frm.doc.theme_name]), () =>
+		call_apply("theme_manager.api.apply_theme", { theme: frm.doc.name, scope: "Organization" }, ORGANIZATION_ALERT)
 	);
 }
 
@@ -92,9 +94,9 @@ function duplicate(frm) {
 	);
 }
 
-function call_apply(method, args) {
+function call_apply(method, args, message = __("Theme updated")) {
 	frappe.xcall(method, args).then((payload) => {
 		theme_manager.loader.update(payload);
-		frappe.show_alert({ message: __("Theme updated"), indicator: "green" });
+		frappe.show_alert({ message, indicator: "green" });
 	});
 }

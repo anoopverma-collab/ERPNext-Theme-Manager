@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to Theme Manager are listed here, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- **Status dots and progress bars on dark themes.** Frappe drew the status dot with a dark tint and the empty progress bar with a fixed gray, so both nearly vanished on the Purchase Order list and other lists. Dark themes now use the bright status colors and a visible track.
+- **Documentation.** User Guide (Markdown and PDF), screenshots, decisions, test cases and release notes in `docs/`.
+
+### Fixed
+- **Pill text below AA on light themes.** Frappe's blue, cyan, light-blue and amber status labels had a text contrast of 3.5 to 4.4. They are now above 4.5.
+
+### Removed
+- **Auriga IT 012 to 015** (Periwinkle, Dusty Violet, Steel Blue and Deep Teal). The patch `remove_colour_themes` deletes them and moves their users, assignments and the organization default to Modern Light or Modern Dark.
+
+### Changed
+- **Standard Frappe permissions only.** The app no longer checks role names. Whoever can read themes can apply one to themselves. Whoever can create themes can also apply one to everyone. A new theme starts Active, so its owner can apply it at once. The rule that only an administrator may activate a theme is removed.
+- **ERPNext Classic is always first.** The library sorted by name, which put "Auriga IT" before "ERPNext". The Theme list in the desk sorted by last modified. Both now lead with Classic, then the others in order. In the desk list, a theme you make goes to the end.
+
+## [0.0.1] - 2026-12
+
+Tested with Frappe 16.60 and ERPNext 16.
+
+### Added
+- **Create button follows the theme.** Frappe 16 draws Create and Save as solid `es-button` components. They now use the Button Colour of the theme, with readable text and hover and press states. Delete buttons keep their red.
+- **Icon styling.** Icon Colour, Active Icon Colour, Icon Size and Icon Weight. Each icon color must reach a contrast of 3 to 1 on its surface, or the app skips it there.
+- **Six animation styles.** Aurora, Shimmer, Ripple, Slide Reveal, Soft Pulse and Glide. There are now 12 styles.
+- **Enterprise-style themes.** SAP Fiori Horizon and Evening, Microsoft Dynamics and Dynamics Dark, Odoo and Odoo Dark. They are original palettes and use no brand assets.
+- **App icon** on the apps screen.
+- **Naming.** ERPNext Classic keeps its name. The other pre-built themes are Auriga IT 001 to Auriga IT 011. The style name is in the description.
+- **Link fields only pick a theme.** The "Create a new Theme" option no longer shows. User Theme Preference has no New button.
+- First release of the theme library, theme form, preview, assignments, personal choice, settings, roles, Custom CSS and custom fonts.
+
+### Changed
+- **High Contrast theme removed.** A patch deletes it when nobody uses it.
+
+### Fixed
+- **Cards moved at rest.** A hover rule on a list of selectors added `:hover` to the last selector only. Hover effects now apply on hover only, and a test guards this.
+- **Invisible plus and arrow on the Create button.** The icon color followed the page, not the button. Icons on solid buttons now keep the button text color.
+- **Selected sidebar row hard to see.** On a dark sidebar with white cards, the selected row was white on white. The CSS builder now adds a tint.
+- **Muted sidebar and header text failed contrast.** The faded text is now checked against AA (4.5 to 1).

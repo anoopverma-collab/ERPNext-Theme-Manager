@@ -233,13 +233,9 @@ class TestThemeLifecycle(FunctionalCase):
 		seed_themes()
 		self.assertEqual(before, frappe.db.count("Theme"))
 
-	def test_designer_flow_draft_then_admin_activates(self):
+	def test_a_designer_makes_a_theme_and_a_plain_user_applies_it(self):
 		frappe.set_user(DESIGNER)
-		theme = make_theme("tm_fn_flow", status="Draft", primary_colour="#112233")
-		frappe.set_user(ADMIN)
-		doc = frappe.get_doc("Theme", theme.name)
-		doc.status = "Active"
-		doc.save()
+		theme = make_theme("tm_fn_flow", primary_colour="#112233")
 		frappe.set_user(PLAIN)
 		self.assertEqual(api.apply_theme(theme.name, "User")["theme"], theme.name)
 
@@ -259,7 +255,7 @@ class TestThemeLifecycle(FunctionalCase):
 		source = make_theme("tm_fn_src", primary_colour="#445566")
 		copy = frappe.get_doc("Theme", frappe.get_doc("Theme", source.name).duplicate("tm_fn_copy"))
 		self.assertEqual(copy.primary_colour, "#445566")
-		self.assertEqual(copy.status, "Draft")
+		self.assertEqual(copy.status, "Active")
 		self.assertEqual(frappe.db.get_value("Theme", source.name, "status"), "Active")
 
 	def test_patches_run_twice_without_changing_anything(self):

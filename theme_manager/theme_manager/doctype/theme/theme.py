@@ -2,7 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-from theme_manager.api import MANAGER_ROLES, drop_boot_cache
+from theme_manager.api import drop_boot_cache
 from theme_manager.assets import validate_font_file
 from theme_manager.components import COMPONENTS, MAX_RADIUS
 from theme_manager.css import COLOUR_FIELDS, CONFIG_FIELDS, find_blocked_css
@@ -26,7 +26,6 @@ class Theme(Document):
 		self.lock_system_flag()
 		self.protect_system_theme()
 		self.check_settings_allow_change()
-		self.check_status_permission()
 		self.check_colours()
 		self.check_components()
 		self.check_custom_css()
@@ -44,7 +43,7 @@ class Theme(Document):
 
 	@frappe.whitelist()
 	def duplicate(self, theme_name: str):
-		"""Copy this theme into a new Draft theme. The source is left unchanged."""
+		"""Copy this theme into a new theme. The source is left unchanged."""
 		frappe.has_permission("Theme", "read", doc=self, throw=True)
 		frappe.has_permission("Theme", "create", throw=True)
 		if not self._settings().allow_duplication:
@@ -58,7 +57,7 @@ class Theme(Document):
 				"description": self.description,
 				"theme_type": self.theme_type,
 				"base_theme": self.name,
-				"status": "Draft",
+				"status": "Active",
 				**{field: self.get(field) for field in CONFIG_FIELDS},
 			}
 		)
@@ -99,14 +98,6 @@ class Theme(Document):
 			frappe.throw(_("Creating themes is not allowed."), frappe.PermissionError)
 		if not self.is_new() and not settings.allow_theme_editing:
 			frappe.throw(_("Editing themes is not allowed."), frappe.PermissionError)
-
-	def check_status_permission(self):
-		"""Designers can save Drafts. Making a theme Active needs an administrator."""
-		if self._is_trusted_write() or self.status != "Active":
-			return
-		if self.is_new() or self.has_value_changed("status"):
-			if not MANAGER_ROLES & set(frappe.get_roles()):
-				frappe.throw(_("Only a Theme Administrator can activate a theme."), frappe.PermissionError)
 
 	def check_colours(self):
 		for field in COLOUR_FIELDS:

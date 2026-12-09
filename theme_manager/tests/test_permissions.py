@@ -26,14 +26,19 @@ class TestPermissions(IntegrationTestCase):
 		frappe.db.rollback()
 		clear_caches()
 
-	def test_designer_can_create_a_draft(self):
+	def test_a_new_theme_starts_active_for_whoever_may_create_it(self):
+		"""No role decides the status. The DocType permission decides who may create."""
 		frappe.set_user(DESIGNER)
-		theme = make_theme("tm_draft", status="Draft")
+		theme = frappe.get_doc({"doctype": "Theme", "theme_name": "tm_default", "theme_code": "tm_default"}).insert()
+		self.assertEqual(theme.status, "Active")
 		self.assertEqual(theme.owner, DESIGNER)
 
-	def test_designer_cannot_activate(self):
+	def test_whoever_may_edit_themes_can_apply_for_me_or_for_everyone(self):
 		frappe.set_user(DESIGNER)
-		self.assertRaises(frappe.PermissionError, make_theme, "tm_active")  # status Active
+		make_theme("tm_for_all")
+		self.assertEqual(ThemeService().apply("tm_for_all", "User")["theme"], "tm_for_all")
+		self.assertEqual(ThemeService().apply("tm_for_all", "Organization")["theme"], "tm_for_all")
+		self.assertEqual(frappe.db.get_single_value("Theme Manager Settings", "default_theme"), "tm_for_all")
 
 	def test_designer_cannot_edit_someone_elses_theme(self):
 		theme = make_theme("tm_others")
@@ -58,7 +63,7 @@ class TestPermissions(IntegrationTestCase):
 		if name:
 			self.assertFalse(frappe.db.get_value("Theme", name, "custom_css"))
 
-	def test_theme_administrator_can_activate_but_not_delete(self):
+	def test_theme_administrator_can_create_but_not_delete(self):
 		frappe.set_user(ADMIN)
 		theme = make_theme("tm_by_admin")  # Active
 		self.assertEqual(theme.status, "Active")
@@ -101,6 +106,11 @@ class TestPermissions(IntegrationTestCase):
 		frappe.set_user(PLAIN)
 		self.assertRaises(frappe.ValidationError, ThemeService().apply, "tm_inactive_one", "User")
 
+	def test_nobody_applies_a_draft_not_even_its_owner(self):
+		frappe.set_user(DESIGNER)
+		make_theme("tm_own_draft", status="Draft")
+		self.assertRaises(frappe.ValidationError, ThemeService().apply, "tm_own_draft", "User")
+
 	def test_library_hides_other_peoples_drafts(self):
 		make_theme("tm_hidden_draft", status="Draft")
 		frappe.set_user(PLAIN)
@@ -109,3 +119,11 @@ class TestPermissions(IntegrationTestCase):
 		names = {theme["name"] for theme in get_themes()}
 		self.assertNotIn("tm_hidden_draft", names)
 		self.assertIn("modern_light", names)
+
+	def test_library_lists_erpnext_classic_first(self):
+		from theme_manager.api import get_themes
+
+		names = [theme["name"] for theme in get_themes()]
+		self.assertEqual(names[0], "erpnext_classic")
+		rest = [theme["theme_name"] for theme in get_themes()[1:]]
+		self.assertEqual(rest, sorted(rest))

@@ -111,7 +111,7 @@ class TestThemeCss(unittest.TestCase):
 
 	def test_scheme_follows_the_palette(self):
 		"""The desk pins its light/dark base to this, so it must match every preset."""
-		dark = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark", "steel_blue", "deep_teal")
+		dark = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark")
 		for preset in PRESETS:
 			code = preset["theme_code"]
 			want = None if code == "erpnext_classic" else "dark" if code in dark else "light"
@@ -236,3 +236,46 @@ class TestMutedInkAndActiveRow(unittest.TestCase):
 		dark_theme = ThemeCss({"sidebar_colour": "#171C22", "content_background": "#1D232A", "text_colour": "#EAEFF3"}).build()
 		self.assertNotIn(".body-sidebar .active-sidebar {", light_bar)
 		self.assertNotIn(".body-sidebar .active-sidebar {", dark_theme)
+
+
+class TestDarkStatusColours(unittest.TestCase):
+	"""Found on the Purchase Order list: status dots and empty progress bars vanished on dark themes."""
+
+	DARK = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark")
+
+	def test_dark_themes_get_bright_status_dots_and_a_visible_track(self):
+		for preset in PRESETS:
+			if preset["theme_code"] in self.DARK:
+				css = ThemeCss(preset["config"]).build()
+				with self.subTest(theme=preset["theme_code"]):
+					self.assertIn("--indicator-dot-green: var(--text-on-green)", css)
+					self.assertIn('[data-theme="dark"] .progress {', css)
+
+	def test_light_themes_and_classic_are_left_alone(self):
+		for preset in PRESETS:
+			if preset["theme_code"] not in self.DARK:
+				with self.subTest(theme=preset["theme_code"]):
+					self.assertNotIn("--indicator-dot", ThemeCss(preset["config"]).build())
+
+	def test_every_indicator_color_is_covered(self):
+		from theme_manager.status import INDICATORS
+
+		for name in ("green", "orange", "red", "blue", "yellow", "gray", "purple", "light-blue", "amber"):
+			self.assertIn(name, INDICATORS)
+
+
+class TestLightPillText(unittest.TestCase):
+	def test_weak_light_pills_get_darker_text_and_reach_aa(self):
+		"""Frappe's blue, cyan, light-blue and amber pill text is below 4.5 to 1 on its fill."""
+		from theme_manager.status import WEAK_LIGHT_PILLS
+
+		light = next(p for p in PRESETS if p["theme_code"] == "modern_light")
+		css = ThemeCss(light["config"]).build()
+		for name in WEAK_LIGHT_PILLS:
+			with self.subTest(pill=name):
+				self.assertIn(f".indicator-pill.{name} {{ color: color-mix(", css)
+
+	def test_classic_and_dark_themes_do_not_get_the_light_pill_rules(self):
+		for code in ("erpnext_classic", "modern_dark"):
+			preset = next(p for p in PRESETS if p["theme_code"] == code)
+			self.assertNotIn(".indicator-pill.amber", ThemeCss(preset["config"]).build())

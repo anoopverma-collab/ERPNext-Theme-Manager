@@ -97,3 +97,41 @@ class TestPrefixPrebuiltThemeNames(IntegrationTestCase):
 		from theme_manager.presets import PRESETS
 
 		self.assertEqual(PRESETS[0]["theme_name"], "ERPNext Classic")
+
+
+class TestRemoveColourThemes(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def _bring_back(self, code: str, name: str):
+		if not frappe.db.exists("Theme", code):
+			frappe.get_doc({"doctype": "Theme", "theme_name": name, "theme_code": code, "status": "Active", "is_system": 1}).insert(ignore_permissions=True)
+
+	def test_removes_the_four_themes_and_keeps_the_rest(self):
+		from theme_manager.patches.remove_colour_themes import REMOVED, execute
+
+		for code in REMOVED:
+			self._bring_back(code, code)
+		execute()
+		for code in REMOVED:
+			self.assertFalse(frappe.db.exists("Theme", code), code)
+		self.assertTrue(frappe.db.exists("Theme", "modern_dark"))
+		self.assertTrue(frappe.db.exists("Theme", "erpnext_classic"))
+
+	def test_a_user_of_a_removed_theme_moves_to_the_closest_one(self):
+		from theme_manager.patches.remove_colour_themes import execute
+
+		self._bring_back("deep_teal", "Auriga IT 015")
+		self._bring_back("periwinkle", "Auriga IT 012")
+		frappe.db.set_value("User Theme Preference", {"user": "Administrator"}, "selected_theme", "deep_teal")
+		frappe.db.set_single_value("Theme Manager Settings", "default_theme", "periwinkle")
+		execute()
+		self.assertEqual(frappe.db.get_value("User Theme Preference", {"user": "Administrator"}, "selected_theme"), "modern_dark")
+		self.assertEqual(frappe.db.get_single_value("Theme Manager Settings", "default_theme"), "modern_light")
+
+	def test_running_twice_changes_nothing(self):
+		from theme_manager.patches.remove_colour_themes import execute
+
+		execute()
+		execute()

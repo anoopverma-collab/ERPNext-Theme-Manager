@@ -10,6 +10,7 @@ from theme_manager.colour_math import contrast_ink, ink_scope, is_dark, mix
 from theme_manager.components import ComponentCss
 from theme_manager.effects import effect_rules
 from theme_manager.icons import IconCss
+from theme_manager.status import dark_status_rules, light_status_rules
 from theme_manager.validators import HEX_RE  # noqa: F401  (re-exported for the Theme controller)
 
 # Frappe's v16 desk variables that each colour field drives.
@@ -135,6 +136,10 @@ class ThemeCss:
 		if self._font_url():
 			rules.insert(0, font_face_rule(self._font_url()))
 		rules.extend(ComponentCss(self._value("components")).rules())
+		if self.scheme() == "dark":
+			rules.extend(dark_status_rules())
+		elif self.scheme() == "light":
+			rules.extend(light_status_rules())
 		rules.extend(effect_rules(self.animation()))
 		rules.extend(IconCss(self.theme, self.animation()).rules(variables))
 		if self._value("link_colour"):

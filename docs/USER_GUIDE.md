@@ -1,0 +1,313 @@
+# Theme Manager User Guide
+
+Theme Manager changes the look of the ERPNext desk. You choose a theme, and the desk changes at once. This guide shows how to choose, make and manage themes.
+
+## Who should read what
+
+| You are | Read |
+| --- | --- |
+| A desk user | Parts 1 and 2 |
+| A Theme Designer | Parts 1 to 4 |
+| A Theme Administrator or System Manager | All parts |
+
+## Conventions used
+
+- **Bold** is a button, tab or field name on the screen.
+- A path such as Theme Manager > Settings means: open Theme Manager, then open Settings.
+- All screenshots use the test site `standard-v16.local` and sample data.
+
+---
+
+## Part 1. Choose a theme
+
+### 1.1 Open Theme Manager
+
+1. Open the apps screen and select **Theme Manager**. You can also open `/desk/theme-manager`.
+2. Read the cards on the left. Each card shows the colors of one theme.
+
+ERPNext Classic is always the first card. It is the standard ERPNext look. The other 11 themes are named Auriga IT 001 to Auriga IT 011.
+
+![The theme library](screenshots/pages/01-library.png)
+
+### 1.2 Preview a theme
+
+1. Select a card.
+2. Read the preview on the right. It shows a sample desk with the colors of the theme.
+
+The preview never changes your live desk.
+
+![A selected theme with its preview](screenshots/pages/02-library-preview.png)
+
+### 1.3 Apply a theme to yourself
+
+1. Select a card.
+2. Select **Apply to Me**.
+
+The desk changes without a reload. The choice stays after you log out. This needs **Allow User Customization** in Theme Manager Settings.
+
+### 1.4 Go back to the standard look
+
+1. Select the **ERPNext Classic** card.
+2. Select **Apply to Me**.
+
+ERPNext Classic overrides nothing.
+
+### 1.5 The pre-built themes
+
+| Name | Style | Type | Animation |
+| --- | --- | --- | --- |
+| ERPNext Classic | Standard ERPNext | Light | None |
+| Auriga IT 001 | Modern Light | Light | Liquid Glass |
+| Auriga IT 002 | Modern Dark | Dark | Dark Neon Lens |
+| Auriga IT 003 | Professional Blue | Light | Floating Button |
+| Auriga IT 004 | Professional Green | Light | Spotlight |
+| Auriga IT 005 | Minimal Grey | Light | Bounce |
+| Auriga IT 006 | SAP Fiori Horizon | Light | Floating Button |
+| Auriga IT 007 | SAP Fiori Evening | Dark | Aurora |
+| Auriga IT 008 | Microsoft Dynamics | Light | Slide Reveal |
+| Auriga IT 009 | Microsoft Dynamics Dark | Dark | Spotlight |
+| Auriga IT 010 | Odoo | Light | Bounce |
+| Auriga IT 011 | Odoo Dark | Dark | Dark Neon Lens |
+
+The SAP, Microsoft Dynamics and Odoo themes are original palettes in a similar style. They use no logos or brand assets.
+
+You can see each theme on the same page in `docs/screenshots/themes/`.
+
+| ERPNext Classic | Auriga IT 002 | Auriga IT 007 |
+| --- | --- | --- |
+| ![Classic](screenshots/themes/00-erpnext-classic.png) | ![002](screenshots/themes/02-modern-dark.png) | ![007](screenshots/themes/07-sap-fiori-evening.png) |
+
+| Auriga IT 010 | Auriga IT 011 |
+| --- | --- |
+| ![010](screenshots/themes/10-odoo.png) | ![011](screenshots/themes/11-odoo-dark.png) |
+
+---
+
+## Part 2. Which theme a user sees
+
+Theme Manager picks the first Active theme in this order:
+
+1. The personal choice of the user.
+2. The Theme Assignment for the user.
+3. The Theme Assignment for the Company of the user.
+4. The organization default in Theme Manager Settings.
+
+If none applies, the user sees standard ERPNext.
+
+A blank field in a theme keeps the standard ERPNext value for that field.
+
+---
+
+## Part 3. Make your own theme
+
+### 3.1 Create a theme
+
+1. Open Theme Manager.
+2. Select **New Theme**.
+3. Enter a **Theme Name**.
+4. Select a **Base Theme**. The new theme copies its look. The base theme stays unchanged.
+5. Select **Save**.
+
+Saving a theme does not apply it. Select **Apply to Me** to use it.
+
+To copy a theme, open it and select **Save as New**. Pre-built themes are locked. You cannot edit or delete them.
+
+Make a new theme only in the Theme form. A link field for a theme, such as **Default Theme**, offers existing themes only.
+
+![The Theme list](screenshots/pages/12-theme-list.png)
+
+### 3.2 General tab
+
+Set the theme name, the theme code, the description, the theme type (Light, Dark or Custom), the base theme and the status. A new theme starts Active.
+
+| Status | Meaning |
+| --- | --- |
+| Draft | Only the owner and users who can edit all themes see the theme. Nobody can apply it. |
+| Active | Everyone can see and apply the theme. |
+| Inactive | Nobody can apply the theme. |
+
+![General tab](screenshots/pages/03-theme-general.png)
+
+### 3.3 Colours tab
+
+Set the primary and secondary colors, the page background (**Background Colour**), the **Content Background**, the **Form Background**, the header, the sidebar, the text, the secondary text, the button, the link, the border and the highlight. Set the success, warning and error colors, and the two icon colors, here also.
+
+- **Content Background** colors cards, forms and dialogs together.
+- **Form Background** colors the form body only. The tabs bar keeps the content color. Leave it blank to use the content color.
+- The app picks readable text for the header, the sidebar and buttons. A custom theme with a low-contrast color still gets readable text on these parts.
+
+The app does not check the contrast of text on a **Form Background**. Choose a color that works with the **Text Colour**.
+
+![Colours tab](screenshots/pages/04-theme-colours.png)
+
+### 3.4 Typography tab
+
+Set the font family, the font weight, the line height and four font sizes: general, heading, body and label. To use your own font, upload it on the Advanced tab and set **Font Family** to **Custom Font**. See section 5.5.
+
+![Typography tab](screenshots/pages/05-theme-typography.png)
+
+### 3.5 Layout tab
+
+| Field | Effect |
+| --- | --- |
+| Sidebar Visibility | Clear it to hide the sidebar. |
+| Sidebar Width | Width in pixels. 0 keeps the standard value. |
+| Header Height | Height in pixels. 0 keeps the standard value. |
+| Content Spacing | Space between blocks, in pixels. 0 keeps the standard value. |
+| Border Radius | Corner radius, in pixels. 0 keeps the standard value. |
+| Button Shape | Square, Rounded or Pill. |
+| Animation Style | See part 4. |
+| Icon Size | Default, Small or Large. |
+| Icon Weight | Normal, Thin or Bold. |
+
+Hiding the sidebar can leave an empty area on some pages.
+
+![Layout tab](screenshots/pages/06-theme-layout.png)
+
+### 3.6 Components tab
+
+Style one part of the desk at a time: Navbar, Sidebar, Buttons, Primary Buttons, Forms, Inputs, Tables, Cards, Dialogs, Tabs, Workspace and Dashboard.
+
+1. Select **Add row**.
+2. Select a **Component**.
+3. Set the background, text, border and radius.
+
+Buttons, Inputs, Tables, Tabs and Dashboard also take hover or active colors. Component styles apply on top of the palette. The preview does not show them.
+
+The Components and Advanced tabs are hidden on a locked, pre-built theme. They show on a theme that you can edit.
+
+![Components tab](screenshots/pages/07-theme-components.png)
+
+### 3.7 Advanced tab
+
+Use **Custom CSS** for rules that the other fields cannot make. Use **Custom Font** to upload a font file. Only System Manager and Theme Administrator can edit them. This needs **Allow Custom CSS** in Theme Manager Settings.
+
+The app rejects `@import`, `javascript:`, `expression(`, `<` and `>`.
+
+![Advanced tab](screenshots/pages/08-theme-advanced.png)
+
+### 3.8 Icons
+
+| Field | Effect |
+| --- | --- |
+| Icon Colour | Icons in the navbar, sidebar and page. Blank follows the text color. |
+| Active Icon Colour | The icon of the selected sidebar item and the active tab. Blank uses the primary color. |
+| Icon Size | Small or Large scales every icon. |
+| Icon Weight | Thin or Bold changes the stroke. |
+
+Each icon color must have a contrast of 3 to 1 against its surface. If a color fails on one surface, the app skips it there only. Icons on the main button keep the button text color.
+
+---
+
+## Part 4. Animation styles
+
+Set **Animation Style** on the Layout tab. The effects apply to the navbar, sidebar, buttons, tabs, cards and dialogs. Forms, lists and reports stay calm.
+
+| Style | Effect |
+| --- | --- |
+| Neon Wave | Glowing edges and a slow wave line on the navbar |
+| Spotlight | A soft light follows the pointer over cards and buttons |
+| Floating Button | Buttons lift on hover. The main action floats. |
+| Liquid Glass | Translucent, blurred surfaces over soft color pools |
+| Dark Neon Lens | Neon glow on focus and hover. The main action pulses. Best on dark themes. |
+| Bounce | Spring motion on buttons, tabs and cards |
+| Aurora | Faint color bands drift across the navbar. A soft tint sits at the top of the sidebar. |
+| Shimmer | A light sweep crosses the main button and cards on hover |
+| Ripple | A ring spreads from the center of a button or tab when you click it |
+| Slide Reveal | The page fades in. Cards and dialogs slide up one after another. |
+| Soft Pulse | The main action and the unread badge glow slowly, like breathing |
+| Glide | The tab underline grows on hover. Sidebar items and buttons slide a little. |
+
+Each style uses the primary color of the theme. Motion stops when the browser asks to reduce motion. Liquid Glass needs a light header.
+
+---
+
+## Part 5. Administer Theme Manager
+
+### 5.1 Settings
+
+Open Theme Manager > Theme Manager Settings.
+
+| Setting | Effect |
+| --- | --- |
+| Enable Theme Manager | Clear it to restore standard ERPNext for everyone. |
+| Default Theme | The organization theme. Set it from Theme Manager > **Apply to Everyone**. |
+| Allow User Customization | Lets users choose a personal theme. |
+| Allow Theme Creation | Lets users make themes. |
+| Allow Theme Editing | Lets users edit their themes. |
+| Allow Duplication | Lets users copy themes. |
+| Allow Upload | Needed for custom fonts. |
+| Allow Custom CSS | Use the Custom CSS field of a theme. |
+| Allow Custom Fonts | Needed for custom fonts. |
+| Allow Animations | Clear it to turn every animation style off. |
+
+![Theme Manager Settings](screenshots/pages/09-settings.png)
+
+### 5.2 Set the theme for the whole organization
+
+1. Open Theme Manager.
+2. Select a card.
+3. Select **Apply to Everyone**.
+
+Users without a personal choice or an assignment now see this theme. Users who chose their own theme keep it. Your own desk does not change if you also chose a theme for yourself.
+
+### 5.3 Assign a theme to a user or a company
+
+1. Open Theme Manager > Theme Assignment.
+2. Select **Add Theme Assignment**.
+3. Select the **Assignment Level**: User or Company. Select the user or the company, and the **Theme**.
+4. Select **Save**.
+
+![Theme Assignment list](screenshots/pages/10-assignments.png)
+
+![Theme Assignment form](screenshots/pages/11-assignment-form.png)
+
+### 5.4 Roles
+
+The app has no rules of its own about roles. It uses the standard Frappe DocType permissions. Change them in the Role Permission Manager.
+
+| Role | DocType permissions on Theme |
+| --- | --- |
+| System Manager | Read, write, create, delete. Also Theme Manager Settings. |
+| Theme Administrator | Read, write, create. Also Theme Assignment. |
+| Theme Designer | Read, create, and write for own themes |
+| All users | Read |
+
+Anyone who can read themes can apply a theme to themselves. Anyone who can create themes can also apply a theme to everyone. A new theme starts Active.
+
+Theme Administrator cannot delete themes by default.
+
+### 5.5 Custom fonts
+
+A custom font must be:
+
+- a `.woff2`, `.woff`, `.ttf` or `.otf` file,
+- public,
+- 2 MB or smaller,
+- named with letters, digits, `-`, `_` and `.` only.
+
+Set **Font Family** to **Custom Font** to use it.
+
+### 5.6 Change history
+
+Theme, Theme Assignment, User Theme Preference and Theme Manager Settings keep a version history. Open the timeline of a record to see who changed what.
+
+---
+
+## Part 6. Problems and answers
+
+| Problem | Answer |
+| --- | --- |
+| The desk did not change after I applied a theme. | Hard-refresh with Ctrl+Shift+R. |
+| I cannot apply a theme. | Check that the theme is Active and that **Allow User Customization** is set. |
+| I see **Apply to Me** only. | You cannot create themes. Only users with Create permission on Theme see **Apply to Everyone**. |
+| A color looks different from my setting. | The app skips an icon or text color that fails the contrast check on one surface. |
+| The Components tab is missing. | The theme is a locked, pre-built theme. Use **Save as New** and open the copy. |
+| The animation does not move. | The browser asks to reduce motion, or **Allow Animations** is cleared. |
+| The theme does not show on the login page. | A theme applies to the desk only. It does not change the website, the login page or print formats. |
+
+## What Theme Manager does not change
+
+- The website, the login page and print formats.
+- Frappe or ERPNext files. The app adds its own CSS after the standard CSS. Clear **Enable Theme Manager** to remove it.
+- Emoji and images.
