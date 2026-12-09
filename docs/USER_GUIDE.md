@@ -135,8 +135,6 @@ Set the primary and secondary colors, the page background (**Background Colour**
 
 The app does not check the contrast of text on a **Form Background**. Choose a color that works with the **Text Colour**.
 
-![Colours tab](screenshots/pages/04-theme-colours.png)
-
 ### 3.4 Typography tab
 
 Set the font family, the font weight, the line height and four font sizes: general, heading, body and label. To use your own font, upload it on the Advanced tab and set **Font Family** to **Custom Font**. See section 5.6.
@@ -157,8 +155,6 @@ Set the font family, the font weight, the line height and four font sizes: gener
 
 Hiding the sidebar can leave an empty area on some pages.
 
-![Layout tab](screenshots/pages/06-theme-layout.png)
-
 ### 3.6 Components tab
 
 Style one part of the desk at a time: Navbar, Sidebar, Buttons, Primary Buttons, Forms, Inputs, Tables, Cards, Dialogs, Tabs, Workspace and Dashboard.
@@ -170,8 +166,6 @@ Style one part of the desk at a time: Navbar, Sidebar, Buttons, Primary Buttons,
 Buttons, Inputs, Tables, Tabs and Dashboard also take hover or active colors. Component styles apply on top of the palette. The preview does not show them.
 
 The Components and Advanced tabs are hidden on a locked, pre-built theme. They show on a theme that you can edit.
-
-![Components tab](screenshots/pages/07-theme-components.png)
 
 ### 3.7 Advanced tab
 

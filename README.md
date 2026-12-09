@@ -19,13 +19,6 @@ ERPNext Classic is always first. Select a card to see a preview.
 
 ![Theme library](docs/screenshots/pages/01-library.png)
 
-### Theme form
-Each theme has tabs for colors, typography, layout, components and advanced settings.
-
-![Colours tab](docs/screenshots/pages/04-theme-colours.png)
-
-![Layout tab](docs/screenshots/pages/06-theme-layout.png)
-
 ### Real desk screens
 These shots come from the local site. Each page is shown with a light and a dark theme.
 
