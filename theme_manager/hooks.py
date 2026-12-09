@@ -35,11 +35,9 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = [
-	"/assets/theme_manager/css/theme_preview.css",
-	"/assets/theme_manager/css/theme_effects_preview.css",
-]
-app_include_js = "/assets/theme_manager/js/theme_loader.js"
+# Bundles get a content hash in the file name, so the browser never keeps a stale copy.
+app_include_css = "theme_manager.bundle.css"
+app_include_js = "theme_manager.bundle.js"
 
 # Desk boot: hands the resolved theme CSS to the loader so there is no flash of the old UI.
 boot_session = "theme_manager.api.boot_session"

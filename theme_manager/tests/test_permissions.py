@@ -142,3 +142,24 @@ class TestLiveUpdate(IntegrationTestCase):
 		self.assertEqual(publish.call_args_list[0].kwargs["user"], "someone@example.com")
 		self.assertIsNone(publish.call_args_list[1].kwargs["user"])  # no user: every open tab
 		self.assertTrue(all(call.kwargs["after_commit"] for call in publish.call_args_list))
+
+
+class TestApplyToEveryoneIsLive(IntegrationTestCase):
+	def setUp(self):
+		frappe.set_user("Administrator")
+		clean_state()
+
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_the_organization_theme_reaches_every_open_tab(self):
+		from unittest.mock import patch
+
+		from theme_manager.api import CHANGED_EVENT
+
+		with patch("frappe.publish_realtime") as publish:
+			ThemeService().apply("modern_dark", "Organization")
+		everyone = [c for c in publish.call_args_list if c.args and c.args[0] == CHANGED_EVENT and c.kwargs.get("user") is None]
+		self.assertTrue(everyone, "no site-wide theme_manager_changed event was sent")
+		self.assertTrue(all(c.kwargs["after_commit"] for c in everyone))

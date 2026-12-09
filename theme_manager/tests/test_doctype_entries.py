@@ -37,6 +37,18 @@ class TestDoctypeEntries(unittest.TestCase):
 		self.assertNotIn('xcall("theme_manager.api.get_active_theme"', loader)
 		self.assertIn("theme_manager.loader.refresh()", (DOCTYPES / "theme" / "theme.js").read_text())
 
+	def test_desk_files_ship_as_hashed_bundles_so_the_browser_never_keeps_a_stale_copy(self):
+		root = DOCTYPES.parents[1]
+		hooks = (root / "hooks.py").read_text()
+		self.assertIn('app_include_js = "theme_manager.bundle.js"', hooks)
+		self.assertIn('app_include_css = "theme_manager.bundle.css"', hooks)
+		self.assertNotIn("/assets/theme_manager/js/theme_loader.js", hooks)
+		self.assertIn("theme_loader.js", (root / "public" / "js" / "theme_manager.bundle.js").read_text())
+		# The CSS bundle holds the styles itself. An @import cannot be found when Frappe builds from a temp copy.
+		css = (root / "public" / "css" / "theme_manager.bundle.css").read_text()
+		self.assertNotIn("@import", css)
+		self.assertIn(".tm-preview", css)
+
 	def test_theme_links_cannot_create_a_theme(self):
 		"""Themes are made in the Theme form. A link field must only pick one."""
 		for folder, field in LINK_FIELDS.items():

@@ -58,6 +58,8 @@ Choices made where the specification was silent, unclear or not possible as writ
 
 32. **Open tabs listen for a realtime event.** `drop_boot_cache` also sends `theme_manager_changed`, after the commit. The tab fetches `get_active_theme` again with GET, because the endpoint allows GET only. Saving a theme refreshes its own tab directly, so it works without a realtime connection.
 
+33. **Desk files are Frappe bundles.** `hooks.py` includes `theme_manager.bundle.js` and `theme_manager.bundle.css`. Frappe puts a content hash in the file name, so no browser keeps a stale copy. The CSS bundle holds its styles directly, because an `@import` fails when Frappe builds from a temporary copy.
+
 ## Status colors
 
 31. **Dark themes brighten the status dot and the progress track.** Frappe dark mode used the dark tint for the dot and a fixed gray for the track. Both fell below 1.4 to 1 against the row. Light themes get darker text on four pill colors that were below AA. Classic stays as Frappe ships it.

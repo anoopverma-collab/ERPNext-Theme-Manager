@@ -13,6 +13,7 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 - **Documentation.** User Guide (Markdown and PDF), screenshots, decisions, test cases and release notes in `docs/`.
 
 ### Fixed
+- **Theme needed a hard refresh after Apply to Everyone.** The loader and the preview styles were plain files, and the browser kept an old copy because their URL only changed on `bench build`. They now ship as hashed Frappe bundles (`theme_manager.bundle.js` and `theme_manager.bundle.css`), so a changed file always loads. A test checks that applying to everyone sends the realtime event to every open tab.
 - **Pill text below AA on light themes.** Frappe's blue, cyan, light-blue and amber status labels had a text contrast of 3.5 to 4.4. They are now above 4.5.
 
 ### Removed
