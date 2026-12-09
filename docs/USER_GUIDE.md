@@ -241,8 +241,6 @@ Open Theme Manager > Theme Manager Settings.
 | Allow Custom Fonts | Needed for custom fonts. |
 | Allow Animations | Clear it to turn every animation style off. |
 
-![Theme Manager Settings](screenshots/pages/09-settings.png)
-
 ### 5.2 Set the theme for the whole organization
 
 1. Open Theme Manager.

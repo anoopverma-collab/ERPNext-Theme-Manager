@@ -26,9 +26,6 @@ Each theme has tabs for colors, typography, layout, components and advanced sett
 
 ![Layout tab](docs/screenshots/pages/06-theme-layout.png)
 
-### Settings
-![Theme Manager Settings](docs/screenshots/pages/09-settings.png)
-
 ### Real desk screens
 These shots come from the local site. Each page is shown with a light and a dark theme.
 

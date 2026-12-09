@@ -16,7 +16,6 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 | `06-theme-layout.png` | The Layout tab: sidebar, header height, spacing, radius, button shape, animation style and icon settings. |
 | `07-theme-components.png` | The Components tab on a new, unsaved theme with three sample rows: Buttons, Navbar and Cards. |
 | `08-theme-advanced.png` | The Advanced tab on a new, unsaved theme with sample Custom CSS and the Custom Font field. |
-| `09-settings.png` | Theme Manager Settings: enable switch, default theme and the permission switches. |
 | `10-assignments.png` | The Theme Assignment list with two sample assignments: a user (Auriga IT 002) and a company, Anoop Exports (Auriga IT 003). |
 | `11-assignment-form.png` | A saved Theme Assignment: assignment level, company, theme and status. |
 | `12-theme-list.png` | The Theme list in the desk: 12 themes, with ERPNext Classic first. |
