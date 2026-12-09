@@ -2,13 +2,13 @@
 
 Every image in this folder, and what it shows. All shots are 1440 by 900 pixels, taken from the Frappe 16 desk on a local site. The grids are 2 by 2 or 2 by 3 sheets made from the single images next to them.
 
-The library now shows 4 columns of cards in a window 1200 pixels or wider. The images in this folder were taken before that change, so they show 2 columns and cut the card text. They will show 4 columns when they are taken again.
+The library shows 4 columns of cards in a window 1200 pixels or wider. The images in `pages/` and `themes/` were taken at 1440 pixels, so they show 4 columns.
 
 ## `pages/`: Theme Manager screens
 
 | File | Shows |
 | --- | --- |
-| `01-library.png` | The theme library on Auriga IT 001. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
+| `01-library.png` | The theme library on Auriga IT 001: 12 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
 | `02-library-preview.png` | A selected card (Auriga IT 005) with its preview and the **Apply to Me** and **Open** buttons. |
 | `03-theme-general.png` | The General tab of a pre-built theme (Auriga IT 001). The form is read-only and a banner says to use **Save as New**. |
 | `04-theme-colours.png` | The Colours tab: primary, background, content, form, header, sidebar, text, button, link, border and icon colors. |
@@ -19,7 +19,7 @@ The library now shows 4 columns of cards in a window 1200 pixels or wider. The i
 | `09-settings.png` | Theme Manager Settings: enable switch, default theme and the permission switches. |
 | `10-assignments.png` | The Theme Assignment list. It was empty when taken. |
 | `11-assignment-form.png` | A new Theme Assignment: assignment level, user or company, theme and status. |
-| `12-theme-list.png` | The Theme list in the desk. Taken when the app had 16 themes, so it still shows Auriga IT 012 to 015. Those four themes are removed now. |
+| `12-theme-list.png` | The Theme list in the desk: 12 themes, with ERPNext Classic first. |
 
 ## `themes/`: the library with one theme applied
 
