@@ -58,6 +58,13 @@ class TestDoctypeEntries(unittest.TestCase):
 		self.assertEqual(icon["logo_url"], "/assets/theme_manager/images/theme_manager_logo.png")
 		self.assertEqual(icon["roles"], [], "no role gate: access follows the page permissions")
 
+	def test_the_library_shows_four_columns_and_full_descriptions(self):
+		css = (DOCTYPES.parents[1] / "public" / "css" / "theme_manager.bundle.css").read_text()
+		self.assertIn("grid-template-columns: repeat(4, minmax(0, 1fr));", css)
+		self.assertIn("@media (min-width: 1200px)", css)
+		card_desc = css[css.index(".tm-card-desc {"):].split("}")[0]
+		self.assertNotIn("line-clamp", card_desc, "a description must not be cut off")
+
 	def test_theme_links_cannot_create_a_theme(self):
 		"""Themes are made in the Theme form. A link field must only pick one."""
 		for folder, field in LINK_FIELDS.items():

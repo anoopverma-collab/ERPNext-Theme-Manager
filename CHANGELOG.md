@@ -5,7 +5,11 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 
 ## [Unreleased]
 
+### Changed
+- **The library shows 4 columns.** A window of 1200 pixels or wider shows 4 theme cards in a row, and the library pane is wider (60% of the page). Narrower windows fit as many cards as the space allows. Card descriptions are no longer cut at two lines.
+
 ### Added
+- **Screenshot index.** `docs/screenshots/README.md` describes every image.
 - **Apps screen icon.** The app now ships a Desktop Icon (`desktop_icon/theme_manager.json`). Sites that draw the apps screen from Desktop Icon records showed no Theme Manager icon without it. It appears after the next `bench migrate`.
 - **Supplier overview and desk home on six themes.** Screenshots of the Anoop Supplier overview tab and `/desk` on Auriga IT 001, 002, 003, 007, 009 and 010.
 - **Open tabs update by themselves.** When a theme, an assignment, a setting or a personal choice changes, the server sends a realtime event and every affected open tab loads its theme again. Nobody reloads. Saving a theme also refreshes your own tab. Checked with two browser sessions: one session changed the theme and the other restyled at once.

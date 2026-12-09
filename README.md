@@ -14,6 +14,8 @@ Theme Manager lets administrators and users choose, design, preview and apply ER
 
 ## Screenshots
 
+Every image and what it shows is listed in [docs/screenshots/README.md](docs/screenshots/README.md).
+
 ### Theme library
 ERPNext Classic is always first. Select a card to see a preview.
 
