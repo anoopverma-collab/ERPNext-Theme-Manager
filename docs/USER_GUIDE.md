@@ -379,25 +379,25 @@ The Supplier overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) 
 
 ![Desk home on six themes](screenshots/compare/desk-home-compare.png)
 
-### 7.8 Real screens on 6 themes
+### 7.8 Real screens on 3 themes
 
-Each sheet shows one real screen on Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). The data is the same on every theme.
+Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). The data is the same on every theme.
 
 **Purchase Order form.** PUR-ORD-2026-00198: items, taxes and totals.
 
-![Purchase Order form on 6 themes](screenshots/all-themes/purchase-order-form-all-themes.png)
+![Purchase Order form on 3 themes](screenshots/all-themes/purchase-order-form-all-themes.png)
 
 **Purchase Order list.** Filtered to Anoop Exports, with the status label and the billed and received bars.
 
-![Purchase Order list on 6 themes](screenshots/all-themes/purchase-order-list-all-themes.png)
+![Purchase Order list on 3 themes](screenshots/all-themes/purchase-order-list-all-themes.png)
 
 **General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
 
-![General Ledger report on 6 themes](screenshots/all-themes/general-ledger-all-themes.png)
+![General Ledger report on 3 themes](screenshots/all-themes/general-ledger-all-themes.png)
 
 **Buying module page.** Charts, number cards and report links.
 
-![Buying module page on 6 themes](screenshots/all-themes/buying-all-themes.png)
+![Buying module page on 3 themes](screenshots/all-themes/buying-all-themes.png)
 
 ## What Theme Manager does not change
 

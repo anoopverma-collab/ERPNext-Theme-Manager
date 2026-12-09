@@ -57,9 +57,9 @@ Each `-compare.png` sheet puts the same record on several themes, with the theme
 | `supplier-anoop-*` | Supplier Anoop Supplier, overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) | 001, 002, 003, 007, 009, 010 |
 | `desk-home-*` | The desk home, the apps screen (`/desk`) | 001, 002, 003, 007, 009, 010 |
 
-## `all-themes/`: real screens on 6 themes
+## `all-themes/`: real screens on 3 themes
 
-The themes are Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). Each file is a 3 by 2 sheet with the theme name above each image. The data is the same on every theme.
+The themes are Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). Each file is a sheet with the three themes side by side and the theme name above each image. The data is the same on every theme.
 
 | File | Shows |
 | --- | --- |

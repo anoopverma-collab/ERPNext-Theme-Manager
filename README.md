@@ -37,24 +37,24 @@ These shots come from the local site. Each page is shown with a light and a dark
 | --- | --- |
 | ![Settings](docs/screenshots/real/light-theme-manager-settings.png) | ![Assignment](docs/screenshots/real/dark-assignment-form.png) |
 
-### Real desk screens on 6 themes
-Each sheet shows one real screen on Auriga IT 001, 002, 003, 009, 010 and 012 (Sky Blue). The data is the same on every theme. The form, list and reports are for company Anoop Exports. Single images are in `docs/screenshots/all-themes/`.
+### Real desk screens on 3 themes
+Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). The data is the same on every theme. The form, list and reports are for company Anoop Exports.
 
 **Purchase Order form.** PUR-ORD-2026-00198: items, taxes and totals.
 
-![Purchase Order form on 6 themes](docs/screenshots/all-themes/purchase-order-form-all-themes.png)
+![Purchase Order form on 3 themes](docs/screenshots/all-themes/purchase-order-form-all-themes.png)
 
 **Purchase Order list.** Filtered to Anoop Exports, with the status label and the billed and received bars.
 
-![Purchase Order list on 6 themes](docs/screenshots/all-themes/purchase-order-list-all-themes.png)
+![Purchase Order list on 3 themes](docs/screenshots/all-themes/purchase-order-list-all-themes.png)
 
 **General Ledger report.** Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows.
 
-![General Ledger report on 6 themes](docs/screenshots/all-themes/general-ledger-all-themes.png)
+![General Ledger report on 3 themes](docs/screenshots/all-themes/general-ledger-all-themes.png)
 
 **Buying module page.** Charts, number cards and report links.
 
-![Buying module page on 6 themes](docs/screenshots/all-themes/buying-all-themes.png)
+![Buying module page on 3 themes](docs/screenshots/all-themes/buying-all-themes.png)
 
 ### Same screen, four themes
 The same Purchase Order on Auriga IT 002, 003, 009 and 010. More screens are in `docs/screenshots/compare/`.
