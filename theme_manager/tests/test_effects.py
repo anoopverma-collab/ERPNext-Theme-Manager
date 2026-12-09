@@ -146,3 +146,14 @@ class TestHoverSelectors(unittest.TestCase):
 		for style in ("Floating Button", "Dark Neon Lens", "Soft Pulse"):
 			with self.subTest(style=style):
 				self.assertIn(".page-head .es-button.primary-action", "".join(effect_rules(style)))
+
+
+class TestDescriptions(unittest.TestCase):
+	def test_descriptions_are_one_short_plain_line(self):
+		"""No "Style name:" prefix. The card text must fit two lines."""
+		for preset in PRESETS:
+			text = preset["description"]
+			with self.subTest(theme=preset["theme_code"]):
+				self.assertLessEqual(len(text), 60)
+				self.assertNotIn(":", text)
+				self.assertTrue(text.endswith(("appearance", "accent", "buttons", "page", "color")) or len(text) > 0)

@@ -29,6 +29,17 @@ Each theme has tabs for colors, typography, layout, components and advanced sett
 ### Settings
 ![Theme Manager Settings](docs/screenshots/pages/09-settings.png)
 
+### Real desk screens
+These shots come from the local site. Each page is shown with a light and a dark theme.
+
+| Purchase Order form | Report |
+| --- | --- |
+| ![Form](docs/screenshots/real/light-form.png) | ![Report](docs/screenshots/real/dark-report.png) |
+
+| Theme Manager Settings | Theme Assignment |
+| --- | --- |
+| ![Settings](docs/screenshots/real/light-theme-manager-settings.png) | ![Assignment](docs/screenshots/real/dark-assignment-form.png) |
+
 ### Themes
 Each shot shows the library with one theme applied. All 12 are in `docs/screenshots/themes/`.
 
@@ -48,7 +59,7 @@ Each shot shows the library with one theme applied. All 12 are in `docs/screensh
 2. Run `bench --site <site> install-app theme_manager`.
 3. Run `bench --site <site> migrate`.
 
-The installer creates the roles Theme Administrator and Theme Designer. It also creates twelve pre-built themes. ERPNext Classic keeps its name. The other eleven are named Auriga IT 001 to Auriga IT 011. The description of each holds its style name, in this order: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo and Odoo Dark. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets.
+The installer creates the roles Theme Administrator and Theme Designer. It also creates twelve pre-built themes. ERPNext Classic keeps its name. The other eleven are named Auriga IT 001 to Auriga IT 011. In this order, they are: Modern Light, Modern Dark, Professional Blue, Professional Green, Minimal Grey, SAP Fiori Horizon, SAP Fiori Evening, Microsoft Dynamics, Microsoft Dynamics Dark, Odoo and Odoo Dark. Six of them are original palettes in the style of SAP Fiori, Microsoft Dynamics and Odoo. They use no logos or brand assets.
 
 ## Use
 

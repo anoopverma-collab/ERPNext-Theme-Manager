@@ -85,7 +85,7 @@ class TestPrefixPrebuiltThemeNames(IntegrationTestCase):
 		frappe.db.set_value("Theme", "modern_dark", {"theme_name": "Auriga IT - Modern Dark", "description": "old"})
 		rename()
 		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "theme_name"), "Auriga IT 002")
-		self.assertTrue(frappe.db.get_value("Theme", "modern_dark", "description").startswith("Modern Dark:"))
+		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "description"), "Dark navy desk with a soft blue accent")
 
 	def test_names_are_unique_and_in_order(self):
 		from theme_manager.presets import PRESETS
@@ -124,7 +124,8 @@ class TestRemoveColourThemes(IntegrationTestCase):
 
 		self._bring_back("deep_teal", "Auriga IT 015")
 		self._bring_back("periwinkle", "Auriga IT 012")
-		frappe.db.set_value("User Theme Preference", {"user": "Administrator"}, "selected_theme", "deep_teal")
+		frappe.db.delete("User Theme Preference", {"user": "Administrator"})
+		frappe.get_doc({"doctype": "User Theme Preference", "user": "Administrator", "selected_theme": "deep_teal"}).insert(ignore_permissions=True)
 		frappe.db.set_single_value("Theme Manager Settings", "default_theme", "periwinkle")
 		execute()
 		self.assertEqual(frappe.db.get_value("User Theme Preference", {"user": "Administrator"}, "selected_theme"), "modern_dark")
@@ -135,3 +136,19 @@ class TestRemoveColourThemes(IntegrationTestCase):
 
 		execute()
 		execute()
+
+
+class TestRewriteThemeDescriptions(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_old_descriptions_become_plain_and_own_themes_are_left_alone(self):
+		from theme_manager.patches.rewrite_theme_descriptions import execute
+		from theme_manager.tests.helpers import make_theme
+
+		frappe.db.set_value("Theme", "odoo", "description", "Odoo: Light style with a plum navbar and a soft grey page")
+		make_theme("tm_own_text", description="My own words")
+		execute()
+		self.assertEqual(frappe.db.get_value("Theme", "odoo", "description"), "Light desk with a plum header and a soft grey page")
+		self.assertEqual(frappe.db.get_value("Theme", "tm_own_text", "description"), "My own words")

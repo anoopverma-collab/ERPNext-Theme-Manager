@@ -6,6 +6,7 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 ## [Unreleased]
 
 ### Added
+- **Real desk screenshots** of a form, a report, a list, System Settings, Theme Manager Settings and Theme Assignment, each in a light and a dark theme.
 - **Status dots and progress bars on dark themes.** Frappe drew the status dot with a dark tint and the empty progress bar with a fixed gray, so both nearly vanished on the Purchase Order list and other lists. Dark themes now use the bright status colors and a visible track.
 - **Documentation.** User Guide (Markdown and PDF), screenshots, decisions, test cases and release notes in `docs/`.
 
@@ -16,6 +17,7 @@ All notable changes to Theme Manager are listed here, newest first. The format f
 - **Auriga IT 012 to 015** (Periwinkle, Dusty Violet, Steel Blue and Deep Teal). The patch `remove_colour_themes` deletes them and moves their users, assignments and the organization default to Modern Light or Modern Dark.
 
 ### Changed
+- **Plain theme descriptions.** The library card text is one short line, such as "Light desk with a navy header and blue buttons". The style name is no longer in it. The patch `rewrite_theme_descriptions` updates existing sites and never touches your own themes.
 - **Standard Frappe permissions only.** The app no longer checks role names. Whoever can read themes can apply one to themselves. Whoever can create themes can also apply one to everyone. A new theme starts Active, so its owner can apply it at once. The rule that only an administrator may activate a theme is removed.
 - **ERPNext Classic is always first.** The library sorted by name, which put "Auriga IT" before "ERPNext". The Theme list in the desk sorted by last modified. Both now lead with Classic, then the others in order. In the desk list, a theme you make goes to the end.
 
@@ -29,7 +31,7 @@ Tested with Frappe 16.60 and ERPNext 16.
 - **Six animation styles.** Aurora, Shimmer, Ripple, Slide Reveal, Soft Pulse and Glide. There are now 12 styles.
 - **Enterprise-style themes.** SAP Fiori Horizon and Evening, Microsoft Dynamics and Dynamics Dark, Odoo and Odoo Dark. They are original palettes and use no brand assets.
 - **App icon** on the apps screen.
-- **Naming.** ERPNext Classic keeps its name. The other pre-built themes are Auriga IT 001 to Auriga IT 011. The style name is in the description.
+- **Naming.** ERPNext Classic keeps its name. The other pre-built themes are Auriga IT 001 to Auriga IT 011. The description is one short line about the colors.
 - **Link fields only pick a theme.** The "Create a new Theme" option no longer shows. User Theme Preference has no New button.
 - First release of the theme library, theme form, preview, assignments, personal choice, settings, roles, Custom CSS and custom fonts.
 

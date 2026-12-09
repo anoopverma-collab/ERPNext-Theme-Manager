@@ -22,7 +22,7 @@ PRESETS = [
 	{
 		"theme_name": "Auriga IT 001",
 		"theme_code": "modern_light",
-		"description": "Modern Light: Clean and minimal light interface",
+		"description": "Light desk with a white header and a blue accent",
 		"theme_type": "Light",
 		"config": {
 			"animation_style": "Liquid Glass",
@@ -48,7 +48,7 @@ PRESETS = [
 	{
 		"theme_name": "Auriga IT 002",
 		"theme_code": "modern_dark",
-		"description": "Modern Dark: Dark interface with suitable contrast",
+		"description": "Dark navy desk with a soft blue accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Dark Neon Lens",
@@ -75,7 +75,7 @@ PRESETS = [
 	{
 		"theme_name": "Auriga IT 003",
 		"theme_code": "professional_blue",
-		"description": "Professional Blue: Corporate blue-based appearance",
+		"description": "Light desk with a navy header and blue buttons",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Floating Button",
@@ -103,7 +103,7 @@ PRESETS = [
 	{
 		"theme_name": "Auriga IT 004",
 		"theme_code": "professional_green",
-		"description": "Professional Green: Green-based professional appearance",
+		"description": "Light desk with a deep green header and green buttons",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Spotlight",
@@ -131,7 +131,7 @@ PRESETS = [
 	{
 		"theme_name": "Auriga IT 005",
 		"theme_code": "minimal_grey",
-		"description": "Minimal Grey: Neutral and minimal appearance",
+		"description": "Light grey desk with a white header and no bright color",
 		"theme_type": "Light",
 		"config": {
 			"animation_style": "Bounce",

@@ -306,6 +306,44 @@ Theme, Theme Assignment, User Theme Preference and Theme Manager Settings keep a
 | The animation does not move. | The browser asks to reduce motion, or **Allow Animations** is cleared. |
 | The theme does not show on the login page. | A theme applies to the desk only. It does not change the website, the login page or print formats. |
 
+## Part 7. How the desk looks with a theme
+
+These screens come from the local site. Each is shown with a light theme (Auriga IT 001) and a dark theme (Auriga IT 002).
+
+### 7.1 A form
+
+![Purchase Order form, light](screenshots/real/light-form.png)
+
+![Purchase Order form, dark](screenshots/real/dark-form.png)
+
+### 7.2 A list and a report
+
+![Purchase Order list, light](screenshots/real/light-list.png)
+
+![Purchase Order list, dark](screenshots/real/dark-list.png)
+
+![Report view, light](screenshots/real/light-report-view.png)
+
+![Purchase Order Analysis report, dark](screenshots/real/dark-report.png)
+
+### 7.3 System Settings
+
+![System Settings, light](screenshots/real/light-system-settings.png)
+
+![System Settings, dark](screenshots/real/dark-system-settings.png)
+
+### 7.4 Theme Manager Settings
+
+![Theme Manager Settings, light](screenshots/real/light-theme-manager-settings.png)
+
+![Theme Manager Settings, dark](screenshots/real/dark-theme-manager-settings.png)
+
+### 7.5 Theme Assignment
+
+![Theme Assignment list, light](screenshots/real/light-theme-assignments.png)
+
+![Theme Assignment form, dark](screenshots/real/dark-assignment-form.png)
+
 ## What Theme Manager does not change
 
 - The website, the login page and print formats.

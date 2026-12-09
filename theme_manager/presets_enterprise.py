@@ -16,7 +16,7 @@ ENTERPRISE_PRESETS = [
 	{
 		"theme_name": "Auriga IT 006",
 		"theme_code": "sap_fiori_horizon",
-		"description": "SAP Fiori Horizon: Light business style with a dark shell bar and a blue accent",
+		"description": "Light desk with a slate header and blue buttons",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Floating Button",
@@ -44,7 +44,7 @@ ENTERPRISE_PRESETS = [
 	{
 		"theme_name": "Auriga IT 007",
 		"theme_code": "sap_fiori_evening",
-		"description": "SAP Fiori Evening: Dark variant of the SAP Fiori style",
+		"description": "Dark desk with a near-black header and a light blue accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Aurora",
@@ -71,7 +71,7 @@ ENTERPRISE_PRESETS = [
 	{
 		"theme_name": "Auriga IT 008",
 		"theme_code": "microsoft_dynamics",
-		"description": "Microsoft Dynamics: Light Dynamics style with a navy command bar and warm grey surfaces",
+		"description": "Light desk with a navy header on a warm grey page",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Slide Reveal",
@@ -99,7 +99,7 @@ ENTERPRISE_PRESETS = [
 	{
 		"theme_name": "Auriga IT 009",
 		"theme_code": "microsoft_dynamics_dark",
-		"description": "Microsoft Dynamics Dark: Dark Dynamics style with neutral charcoal surfaces",
+		"description": "Dark charcoal desk with a bright blue accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Spotlight",
@@ -126,7 +126,7 @@ ENTERPRISE_PRESETS = [
 	{
 		"theme_name": "Auriga IT 010",
 		"theme_code": "odoo",
-		"description": "Odoo: Light style with a plum navbar and a soft grey page",
+		"description": "Light desk with a plum header and a soft grey page",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Bounce",
@@ -154,7 +154,7 @@ ENTERPRISE_PRESETS = [
 	{
 		"theme_name": "Auriga IT 011",
 		"theme_code": "odoo_dark",
-		"description": "Odoo Dark: Dark variant of the Odoo style",
+		"description": "Dark desk with a deep plum header and a pink-violet accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Dark Neon Lens",
