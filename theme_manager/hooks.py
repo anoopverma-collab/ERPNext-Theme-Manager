@@ -1,0 +1,288 @@
+app_name = "theme_manager"
+app_title = "Theme Manager"
+app_publisher = "Auriga IT"
+app_description = "Configurable theme library, designer and per-user theme application for ERPNext"
+app_email = "anoop.verma@aurigait.com"
+app_license = "mit"
+
+# Apps
+# ------------------
+
+required_apps = ["frappe", "erpnext"]  # Theme Assignment links to Company
+
+# The app icon. It shows on the apps screen and as the app logo in the desk.
+app_logo_url = "/assets/theme_manager/images/theme_manager_logo.png"
+
+add_to_apps_screen = [
+	{
+		"name": "theme_manager",
+		"logo": "/assets/theme_manager/images/theme_manager_logo.png",
+		"title": "Theme Manager",
+		"route": "/desk/theme-manager",
+	}
+]
+
+# The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
+# Manage Dock on a developer-mode site and press Export to App, and it is written to
+# `theme_manager/dock/theme_manager/theme_manager.json` for git to carry. An app that ships none has no
+# rail: its sidebar gets a switcher in the header instead.
+#
+# A companion app, one that extends a host app rather than standing on its own, says so with
+# `mount_on` on that same record, and its entries are appended to the host's rail. Mounting keeps
+# the companion off the apps screen, so it takes precedence over any add_to_apps_screen above.
+
+# Includes in <head>
+# ------------------
+
+# include js, css files in header of desk.html
+# Bundles get a content hash in the file name, so the browser never keeps a stale copy.
+app_include_css = "theme_manager.bundle.css"
+app_include_js = "theme_manager.bundle.js"
+
+# Desk boot: hands the resolved theme CSS to the loader so there is no flash of the old UI.
+boot_session = "theme_manager.api.boot_session"
+
+before_install = "theme_manager.install.before_install"
+after_install = "theme_manager.install.after_install"
+
+# include js, css files in header of web template
+# web_include_css = "/assets/theme_manager/css/theme_manager.css"
+# web_include_js = "/assets/theme_manager/js/theme_manager.js"
+
+# include custom scss in every website theme (without file extension ".scss")
+# website_theme_scss = "theme_manager/public/scss/website"
+
+# include js, css files in header of web form
+# webform_include_js = {"doctype": "public/js/doctype.js"}
+# webform_include_css = {"doctype": "public/css/doctype.css"}
+
+# include js in page
+# page_js = {"page" : "public/js/file.js"}
+
+# include js in doctype views
+# doctype_js = {"doctype" : "public/js/doctype.js"}
+# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+# doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
+# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
+# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
+
+# Svg Icons
+# ------------------
+# include app icons in desk
+# app_include_icons = "theme_manager/public/icons.svg"
+
+# Home Pages
+# ----------
+
+# application home page (will override Website Settings)
+# home_page = "login"
+
+# website user home page (by Role)
+# role_home_page = {
+# 	"Role": "home_page"
+# }
+
+# Generators
+# ----------
+
+# automatically create page for each record of this doctype
+# website_generators = ["Web Page"]
+
+# automatically load and sync documents of this doctype from downstream apps
+# importable_doctypes = [doctype_1]
+
+# Jinja
+# ----------
+
+# add methods and filters to jinja environment
+# jinja = {
+# 	"methods": "theme_manager.utils.jinja_methods",
+# 	"filters": "theme_manager.utils.jinja_filters"
+# }
+
+# Installation
+# ------------
+
+# before_install and after_install are set near the top of this file.
+
+# Uninstallation
+# ------------
+
+# before_uninstall = "theme_manager.uninstall.before_uninstall"
+# after_uninstall = "theme_manager.uninstall.after_uninstall"
+
+# Integration Setup
+# ------------------
+# To set up dependencies/integrations with other apps
+# Name of the app being installed is passed as an argument
+
+# before_app_install = "theme_manager.utils.before_app_install"
+# after_app_install = "theme_manager.utils.after_app_install"
+
+# Integration Cleanup
+# -------------------
+# To clean up dependencies/integrations with other apps
+# Name of the app being uninstalled is passed as an argument
+
+# before_app_uninstall = "theme_manager.utils.before_app_uninstall"
+# after_app_uninstall = "theme_manager.utils.after_app_uninstall"
+
+# Build
+# ------------------
+# To hook into the build process
+
+# after_build = "theme_manager.build.after_build"
+
+# To hook into the build process of other apps
+# The list of apps being built is passed as an argument
+
+# after_app_build = "theme_manager.build.after_app_build"
+
+# Desk Notifications
+# ------------------
+# See frappe.core.notifications.get_notification_config
+
+# notification_config = "theme_manager.notifications.get_notification_config"
+
+# Awesome Bar
+# -----------
+# Extra search results: list of dicts with label, description, route, index.
+# route: ["List", "ToDo"], "/desk/docs/some/page", or "https://example.com"
+# awesomebar_search = ["theme_manager.search.awesomebar_results"]
+
+# Permissions
+# -----------
+# Permissions evaluated in scripted ways
+
+# permission_query_conditions = {
+# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
+# }
+#
+# has_permission = {
+# 	"Event": "frappe.desk.doctype.event.event.has_permission",
+# }
+
+# Document Events
+# ---------------
+# Hook on document methods and events
+
+# doc_events = {
+# 	"*": {
+# 		"on_update": "method",
+# 		"on_cancel": "method",
+# 		"on_trash": "method"
+# 	}
+# }
+
+# Scheduled Tasks
+# ---------------
+
+# scheduler_events = {
+# 	"all": [
+# 		"theme_manager.tasks.all"
+# 	],
+# 	"daily": [
+# 		"theme_manager.tasks.daily"
+# 	],
+# 	"hourly": [
+# 		"theme_manager.tasks.hourly"
+# 	],
+# 	"weekly": [
+# 		"theme_manager.tasks.weekly"
+# 	],
+# 	"monthly": [
+# 		"theme_manager.tasks.monthly"
+# 	],
+# }
+
+# Testing
+# -------
+
+# before_tests = "theme_manager.install.before_tests"
+
+# Extend DocType Class
+# ------------------------------
+#
+# Specify custom mixins to extend the standard doctype controller.
+# extend_doctype_class = {
+# 	"Task": "theme_manager.custom.task.CustomTaskMixin"
+# }
+
+# Overriding Methods
+# ------------------------------
+#
+# override_whitelisted_methods = {
+# 	"frappe.desk.doctype.event.event.get_events": "theme_manager.event.get_events"
+# }
+#
+# each overriding function accepts a `data` argument;
+# generated from the base implementation of the doctype dashboard,
+# along with any modifications made in other Frappe apps
+# override_doctype_dashboards = {
+# 	"Task": "theme_manager.task.get_dashboard_data"
+# }
+
+# exempt linked doctypes from being automatically cancelled
+#
+# auto_cancel_exempted_doctypes = ["Auto Repeat"]
+
+# Ignore links to specified DocTypes when deleting documents
+# -----------------------------------------------------------
+
+# ignore_links_on_delete = ["Communication", "ToDo"]
+
+# Request Events
+# ----------------
+# before_request = ["theme_manager.utils.before_request"]
+# after_request = ["theme_manager.utils.after_request"]
+
+# Job Events
+# ----------
+# before_job = ["theme_manager.utils.before_job"]
+# after_job = ["theme_manager.utils.after_job"]
+
+# User Data Protection
+# --------------------
+
+# user_data_fields = [
+# 	{
+# 		"doctype": "{doctype_1}",
+# 		"filter_by": "{filter_by}",
+# 		"redact_fields": ["{field_1}", "{field_2}"],
+# 		"partial": 1,
+# 	},
+# 	{
+# 		"doctype": "{doctype_2}",
+# 		"filter_by": "{filter_by}",
+# 		"partial": 1,
+# 	},
+# 	{
+# 		"doctype": "{doctype_3}",
+# 		"strict": False,
+# 	},
+# 	{
+# 		"doctype": "{doctype_4}"
+# 	}
+# ]
+
+# Authentication and authorization
+# --------------------------------
+
+# auth_hooks = [
+# 	"theme_manager.auth.validate"
+# ]
+
+# on_social_login = "theme_manager.auth.on_social_login"
+
+# Automatically update python controller files with type annotations for this app.
+# export_python_type_annotations = True
+
+# default_log_clearing_doctypes = {
+# 	"Logging DocType Name": 30  # days to retain logs
+# }
+
+# Translation
+# ------------
+# List of apps whose translatable strings should be excluded from this app's translations.
+# ignore_translatable_strings_from = []
+

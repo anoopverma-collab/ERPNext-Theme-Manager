@@ -1,0 +1,19 @@
+{
+ "app": "theme_manager",
+ "creation": "2026-12-09 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 60,
+ "label": "Theme Manager",
+ "link": "/desk/theme-manager",
+ "link_type": "External",
+ "logo_url": "/assets/theme_manager/images/theme_manager_logo.png",
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Theme Manager",
+ "owner": "Administrator",
+ "roles": [],
+ "standard": 1
+}

@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Python compiles
+        run: python -m compileall -fq theme_manager
+
+      - name: JSON files are valid
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for path in pathlib.Path("theme_manager").rglob("*.json"):
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+              except ValueError as error:
+                  bad.append(f"{path}: {error}")
+          print("\n".join(bad) or "All JSON files are valid.")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: No merge conflict markers
+        run: |
+          if grep -rIl --exclude-dir=.git --exclude-dir=node_modules "^<<<<<<< " .; then
+            echo "Found merge conflict markers"
+            exit 1
+          fi
+
+      - name: Documentation links work
+        run: python .github/scripts/check_docs.py
+
+  tests:
+    name: Tests (Frappe 16 and ERPNext)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+
+    env:
+      FRAPPE_BRANCH: version-16
+      BENCH_DIR: /home/runner/frappe-bench
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmariadb-dev pkg-config mariadb-client
+          echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
+
+      - name: Install bench
+        run: pip install frappe-bench
+
+      - name: Create the bench with Frappe
+        run: |
+          bench init --skip-redis-config-generation --skip-assets \
+            --python "$(which python)" --frappe-branch "$FRAPPE_BRANCH" "$BENCH_DIR"
+
+      - name: Configure the bench
+        working-directory: ${{ env.BENCH_DIR }}
+        run: |
+          bench set-config -g db_host 127.0.0.1
+          bench set-config -g redis_cache redis://127.0.0.1:6379
+          bench set-config -g redis_queue redis://127.0.0.1:6379
+          bench set-config -g redis_socketio redis://127.0.0.1:6379
+
+      - name: Get ERPNext and this app
+        working-directory: ${{ env.BENCH_DIR }}
+        run: |
+          bench get-app erpnext --branch "$FRAPPE_BRANCH"
+          bench get-app theme_manager "$GITHUB_WORKSPACE"
+
+      - name: Create the site and install the apps
+        working-directory: ${{ env.BENCH_DIR }}
+        run: |
+          bench new-site test_site --db-root-password root --admin-password admin \
+            --install-app erpnext --no-mariadb-socket
+          bench --site test_site install-app theme_manager
+          bench --site test_site set-config allow_tests true
+
+      - name: Run the tests
+        working-directory: ${{ env.BENCH_DIR }}
+        run: bench --site test_site run-tests --app theme_manager

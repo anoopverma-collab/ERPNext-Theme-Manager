@@ -1,0 +1,19 @@
+[pre_model_sync]
+# Patches added in this section will be executed before doctypes are migrated
+# Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
+
+[post_model_sync]
+# Patches added in this section will be executed after doctypes are migrated
+theme_manager.patches.refresh_prebuilt_themes
+theme_manager.patches.blank_classic_theme_overrides
+theme_manager.patches.refresh_prebuilt_themes_v2
+theme_manager.patches.refresh_prebuilt_themes_v3
+theme_manager.patches.set_animations_default
+theme_manager.patches.add_enterprise_themes
+theme_manager.patches.prefix_prebuilt_theme_names
+theme_manager.patches.number_prebuilt_theme_names
+theme_manager.patches.assign_new_animation_styles
+theme_manager.patches.add_icon_settings
+theme_manager.patches.remove_colour_themes
+theme_manager.patches.rewrite_theme_descriptions
+theme_manager.patches.add_sky_blue_theme
