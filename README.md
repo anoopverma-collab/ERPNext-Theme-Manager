@@ -90,6 +90,29 @@ To make a new theme, select New Theme. Choose a Base Theme to copy its look. The
 
 Make a new theme only in the Theme form. Link fields for a theme, such as Default Theme, only pick an existing theme. They do not offer "Create a new Theme". Preferences are made by the app, so User Theme Preference has no New button.
 
+## Make your own theme
+
+You can make your own theme without code. You need Create permission on Theme.
+
+1. Open `/desk/theme-manager` and select **New Theme**.
+2. Enter a **Theme Name**. Choose a **Base Theme** to copy its look. The base theme stays unchanged.
+3. Change the values on the tabs below. The live preview shows each change.
+4. Select **Save**. A new theme starts Active.
+5. Select the theme card, then select **Apply to Me**. Select **Apply to Everyone** to make it the organization default.
+
+| Tab | What you set |
+| --- | --- |
+| General | Name, code, description, type (Light, Dark or Custom) and status |
+| Colours | Primary, page, content, form, header, sidebar, text, button, link, border and highlight colors, and the icon colors |
+| Typography | Font family, weight, line height and font sizes. A custom font needs the Advanced tab. |
+| Layout | Sidebar visibility and width, header height, spacing, radius, button shape, animation style, icon size and icon weight |
+| Components | Colors and radius for one part of the desk at a time, such as Buttons, Cards or Tabs |
+| Advanced | Custom CSS and Custom Font. Only System Manager and Theme Administrator can edit them. |
+
+To copy a theme, open it and select **Save as New**. The 13 pre-built themes are locked, so copy one to change it. The app picks readable text for the header, the sidebar and buttons, and checks icon colors for contrast. It does not check the Form Background, so choose a color that works with the Text Colour.
+
+The full steps are in [User Guide, Part 3](docs/USER_GUIDE.md). Part 4 explains the 12 animation styles.
+
 ## Which theme a user sees
 
 Theme Manager picks the first Active theme in this order:
