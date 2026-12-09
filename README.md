@@ -9,7 +9,6 @@ Theme Manager lets administrators and users choose, design, preview and apply ER
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) and [docs/Theme_Manager_User_Guide.pdf](docs/Theme_Manager_User_Guide.pdf) | How to choose, make and manage themes |
 | [docs/TEST_CASES.md](docs/TEST_CASES.md) | Functional test cases and the tests that cover them |
 | [DECISIONS.md](DECISIONS.md) | Why the app works as it does |
-| [CHANGELOG.md](CHANGELOG.md) | Changes by version |
 | [RELEASE_NOTES_2026-12.md](RELEASE_NOTES_2026-12.md) | Release notes |
 
 ## Screenshots
