@@ -319,7 +319,15 @@ These screens come from the local site. Each is shown with a light theme (Auriga
 
 ![Report view, light](screenshots/real/light-report-view.png)
 
-![Purchase Order Analysis report, dark](screenshots/real/dark-report.png)
+**General Ledger report.** A report with many rows, for the demo company Auriga Demo (Demo), 1 January to 30 September 2026.
+
+*Theme 1: Auriga IT 001 (Modern Light)*
+
+![General Ledger on Theme 1, Auriga IT 001](screenshots/real/report-theme-1.png)
+
+*Theme 2: Auriga IT 002 (Modern Dark)*
+
+![General Ledger on Theme 2, Auriga IT 002](screenshots/real/report-theme-2.png)
 
 ### 7.3 System Settings
 
@@ -378,6 +386,18 @@ Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Da
 **Buying module page.** Charts, number cards and report links.
 
 ![Buying module page on 3 themes](screenshots/all-themes/buying-all-themes.png)
+
+### 7.7 Auriga IT 012 (Sky Blue)
+
+Auriga IT 012 is a light theme with a sky blue header, a pale sky sidebar and deeper blue buttons and links.
+
+![Sky Blue library](screenshots/sky-blue/01-library.png)
+
+![Sky Blue Purchase Order form](screenshots/sky-blue/02-purchase-order-form.png)
+
+![Sky Blue Purchase Order list](screenshots/sky-blue/03-purchase-order-list.png)
+
+![Sky Blue Buying module](screenshots/sky-blue/04-buying.png)
 
 ## Limits
 

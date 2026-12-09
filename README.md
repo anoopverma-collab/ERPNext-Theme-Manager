@@ -1,22 +1,55 @@
-# Theme Manager
+<h1 align="center">Theme Manager</h1>
 
-Choose, design and apply ERPNext themes without code. Theme Manager is an independent Frappe app. It adds CSS after the standard styles and changes no Frappe or ERPNext file.
+<p align="center">Choose, design and apply ERPNext themes without code.</p>
+
+<p align="center">
+  <a href="https://github.com/anoopverma-collab/ERPNext-Theme-Manager/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/anoopverma-collab/ERPNext-Theme-Manager/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Frappe 16" src="https://img.shields.io/badge/Frappe-16-0369A1">
+  <img alt="Python 3.14" src="https://img.shields.io/badge/Python-3.14-3776AB">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-green">
+</p>
+
+<p align="center">
+  <a href="https://github.com/anoopverma-collab/ERPNext-Theme-Manager/raw/main/docs/Theme_Manager_User_Guide.pdf"><img alt="Download the User Guide (PDF)" src="https://img.shields.io/badge/Download-User%20Guide%20(PDF)-0369A1?style=for-the-badge"></a>
+  <a href="https://github.com/anoopverma-collab/ERPNext-Theme-Manager/archive/refs/heads/main.zip"><img alt="Download the app (ZIP)" src="https://img.shields.io/badge/Download-App%20(ZIP)-2563EB?style=for-the-badge"></a>
+  <a href="docs/USER_GUIDE.md"><img alt="Read the User Guide" src="https://img.shields.io/badge/Read-User%20Guide-475569?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <img alt="Theme library" src="docs/screenshots/pages/01-library.png" width="860">
+</p>
+
+Theme Manager is an independent Frappe app. It adds CSS after the standard styles and changes no Frappe or ERPNext file.
 
 ## Features
 
-- 13 pre-built themes: ERPNext Classic and Auriga IT 001 to 012, in light and dark designs.
-- A theme form with a live preview. Make your own theme, or copy one with **Save as New**.
-- 12 animation styles and icon styling.
-- Apply a theme to yourself, to a user, to a company or to everyone.
-- Open tabs update live, with no reload.
-- Readable by design: the app picks readable text and checks icon contrast.
-- Standard Frappe permissions, with no role names in the code.
+- **13 pre-built themes:** ERPNext Classic and Auriga IT 001 to 012, in light and dark designs.
+- **Your own themes:** a theme form with a live preview. Copy any theme with **Save as New**.
+- **12 animation styles** and icon styling.
+- **Flexible scope:** apply a theme to yourself, to a user, to a company or to everyone.
+- **Live updates:** open tabs change theme with no reload.
+- **Readable by design:** the app picks readable text and checks icon contrast.
+- **Standard permissions:** Frappe DocType permissions, with no role names in the code.
 
 ## Screenshots
 
-![Theme library](docs/screenshots/pages/01-library.png)
+<p align="center">
+  <img alt="Purchase Order form on three themes" src="docs/screenshots/all-themes/purchase-order-form-all-themes.png" width="860">
+</p>
 
-![Purchase Order form on three themes](docs/screenshots/all-themes/purchase-order-form-all-themes.png)
+The General Ledger, a large report, on two themes. Theme 1 is Auriga IT 001 (Modern Light). Theme 2 is Auriga IT 002 (Modern Dark).
+
+| Theme 1: Auriga IT 001 | Theme 2: Auriga IT 002 |
+| --- | --- |
+| ![General Ledger on Theme 1](docs/screenshots/real/report-theme-1.png) | ![General Ledger on Theme 2](docs/screenshots/real/report-theme-2.png) |
+
+**Auriga IT 012 (Sky Blue).** A light theme with a sky blue header and deeper blue buttons.
+
+| Library | Purchase Order form |
+| --- | --- |
+| ![Sky Blue library](docs/screenshots/sky-blue/01-library.png) | ![Sky Blue Purchase Order form](docs/screenshots/sky-blue/02-purchase-order-form.png) |
+| **Purchase Order list** | **Buying module** |
+| ![Sky Blue Purchase Order list](docs/screenshots/sky-blue/03-purchase-order-list.png) | ![Sky Blue Buying module](docs/screenshots/sky-blue/04-buying.png) |
 
 More images are listed in the [screenshot index](docs/screenshots/README.md).
 
@@ -27,7 +60,7 @@ More images are listed in the [screenshot index](docs/screenshots/README.md).
 
 ## Install
 
-1. Run `bench get-app` or place the app in `apps/`.
+1. Run `bench get-app https://github.com/anoopverma-collab/ERPNext-Theme-Manager`. You need access to the repository. You can also place the app in `apps/`.
 2. Run `bench --site <site> install-app theme_manager`.
 3. Run `bench --site <site> migrate`.
 
@@ -56,3 +89,9 @@ The installer creates the roles Theme Administrator and Theme Designer, and the 
 ## Tests
 
 Run `bench --site <site> run-tests --app theme_manager`.
+
+A [GitHub Actions workflow](.github/workflows/ci.yml) runs the checks and the full test suite on every push and pull request. It builds Frappe 16 and ERPNext, installs the app and runs all its tests.
+
+## License
+
+MIT. See [license.txt](license.txt).

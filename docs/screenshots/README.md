@@ -33,7 +33,7 @@ The `light-` files use Auriga IT 001. The `dark-` files use Auriga IT 002. The f
 | `light-form.png`, `dark-form.png` | A Purchase Order form (PUR-ORD-2026-00198): items, taxes and totals. |
 | `light-list.png`, `dark-list.png` | The Purchase Order list, filtered to Anoop Exports. The status label, the % Billed bar and the % Received bar show the status colors. |
 | `light-report-view.png`, `dark-report-view.png` | The Purchase Order report view. |
-| `light-report.png`, `dark-report.png` | The Purchase Order Analysis script report for Anoop Exports, 1 July to 9 December 2026, with its chart and two rows. |
+| `report-theme-1.png`, `report-theme-2.png` | The General Ledger report for the demo company Auriga Demo (Demo), 1 January to 30 September 2026, with a full page of rows. Theme 1 is Auriga IT 001 (Modern Light). Theme 2 is Auriga IT 002 (Modern Dark). |
 | `light-system-settings.png`, `dark-system-settings.png` | Frappe System Settings, the Details tab. |
 
 ## `compare/`: the same screen on several themes
@@ -60,6 +60,17 @@ The themes are Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue
 | `purchase-order-list-all-themes.png` | The Purchase Order list for Anoop Exports, with the status label and the billed and received bars. |
 | `general-ledger-all-themes.png` | The General Ledger report for Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows. |
 | `buying-all-themes.png` | The Buying module page: charts, number cards and report links. |
+
+## `sky-blue/`: Auriga IT 012 (Sky Blue)
+
+Four views of the Sky Blue theme, a light theme with a sky blue header and deeper blue buttons.
+
+| File | Shows |
+| --- | --- |
+| `01-library.png` | The Theme Manager library with Auriga IT 012 applied: 13 cards in 4 columns. |
+| `02-purchase-order-form.png` | Purchase Order PUR-ORD-2026-00198, company Anoop Exports. |
+| `03-purchase-order-list.png` | The Purchase Order list for Anoop Exports, with the status label and the billed and received bars. |
+| `04-buying.png` | The Buying module page: charts, number cards and report links. |
 
 ## How these were made
 

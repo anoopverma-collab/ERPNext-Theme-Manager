@@ -50,9 +50,11 @@ class TestEndpoints(FunctionalCase):
 	def test_endpoints_only_accept_their_http_methods(self):
 		allowed = frappe.allowed_http_methods_for_whitelisted_func
 		for fn in (api.get_active_theme, api.get_themes):
-			self.assertEqual(allowed[fn], ["GET"], fn.__name__)
+			# Newer Frappe also lets a GET endpoint answer QUERY, a safe read-only method, and stores a tuple.
+			self.assertIn("GET", allowed[fn], fn.__name__)
+			self.assertFalse({"POST", "PUT", "DELETE"} & set(allowed[fn]), f"{fn.__name__} accepts a write method")
 		for fn in (api.apply_theme, api.reset_theme, api.preview_variables):
-			self.assertEqual(allowed[fn], ["POST"], fn.__name__)
+			self.assertEqual(list(allowed[fn]), ["POST"], fn.__name__)
 
 	def test_boot_adds_a_payload_for_users_and_nothing_for_guest(self):
 		boot = frappe._dict()
