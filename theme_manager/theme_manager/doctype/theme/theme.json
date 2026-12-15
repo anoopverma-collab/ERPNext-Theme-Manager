@@ -62,6 +62,7 @@
 		"border_radius",
 		"button_shape",
 		"animation_style",
+		"loader_style",
 		"icon_size",
 		"icon_weight",
 		"components_tab",
@@ -366,6 +367,13 @@
 			"label": "Animation Style",
 			"options": "\nNeon Wave\nSpotlight\nFloating Button\nLiquid Glass\nDark Neon Lens\nBounce\nAurora\nShimmer\nRipple\nSlide Reveal\nSoft Pulse\nGlide",
 			"description": "Motion and surface effects for the navbar, sidebar, buttons, tabs, cards and dialogs. Forms and lists stay calm. Follows the browser reduce-motion setting."
+		},
+		{
+			"fieldname": "loader_style",
+			"fieldtype": "Select",
+			"label": "Loader Style",
+			"options": "\nRing\nDots\nPulse\nBars\nOrbit",
+			"description": "The shape of the loading sign: spinners in buttons and toasts, the Please wait screen, and progress bars. It uses the theme accent."
 		},
 		{
 			"fieldname": "icon_size",

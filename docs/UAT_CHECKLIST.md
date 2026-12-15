@@ -20,3 +20,5 @@ Use a light theme and a dark theme. Run each check with the desk in Light mode a
 | AT-012 | Log out and log in | The theme stays | Manual |
 | AT-013 | Reset the theme | The default look returns | `test_apply_and_reset_user_theme` |
 | AT-014 | Clear Enable Theme Manager | Standard ERPNext returns | `test_disabled_manager_restores_standard_look` |
+| AT-013 | Choose a loader style on a theme | The spinner and the Please wait screen change shape | Manual and browser test E-05 |
+| AT-014 | Apply one of AURI - 013 to 017 | The desk takes the theme colors | Browser test E-03 |

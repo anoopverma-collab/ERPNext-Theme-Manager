@@ -8,8 +8,8 @@ The library shows 4 columns of cards in a window 1200 pixels or wider. The image
 
 | File | Shows |
 | --- | --- |
-| `01-library.png` | The theme library on Auriga IT 002 (Modern Dark), which is the applied theme: 13 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
-| `02-library-preview.png` | A selected card (Auriga IT 005) with its preview and the **Apply to Me** and **Open** buttons. |
+| `01-library.png` | The theme library on AURI - 002 (Modern Dark), which is the applied theme: 18 cards in 4 columns. ERPNext Classic is the first card. The preview pane on the right shows the selected theme. |
+| `02-library-preview.png` | A selected card (AURI - 005) with its preview and the **Apply to Me** and **Open** buttons. |
 
 ## `themes/`: the library with one theme applied
 
@@ -17,28 +17,28 @@ Six themes are shown. Each image shows the Theme Manager library with that theme
 
 | File | Theme | Description |
 | --- | --- | --- |
-| `01-modern-light.png` | Auriga IT 001 | Light desk with a white header and a blue accent |
-| `02-modern-dark.png` | Auriga IT 002 | Dark navy desk with a soft blue accent |
-| `03-professional-blue.png` | Auriga IT 003 | Light desk with a navy header and blue buttons |
-| `09-microsoft-dynamics-dark.png` | Auriga IT 009 | Dark charcoal desk with a bright blue accent |
-| `10-odoo.png` | Auriga IT 010 | Light desk with a plum header and a soft grey page |
-| `12-sky-blue.png` | Auriga IT 012 | Light desk with a sky blue header and blue buttons |
+| `01-modern-light.png` | AURI - 001 | Light desk with a white header and a blue accent |
+| `02-modern-dark.png` | AURI - 002 | Dark navy desk with a soft blue accent |
+| `03-professional-blue.png` | AURI - 003 | Light desk with a navy header and blue buttons |
+| `09-microsoft-dynamics-dark.png` | AURI - 009 | Dark charcoal desk with a bright blue accent |
+| `10-odoo.png` | AURI - 010 | Light desk with a plum header and a soft grey page |
+| `12-sky-blue.png` | AURI - 012 | Light desk with a sky blue header and blue buttons |
 
 ## `real/`: real desk screens, light and dark
 
-The `light-` files use Auriga IT 001. The `dark-` files use Auriga IT 002. The form, list and reports are for company Anoop Exports.
+The `light-` files use AURI - 001. The `dark-` files use AURI - 002. The form, list and reports are for company Anoop Exports.
 
 | File pair | Shows |
 | --- | --- |
 | `light-form.png`, `dark-form.png` | A Purchase Order form (PUR-ORD-2026-00198): items, taxes and totals. |
 | `light-list.png`, `dark-list.png` | The Purchase Order list, filtered to Anoop Exports. The status label, the % Billed bar and the % Received bar show the status colors. |
 | `light-report-view.png`, `dark-report-view.png` | The Purchase Order report view. |
-| `report-theme-1.png`, `report-theme-2.png` | The General Ledger report for the demo company Auriga Demo (Demo), 1 January to 30 September 2026, with a full page of rows. Theme 1 is Auriga IT 001 (Modern Light). Theme 2 is Auriga IT 002 (Modern Dark). |
+| `report-theme-1.png`, `report-theme-2.png` | The General Ledger report for the demo company Auriga Demo (Demo), 1 January to 30 September 2026, with a full page of rows. Theme 1 is AURI - 001 (Modern Light). Theme 2 is AURI - 002 (Modern Dark). |
 | `light-system-settings.png`, `dark-system-settings.png` | Frappe System Settings, the Details tab. |
 
 ## `compare/`: the same screen on several themes
 
-Each `-compare.png` sheet puts the same record on several themes, with the theme name above each image. The single images use the number of the theme: `-002` is Auriga IT 002.
+Each `-compare.png` sheet puts the same record on several themes, with the theme name above each image. The single images use the number of the theme: `-002` is AURI - 002.
 
 | Files | Shows | Themes |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Each `-compare.png` sheet puts the same record on several themes, with the theme
 
 ## `all-themes/`: real screens on 3 themes
 
-The themes are Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). Each file is a sheet with the three themes side by side and the theme name above each image. The data is the same on every theme.
+The themes are AURI - 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). Each file is a sheet with the three themes side by side and the theme name above each image. The data is the same on every theme.
 
 | File | Shows |
 | --- | --- |
@@ -61,13 +61,13 @@ The themes are Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue
 | `general-ledger-all-themes.png` | The General Ledger report for Anoop Exports, July 2026: opening balance, four Purchase Receipt postings, total and closing rows. |
 | `buying-all-themes.png` | The Buying module page: charts, number cards and report links. |
 
-## `sky-blue/`: Auriga IT 012 (Sky Blue)
+## `sky-blue/`: AURI - 012 (Sky Blue)
 
 Four views of the Sky Blue theme, a light theme with a sky blue header and deeper blue buttons.
 
 | File | Shows |
 | --- | --- |
-| `01-library.png` | The Theme Manager library with Auriga IT 012 applied: 13 cards in 4 columns. |
+| `01-library.png` | The Theme Manager library with AURI - 012 applied: 13 cards in 4 columns. |
 | `02-purchase-order-form.png` | Purchase Order PUR-ORD-2026-00198, company Anoop Exports. |
 | `03-purchase-order-list.png` | The Purchase Order list for Anoop Exports, with the status label and the billed and received bars. |
 | `04-buying.png` | The Buying module page: charts, number cards and report links. |
@@ -75,3 +75,20 @@ Four views of the Sky Blue theme, a light theme with a sky blue header and deepe
 ## How these were made
 
 A headless Chromium browser logged in as a temporary user, applied one theme with **Apply to Me**, opened the page and saved a screenshot. The temporary user was deleted afterwards. The themes are in `theme_manager/presets.py` and `theme_manager/presets_enterprise.py`.
+
+## `loaders/`: the loading signs
+
+Each image shows the **Please wait** screen and a progress bar in the real desk, on a theme that uses that loader.
+
+| File | Loader | Theme |
+| --- | --- | --- |
+| `ring.png` | Ring | AURI - 001 |
+| `orbit.png` | Orbit | AURI - 002 |
+| `dots.png` | Dots | AURI - 004 |
+| `bars.png` | Bars | AURI - 005 |
+| `pulse.png` | Pulse | AURI - 009 |
+| `reduced-motion.png` | Any loader with browser reduce-motion on. The sign keeps its shape and holds still. | AURI - 001 |
+
+## `new-themes/`: AURI - 013 to 017
+
+Each image shows the Theme Manager library with that theme applied. The file `auri-013.png` is AURI - 013, and so on.

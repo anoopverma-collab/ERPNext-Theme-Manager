@@ -111,7 +111,7 @@ class TestThemeCss(unittest.TestCase):
 
 	def test_scheme_follows_the_palette(self):
 		"""The desk pins its light/dark base to this, so it must match every preset."""
-		dark = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark")
+		dark = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark", "midnight_graphite", "obsidian_gold")
 		for preset in PRESETS:
 			code = preset["theme_code"]
 			want = None if code == "erpnext_classic" else "dark" if code in dark else "light"
@@ -241,7 +241,7 @@ class TestMutedInkAndActiveRow(unittest.TestCase):
 class TestDarkStatusColours(unittest.TestCase):
 	"""Found on the Purchase Order list: status dots and empty progress bars vanished on dark themes."""
 
-	DARK = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark")
+	DARK = ("modern_dark", "sap_fiori_evening", "microsoft_dynamics_dark", "odoo_dark", "midnight_graphite", "obsidian_gold")
 
 	def test_dark_themes_get_bright_status_dots_and_a_visible_track(self):
 		for preset in PRESETS:

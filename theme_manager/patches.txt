@@ -17,3 +17,6 @@ theme_manager.patches.add_icon_settings
 theme_manager.patches.remove_colour_themes
 theme_manager.patches.rewrite_theme_descriptions
 theme_manager.patches.add_sky_blue_theme
+theme_manager.patches.rename_themes_to_auri
+theme_manager.patches.add_premium_themes
+theme_manager.patches.set_loader_styles
