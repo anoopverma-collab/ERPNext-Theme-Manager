@@ -77,21 +77,28 @@ class TestPrefixPrebuiltThemeNames(IntegrationTestCase):
 		from theme_manager.presets import PRESETS
 
 		for preset in PRESETS:
-			self.assertTrue(preset["theme_name"].startswith("Auriga IT 0") or preset["theme_code"] == "erpnext_classic", preset["theme_name"])
+			self.assertTrue(preset["theme_name"].startswith("AURI - 0") or preset["theme_code"] == "erpnext_classic", preset["theme_name"])
 
 	def test_patch_numbers_an_old_name_and_keeps_the_code(self):
 		from theme_manager.patches.number_prebuilt_theme_names import execute as rename
 
 		frappe.db.set_value("Theme", "modern_dark", {"theme_name": "Auriga IT - Modern Dark", "description": "old"})
 		rename()
-		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "theme_name"), "Auriga IT 002")
+		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "theme_name"), "AURI - 002")
 		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "description"), "Dark navy desk with a soft blue accent")
+
+	def test_rename_patch_replaces_the_old_name_and_keeps_the_code(self):
+		from theme_manager.patches.rename_themes_to_auri import execute as rename
+
+		frappe.db.set_value("Theme", "modern_dark", "theme_name", "Auriga IT 002")
+		rename()
+		self.assertEqual(frappe.db.get_value("Theme", "modern_dark", "theme_name"), "AURI - 002")
 
 	def test_names_are_unique_and_in_order(self):
 		from theme_manager.presets import PRESETS
 
 		names = [p["theme_name"] for p in PRESETS if p["theme_code"] != "erpnext_classic"]
-		self.assertEqual(names, [f"Auriga IT {i:03d}" for i in range(1, len(PRESETS))])
+		self.assertEqual(names, [f"AURI - {i:03d}" for i in range(1, len(PRESETS))])
 
 	def test_classic_keeps_its_standard_name(self):
 		from theme_manager.presets import PRESETS
@@ -171,4 +178,24 @@ class TestAddSkyBlueTheme(IntegrationTestCase):
 		execute()
 		self.assertEqual(frappe.db.count("Theme"), before + 1)
 		theme = frappe.get_doc("Theme", "sky_blue")
-		self.assertEqual((theme.theme_name, theme.status, theme.is_system), ("Auriga IT 012", "Active", 1))
+		self.assertEqual((theme.theme_name, theme.status, theme.is_system), ("AURI - 012", "Active", 1))
+
+
+class TestAddPremiumThemes(IntegrationTestCase):
+	def tearDown(self):
+		frappe.db.rollback()
+		clear_caches()
+
+	def test_adds_five_themes_once_and_keeps_text_readable(self):
+		from theme_manager.colour_math import contrast_ratio
+		from theme_manager.patches.add_premium_themes import execute
+		from theme_manager.presets_premium import PREMIUM_PRESETS
+
+		execute()
+		execute()
+		self.assertEqual([p["theme_name"] for p in PREMIUM_PRESETS], [f"AURI - {i:03d}" for i in range(13, 18)])
+		for preset in PREMIUM_PRESETS:
+			theme = frappe.get_doc("Theme", preset["theme_code"])
+			self.assertEqual((theme.status, theme.is_system), ("Active", 1))
+			for surface in ("content_background", "background_colour", "sidebar_colour"):
+				self.assertGreaterEqual(contrast_ratio(theme.text_colour, theme.get(surface)), 4.5, preset["theme_name"])

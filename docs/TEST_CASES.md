@@ -88,10 +88,10 @@ Test modules: `test_css.py` (CSS), `test_effects.py` (EFF), `test_icons.py` (ICN
 | PAT-03 | Patch is repeatable | Run twice | Same result | Auto: PAT `test_running_twice_changes_nothing` |
 | PAT-04 | New themes added, High Contrast removed | Run the patch | New themes exist. Unused High Contrast is gone. | Auto: PAT `TestAddEnterpriseThemes` |
 | PAT-05 | Used High Contrast stays | Use it as the default, run the patch | The theme stays | Auto: PAT `test_keeps_high_contrast_while_someone_uses_it` |
-| PAT-06 | Names | Run the rename patch | Names are Auriga IT 001 to 012. Codes stay. | Auto: PAT `TestPrefixPrebuiltThemeNames` |
+| PAT-06 | Names | Run the rename patch | Names are AURI - 001 to 017. Codes stay. | Auto: PAT `TestPrefixPrebuiltThemeNames` |
 | PAT-08 | Retire the page-color themes | Run `remove_colour_themes` with users on them | The four themes are gone. Users move to Modern Light or Modern Dark. | Auto: PAT `TestRemoveColourThemes` |
 | PAT-09 | Plain descriptions | Run `rewrite_theme_descriptions` | Pre-built themes get the short text. Own themes are unchanged. | Auto: PAT `TestRewriteThemeDescriptions`, EFF `TestDescriptions` |
-| PAT-10 | Add Sky Blue | Run `add_sky_blue_theme` twice | Auriga IT 012 exists once. No other theme changes. | Auto: PAT `TestAddSkyBlueTheme` |
+| PAT-10 | Add Sky Blue | Run `add_sky_blue_theme` twice | AURI - 012 exists once. No other theme changes. | Auto: PAT `TestAddSkyBlueTheme` |
 | PAT-07 | Theme count | Count themes | 13 | Auto: `test_theme.py` |
 
 ## 8. Permissions and forms
@@ -112,3 +112,23 @@ Test modules: `test_css.py` (CSS), `test_effects.py` (EFF), `test_icons.py` (ICN
 - The look of each theme on every desk page. Screenshots in `docs/screenshots/` show the library page for each theme.
 - A real user session on a production site.
 - The login page, the website and print formats. They are not themed.
+
+## Browser test as an end user (15 December 2026)
+
+A real Chromium browser, two throwaway users (a plain user and a Theme Designer) on `standard-v16.local`. 21 of 22 checks passed. The full report with screenshots is `Theme_Manager_End_User_Test_Report.md`.
+
+| ID | Area | Check | Expected | Result |
+| --- | --- | --- | --- | --- |
+| E-01 | Library | Open Theme Manager | 18 cards: ERPNext Classic and AURI - 001 to 017. No "Auriga IT". | Pass |
+| E-02 | Library | Select a card as a plain user | **Apply to Me** and **Open** show. **Apply to Everyone** does not. | Pass |
+| E-03 | Apply | Apply each of the 17 AURI themes | The colour variable matches the preset. The card shows **Applied**. | Pass |
+| E-04 | Apply | Reload the page | The theme stays | Pass |
+| E-05 | Loader | Show **Please wait** on Ring, Orbit, Dots, Bars and Pulse themes | The spinner and the overlay use the theme loader | Pass |
+| E-06 | Loader | Turn on browser reduce-motion | The loader keeps its shape and holds still | Pass |
+| E-07 | Permissions | A plain user calls apply to everyone, edits a theme, creates a theme | The server answers 403 each time | Pass |
+| E-08 | Reset | **Reset My Theme** | A confirmation shows. The user returns to the organization theme. | Pass |
+| E-09 | Designer | Open a new Theme | **Loader Style** shows five styles | Pass |
+| E-10 | Designer | Save a theme with Loader Style Orbit, then apply it | The theme accent and the Orbit loader show | Pass |
+| E-11 | Designer | Edit a pre-built theme | The server answers 403 | Pass |
+| E-12 | Forms | Open a new Stock Entry | No `depends_on` error | Pass |
+| E-13 | Forms | Open a new Subcontracting Receipt | No `depends_on` error | **Fail.** Caused by the missing `india_compliance` app, not by Theme Manager. |

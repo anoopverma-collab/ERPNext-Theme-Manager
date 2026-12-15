@@ -11,6 +11,7 @@ the header, sidebar and primary button is picked automatically for contrast.
 from theme_manager.preset_base import LIGHT_STATUS, MODERN_BASE
 from theme_manager.presets_enterprise import ENTERPRISE_PRESETS
 from theme_manager.presets_extra import EXTRA_PRESETS
+from theme_manager.presets_premium import PREMIUM_PRESETS
 
 PRESETS = [
 	{
@@ -21,12 +22,13 @@ PRESETS = [
 		"config": {"sidebar_visibility": 1},
 	},
 	{
-		"theme_name": "Auriga IT 001",
+		"theme_name": "AURI - 001",
 		"theme_code": "modern_light",
 		"description": "Light desk with a white header and a blue accent",
 		"theme_type": "Light",
 		"config": {
 			"animation_style": "Liquid Glass",
+			"loader_style": "Ring",
 			"icon_colour": "#334155",
 			"icon_weight": "Normal",
 			**MODERN_BASE,
@@ -47,12 +49,13 @@ PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 002",
+		"theme_name": "AURI - 002",
 		"theme_code": "modern_dark",
 		"description": "Dark navy desk with a soft blue accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Dark Neon Lens",
+			"loader_style": "Orbit",
 			"icon_colour": "#AAB6D3",
 			"icon_weight": "Normal",
 			**MODERN_BASE,
@@ -74,12 +77,13 @@ PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 003",
+		"theme_name": "AURI - 003",
 		"theme_code": "professional_blue",
 		"description": "Light desk with a navy header and blue buttons",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Floating Button",
+			"loader_style": "Ring",
 			"icon_colour": "#1E40AF",
 			"icon_weight": "Normal",
 			**MODERN_BASE,
@@ -102,12 +106,13 @@ PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 004",
+		"theme_name": "AURI - 004",
 		"theme_code": "professional_green",
 		"description": "Light desk with a deep green header and green buttons",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Spotlight",
+			"loader_style": "Dots",
 			"icon_colour": "#166534",
 			"icon_weight": "Normal",
 			**MODERN_BASE,
@@ -130,12 +135,13 @@ PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 005",
+		"theme_name": "AURI - 005",
 		"theme_code": "minimal_grey",
 		"description": "Light grey desk with a white header and no bright color",
 		"theme_type": "Light",
 		"config": {
 			"animation_style": "Bounce",
+			"loader_style": "Bars",
 			"icon_colour": "#3F3F46",
 			"icon_weight": "Thin",
 			**MODERN_BASE,
@@ -158,4 +164,4 @@ PRESETS = [
 	},
 ]
 
-PRESETS += ENTERPRISE_PRESETS + EXTRA_PRESETS
+PRESETS += ENTERPRISE_PRESETS + EXTRA_PRESETS + PREMIUM_PRESETS

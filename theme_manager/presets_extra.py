@@ -8,12 +8,13 @@ from theme_manager.preset_base import LIGHT_STATUS, MODERN_BASE
 
 EXTRA_PRESETS = [
 	{
-		"theme_name": "Auriga IT 012",
+		"theme_name": "AURI - 012",
 		"theme_code": "sky_blue",
 		"description": "Light desk with a sky blue header and blue buttons",
 		"theme_type": "Light",
 		"config": {
 			"animation_style": "Glide",
+			"loader_style": "Dots",
 			"icon_colour": "#0369A1",
 			"icon_weight": "Normal",
 			**MODERN_BASE,

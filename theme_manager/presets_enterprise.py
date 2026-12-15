@@ -14,12 +14,13 @@ _DARK_STATUS = {
 
 ENTERPRISE_PRESETS = [
 	{
-		"theme_name": "Auriga IT 006",
+		"theme_name": "AURI - 006",
 		"theme_code": "sap_fiori_horizon",
 		"description": "Light desk with a slate header and blue buttons",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Floating Button",
+			"loader_style": "Bars",
 			"icon_colour": "#354A5F",
 			"icon_weight": "Thin",
 			**MODERN_BASE,
@@ -42,12 +43,13 @@ ENTERPRISE_PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 007",
+		"theme_name": "AURI - 007",
 		"theme_code": "sap_fiori_evening",
 		"description": "Dark desk with a near-black header and a light blue accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Aurora",
+			"loader_style": "Orbit",
 			"icon_colour": "#9FB0C0",
 			"icon_weight": "Thin",
 			**MODERN_BASE,
@@ -69,12 +71,13 @@ ENTERPRISE_PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 008",
+		"theme_name": "AURI - 008",
 		"theme_code": "microsoft_dynamics",
 		"description": "Light desk with a navy header on a warm grey page",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Slide Reveal",
+			"loader_style": "Dots",
 			"icon_colour": "#484644",
 			"icon_weight": "Normal",
 			**MODERN_BASE,
@@ -97,12 +100,13 @@ ENTERPRISE_PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 009",
+		"theme_name": "AURI - 009",
 		"theme_code": "microsoft_dynamics_dark",
 		"description": "Dark charcoal desk with a bright blue accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Spotlight",
+			"loader_style": "Pulse",
 			"icon_colour": "#C8C6C4",
 			"icon_weight": "Normal",
 			**MODERN_BASE,
@@ -124,12 +128,13 @@ ENTERPRISE_PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 010",
+		"theme_name": "AURI - 010",
 		"theme_code": "odoo",
 		"description": "Light desk with a plum header and a soft grey page",
 		"theme_type": "Custom",
 		"config": {
 			"animation_style": "Bounce",
+			"loader_style": "Pulse",
 			"icon_colour": "#565B61",
 			"icon_weight": "Normal",
 			"active_icon_colour": "#714B67",
@@ -152,12 +157,13 @@ ENTERPRISE_PRESETS = [
 		},
 	},
 	{
-		"theme_name": "Auriga IT 011",
+		"theme_name": "AURI - 011",
 		"theme_code": "odoo_dark",
 		"description": "Dark desk with a deep plum header and a pink-violet accent",
 		"theme_type": "Dark",
 		"config": {
 			"animation_style": "Dark Neon Lens",
+			"loader_style": "Orbit",
 			"icon_colour": "#BDB2B9",
 			"icon_weight": "Normal",
 			"active_icon_colour": "#D7A9CB",

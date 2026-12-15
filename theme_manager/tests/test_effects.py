@@ -20,6 +20,11 @@ EXPECTED = {
 	"odoo": "Bounce",
 	"odoo_dark": "Dark Neon Lens",
 	"sky_blue": "Glide",
+	"graphite_teal": "Glide",
+	"midnight_graphite": "Dark Neon Lens",
+	"burgundy_ledger": "Glide",
+	"indigo_ink": "Glide",
+	"obsidian_gold": "Dark Neon Lens",
 }
 
 

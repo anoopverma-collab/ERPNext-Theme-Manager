@@ -10,6 +10,7 @@ from theme_manager.colour_math import contrast_ink, ink_scope, is_dark, mix
 from theme_manager.components import ComponentCss
 from theme_manager.effects import effect_rules
 from theme_manager.icons import IconCss
+from theme_manager.loaders import loader_rules
 from theme_manager.status import dark_status_rules, light_status_rules
 from theme_manager.validators import HEX_RE  # noqa: F401  (re-exported for the Theme controller)
 
@@ -50,7 +51,7 @@ NUMBER_FIELDS = (
 	"border_radius",
 )
 
-CHOICE_FIELDS = ("font_family", "font_weight", "button_shape", "sidebar_visibility", "animation_style", "icon_size", "icon_weight")
+CHOICE_FIELDS = ("font_family", "font_weight", "button_shape", "sidebar_visibility", "animation_style", "loader_style", "icon_size", "icon_weight")
 
 # The fields that make up a theme's look. Used to copy a base theme.
 CONFIG_FIELDS = COLOUR_FIELDS + NUMBER_FIELDS + CHOICE_FIELDS
@@ -141,6 +142,7 @@ class ThemeCss:
 		elif self.scheme() == "light":
 			rules.extend(light_status_rules())
 		rules.extend(effect_rules(self.animation()))
+		rules.extend(loader_rules(self._value("loader_style"), self.allow_animations))
 		rules.extend(IconCss(self.theme, self.animation()).rules(variables))
 		if self._value("link_colour"):
 			rules.append(".layout-main-section a:not(.btn) { color: var(--tm-link); }")

@@ -5,7 +5,7 @@ const LOOK_FIELDS = [
 	"link_colour", "border_colour", "success_colour", "warning_colour", "error_colour",
 	"highlight_colour", "font_family", "font_size", "heading_font_size", "body_font_size",
 	"label_font_size", "font_weight", "line_height", "sidebar_visibility", "sidebar_width",
-	"header_height", "content_spacing", "border_radius", "button_shape", "animation_style",
+	"header_height", "content_spacing", "border_radius", "button_shape", "animation_style", "loader_style",
 	"icon_colour", "active_icon_colour", "icon_size", "icon_weight",
 ];
 
@@ -33,6 +33,11 @@ frappe.ui.form.on("Theme", {
 	},
 
 	setup_preview(frm) {
+		// refresh runs again after every save. Add the preview section once, then only update it.
+		if (frm.tm_preview && document.body.contains(frm.tm_preview.$root[0])) {
+			frm.trigger("update_preview");
+			return;
+		}
 		const section = frm.dashboard.add_section("<div class='tm-preview-host'></div>", __("Live Preview"));
 		frm.tm_preview = new theme_manager.PreviewPane($(section).find(".tm-preview-host"));
 		frm.trigger("update_preview");

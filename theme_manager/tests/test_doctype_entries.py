@@ -55,7 +55,7 @@ class TestDoctypeEntries(unittest.TestCase):
 		icon = json.loads((root / "desktop_icon" / "theme_manager.json").read_text())
 		self.assertEqual((icon["doctype"], icon["icon_type"], icon["app"], icon["standard"]), ("Desktop Icon", "App", "theme_manager", 1))
 		self.assertEqual(icon["link"], "/desk/theme-manager")
-		self.assertEqual(icon["logo_url"], "/assets/theme_manager/images/theme_manager_logo.png")
+		self.assertEqual(icon["logo_url"], "/assets/theme_manager/images/theme_manager_logo_v2.png")
 		self.assertEqual(icon["roles"], [], "no role gate: access follows the page permissions")
 
 	def test_the_library_shows_four_columns_and_full_descriptions(self):
@@ -64,6 +64,13 @@ class TestDoctypeEntries(unittest.TestCase):
 		self.assertIn("@media (min-width: 1200px)", css)
 		card_desc = css[css.index(".tm-card-desc {"):].split("}")[0]
 		self.assertNotIn("line-clamp", card_desc, "a description must not be cut off")
+
+	def test_the_form_adds_the_live_preview_only_once(self):
+		"""refresh runs after every save. Without a guard, each save added another Live Preview section."""
+		script = (DOCTYPES / "theme" / "theme.js").read_text()
+		start = script.index("setup_preview(frm) {")
+		body = script[start : script.index("update_preview(frm)", start)]
+		self.assertIn("frm.tm_preview", body.split("add_section")[0], "setup_preview must check for an existing preview first")
 
 	def test_theme_links_cannot_create_a_theme(self):
 		"""Themes are made in the Theme form. A link field must only pick one."""
@@ -78,11 +85,12 @@ class TestAppIcon(unittest.TestCase):
 		import struct
 
 		root = pathlib.Path(__file__).parents[1]
-		icon = root / "public" / "images" / "theme_manager_logo.png"
+		# The name carries a version. Frappe serves images with a 12 hour cache, so a new file needs a new name.
+		icon = root / "public" / "images" / "theme_manager_logo_v2.png"
 		data = icon.read_bytes()
 		self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
 		width, height = struct.unpack(">II", data[16:24])
 		self.assertEqual(width, height, "an app icon is square")
 		hooks = (root / "hooks.py").read_text()
-		self.assertIn("/assets/theme_manager/images/theme_manager_logo.png", hooks)
+		self.assertIn("/assets/theme_manager/images/theme_manager_logo_v2.png", hooks)
 		self.assertIn("add_to_apps_screen", hooks)

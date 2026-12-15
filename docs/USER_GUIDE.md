@@ -25,7 +25,7 @@ Theme Manager changes the look of the ERPNext desk. You choose a theme, and the 
 1. Open the apps screen and select **Theme Manager**. You can also open `/desk/theme-manager`.
 2. Read the cards on the left. Each card shows the colors of one theme.
 
-ERPNext Classic is always the first card. It is the standard ERPNext look. The other 12 themes are named Auriga IT 001 to Auriga IT 012.
+ERPNext Classic is always the first card. It is the standard ERPNext look. The other 17 themes are named AURI - 001 to AURI - 017.
 
 ![The theme library](screenshots/pages/01-library.png)
 
@@ -54,31 +54,36 @@ ERPNext Classic overrides nothing.
 
 ### 1.5 The pre-built themes
 
-| Name | Style | Type | Animation |
-| --- | --- | --- | --- |
-| ERPNext Classic | Standard ERPNext | Light | None |
-| Auriga IT 001 | Modern Light | Light | Liquid Glass |
-| Auriga IT 002 | Modern Dark | Dark | Dark Neon Lens |
-| Auriga IT 003 | Professional Blue | Light | Floating Button |
-| Auriga IT 004 | Professional Green | Light | Spotlight |
-| Auriga IT 005 | Minimal Grey | Light | Bounce |
-| Auriga IT 006 | SAP Fiori Horizon | Light | Floating Button |
-| Auriga IT 007 | SAP Fiori Evening | Dark | Aurora |
-| Auriga IT 008 | Microsoft Dynamics | Light | Slide Reveal |
-| Auriga IT 009 | Microsoft Dynamics Dark | Dark | Spotlight |
-| Auriga IT 010 | Odoo | Light | Bounce |
-| Auriga IT 011 | Odoo Dark | Dark | Dark Neon Lens |
-| Auriga IT 012 | Sky Blue | Light | Glide |
+| Name | Style | Type | Animation | Loader |
+| --- | --- | --- | --- | --- |
+| ERPNext Classic | Standard ERPNext | Light | None | None |
+| AURI - 001 | Modern Light | Light | Liquid Glass | Ring |
+| AURI - 002 | Modern Dark | Dark | Dark Neon Lens | Orbit |
+| AURI - 003 | Professional Blue | Light | Floating Button | Ring |
+| AURI - 004 | Professional Green | Light | Spotlight | Dots |
+| AURI - 005 | Minimal Grey | Light | Bounce | Bars |
+| AURI - 006 | SAP Fiori Horizon | Light | Floating Button | Bars |
+| AURI - 007 | SAP Fiori Evening | Dark | Aurora | Orbit |
+| AURI - 008 | Microsoft Dynamics | Light | Slide Reveal | Dots |
+| AURI - 009 | Microsoft Dynamics Dark | Dark | Spotlight | Pulse |
+| AURI - 010 | Odoo | Light | Bounce | Pulse |
+| AURI - 011 | Odoo Dark | Dark | Dark Neon Lens | Orbit |
+| AURI - 012 | Sky Blue | Light | Glide | Dots |
+| AURI - 013 | Graphite Teal | Light | Glide | Ring |
+| AURI - 014 | Midnight Graphite | Dark | Dark Neon Lens | Orbit |
+| AURI - 015 | Burgundy Ledger | Light | Glide | Bars |
+| AURI - 016 | Indigo Ink | Light | Glide | Dots |
+| AURI - 017 | Obsidian Gold | Dark | Dark Neon Lens | Pulse |
 
 The SAP, Microsoft Dynamics and Odoo themes are original palettes in a similar style. They use no logos or brand assets.
 
 Six themes on the same page are in `docs/screenshots/themes/`.
 
-| Auriga IT 001 | Auriga IT 002 | Auriga IT 003 |
+| AURI - 001 | AURI - 002 | AURI - 003 |
 | --- | --- | --- |
 | ![001](screenshots/themes/01-modern-light.png) | ![002](screenshots/themes/02-modern-dark.png) | ![003](screenshots/themes/03-professional-blue.png) |
 
-| Auriga IT 009 | Auriga IT 010 | Auriga IT 012 (Sky Blue) |
+| AURI - 009 | AURI - 010 | AURI - 012 (Sky Blue) |
 | --- | --- | --- |
 | ![009](screenshots/themes/09-microsoft-dynamics-dark.png) | ![010](screenshots/themes/10-odoo.png) | ![012](screenshots/themes/12-sky-blue.png) |
 
@@ -150,6 +155,7 @@ Set the font family, the font weight, the line height and four font sizes: gener
 | Border Radius | Corner radius, in pixels. 0 keeps the standard value. |
 | Button Shape | Square, Rounded or Pill. |
 | Animation Style | See part 4. |
+| Loader Style | See part 4. |
 | Icon Size | Default, Small or Large. |
 | Icon Weight | Normal, Thin or Bold. |
 
@@ -186,7 +192,7 @@ Each icon color must have a contrast of 3 to 1 against its surface. If a color f
 
 ---
 
-## Part 4. Animation styles
+## Part 4. Animation and loader styles
 
 Set **Animation Style** on the Layout tab. The effects apply to the navbar, sidebar, buttons, tabs, cards and dialogs. Forms, lists and reports stay calm.
 
@@ -206,6 +212,28 @@ Set **Animation Style** on the Layout tab. The effects apply to the navbar, side
 | Glide | The tab underline grows on hover. Sidebar items and buttons slide a little. |
 
 Each style uses the primary color of the theme. Motion stops when the browser asks to reduce motion. Liquid Glass needs a light header.
+
+### Loader styles
+
+Set **Loader Style** on the Layout tab. It changes the loading sign: the spinner in buttons, toasts and menus, the **Please wait** screen, and the progress bars. The sign uses the theme accent. It follows the Animations setting and the browser reduce-motion setting. When motion is off, the sign keeps its shape and holds still.
+
+| Style | Looks like |
+| --- | --- |
+| Ring | A thin ring with a turning arc |
+| Dots | Three dots that grow in turn |
+| Pulse | A solid dot that swells and fades |
+| Bars | Three bars that rise in turn |
+| Orbit | A dot that circles a faint ring |
+
+A blank value keeps the standard Frappe spinner. ERPNext Classic has no loader style.
+
+| Ring | Orbit | Dots |
+| --- | --- | --- |
+| ![Ring](screenshots/loaders/ring.png) | ![Orbit](screenshots/loaders/orbit.png) | ![Dots](screenshots/loaders/dots.png) |
+
+| Bars | Pulse |
+| --- | --- |
+| ![Bars](screenshots/loaders/bars.png) | ![Pulse](screenshots/loaders/pulse.png) |
 
 ---
 
@@ -262,7 +290,7 @@ Theme Administrator cannot delete themes by default.
 
 | DocType | Kind | What it holds | Who makes records |
 | --- | --- | --- | --- |
-| **Theme** | List | One theme: colors, fonts, layout, animation, icons, component styles, Custom CSS and Custom Font. The record name is the theme code, such as `modern_dark`. | The 13 pre-built themes come with the app. Users with Create permission on Theme make the others. |
+| **Theme** | List | One theme: colors, fonts, layout, animation, icons, component styles, Custom CSS and Custom Font. The record name is the theme code, such as `modern_dark`. | The 18 pre-built themes come with the app. Users with Create permission on Theme make the others. |
 | **Theme Component** | Child table of Theme | One row for each desk part that a theme styles on the Components tab, such as Buttons or Cards. It has no list or page of its own. | Made inside the Theme form. |
 | **Theme Manager Settings** | Single (one record) | The switches for the whole site: Enable Theme Manager, Allow User Customization, Allow Theme Creation, Allow Theme Editing, Allow Duplication, Allow Custom CSS, Allow Upload, Allow Custom Fonts and Allow Animations. It also holds the organization default theme. | System Manager. **Apply to Everyone** sets the default. |
 | **Theme Assignment** | List | One rule: a theme for one user or for one company. It applies when the user has not chosen a theme. | System Manager and Theme Administrator. |
@@ -303,7 +331,7 @@ Theme, Theme Assignment, User Theme Preference and Theme Manager Settings keep a
 
 ## Part 7. How the desk looks with a theme
 
-These screens come from the local site. Each is shown with a light theme (Auriga IT 001) and a dark theme (Auriga IT 002).
+These screens come from the local site. Each is shown with a light theme (AURI - 001) and a dark theme (AURI - 002).
 
 ### 7.1 A form
 
@@ -321,13 +349,13 @@ These screens come from the local site. Each is shown with a light theme (Auriga
 
 **General Ledger report.** A report with many rows, for the demo company Auriga Demo (Demo), 1 January to 30 September 2026.
 
-*Theme 1: Auriga IT 001 (Modern Light)*
+*Theme 1: AURI - 001 (Modern Light)*
 
-![General Ledger on Theme 1, Auriga IT 001](screenshots/real/report-theme-1.png)
+![General Ledger on Theme 1, AURI - 001](screenshots/real/report-theme-1.png)
 
-*Theme 2: Auriga IT 002 (Modern Dark)*
+*Theme 2: AURI - 002 (Modern Dark)*
 
-![General Ledger on Theme 2, Auriga IT 002](screenshots/real/report-theme-2.png)
+![General Ledger on Theme 2, AURI - 002](screenshots/real/report-theme-2.png)
 
 ### 7.3 System Settings
 
@@ -337,7 +365,7 @@ These screens come from the local site. Each is shown with a light theme (Auriga
 
 ### 7.4 The same screen on four themes
 
-Each image shows one record on four themes: Auriga IT 002, 003, 009 and 010. The data is the same in all four. Only the theme changes.
+Each image shows one record on four themes: AURI - 002, 003, 009 and 010. The data is the same in all four. Only the theme changes.
 
 **Purchase Order** (PUR-ORD-2026-00198, company Anoop Exports)
 
@@ -369,7 +397,7 @@ The Supplier overview tab (`/desk/buying/supplier/Anoop Supplier#overview_tab`) 
 
 ### 7.6 Real screens on 3 themes
 
-Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). The data is the same on every theme.
+Each sheet shows one real screen on AURI - 001 (Modern Light), 002 (Modern Dark) and 012 (Sky Blue). The data is the same on every theme.
 
 **Purchase Order form.** PUR-ORD-2026-00198: items, taxes and totals.
 
@@ -387,9 +415,9 @@ Each sheet shows one real screen on Auriga IT 001 (Modern Light), 002 (Modern Da
 
 ![Buying module page on 3 themes](screenshots/all-themes/buying-all-themes.png)
 
-### 7.7 Auriga IT 012 (Sky Blue)
+### 7.7 AURI - 012 (Sky Blue)
 
-Auriga IT 012 is a light theme with a sky blue header, a pale sky sidebar and deeper blue buttons and links.
+AURI - 012 is a light theme with a sky blue header, a pale sky sidebar and deeper blue buttons and links.
 
 ![Sky Blue library](screenshots/sky-blue/01-library.png)
 

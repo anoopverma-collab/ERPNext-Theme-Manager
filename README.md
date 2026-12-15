@@ -23,7 +23,8 @@ Theme Manager is an independent Frappe app. It adds CSS after the standard style
 
 ## Features
 
-- **13 pre-built themes:** ERPNext Classic and Auriga IT 001 to 012, in light and dark designs.
+- **18 pre-built themes:** ERPNext Classic and AURI - 001 to 017, in light and dark designs.
+- **Loader styles:** each theme draws the loading sign in its own shape: Ring, Dots, Pulse, Bars or Orbit.
 - **Your own themes:** a theme form with a live preview. Copy any theme with **Save as New**.
 - **12 animation styles** and icon styling.
 - **Flexible scope:** apply a theme to yourself, to a user, to a company or to everyone.
@@ -37,13 +38,13 @@ Theme Manager is an independent Frappe app. It adds CSS after the standard style
   <img alt="Purchase Order form on three themes" src="docs/screenshots/all-themes/purchase-order-form-all-themes.png" width="860">
 </p>
 
-The General Ledger, a large report, on two themes. Theme 1 is Auriga IT 001 (Modern Light). Theme 2 is Auriga IT 002 (Modern Dark).
+The General Ledger, a large report, on two themes. Theme 1 is AURI - 001 (Modern Light). Theme 2 is AURI - 002 (Modern Dark).
 
-| Theme 1: Auriga IT 001 | Theme 2: Auriga IT 002 |
+| Theme 1: AURI - 001 | Theme 2: AURI - 002 |
 | --- | --- |
 | ![General Ledger on Theme 1](docs/screenshots/real/report-theme-1.png) | ![General Ledger on Theme 2](docs/screenshots/real/report-theme-2.png) |
 
-**Auriga IT 012 (Sky Blue).** A light theme with a sky blue header and deeper blue buttons.
+**AURI - 012 (Sky Blue).** A light theme with a sky blue header and deeper blue buttons.
 
 | Library | Purchase Order form |
 | --- | --- |
