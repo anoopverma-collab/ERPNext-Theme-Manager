@@ -6,6 +6,6 @@
 	"module": "Theme Manager",
 	"standard": "Yes",
 	"roles": [
-		{"role": "All"}
+		{"role": "Desk User"}
 	]
 }

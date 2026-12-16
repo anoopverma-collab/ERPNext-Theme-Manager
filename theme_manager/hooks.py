@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-required_apps = ["frappe", "erpnext"]  # Theme Assignment links to Company
+required_apps = ["erpnext"]  # Theme Assignment links to Company
 
 # The app icon. It shows on the apps screen and as the app logo in the desk.
 app_logo_url = "/assets/theme_manager/images/theme_manager_logo_v2.png"
