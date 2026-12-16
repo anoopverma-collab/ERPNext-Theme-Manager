@@ -25,7 +25,7 @@ class FunctionalCase(IntegrationTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
 		clean_state()
-		for user, roles in ((PLAIN, []), (DESIGNER, ["Theme Designer"]), (ADMIN, ["Theme Administrator"])):
+		for user, roles in ((PLAIN, ["Desk User"]), (DESIGNER, ["Theme Designer"]), (ADMIN, ["Theme Administrator"])):
 			make_user(user, roles)
 		self.set_setting("enable_theme_manager", 1)
 		self.set_setting("allow_user_customization", 1)

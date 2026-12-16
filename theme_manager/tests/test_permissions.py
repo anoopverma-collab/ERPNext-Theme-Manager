@@ -19,7 +19,7 @@ class TestPermissions(IntegrationTestCase):
 		clean_state()
 		make_user(DESIGNER, ["Theme Designer"])
 		make_user(ADMIN, ["Theme Administrator"])
-		make_user(PLAIN, [])
+		make_user(PLAIN, ["Desk User"])
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
